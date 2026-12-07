@@ -8,6 +8,7 @@
     "node": ">=24"
   },
   "scripts": {
+    "demo": "node examples/demo.mjs",
     "test": "npm run test:prototype && npm run test:surface",
     "test:prototype": "node scripts/run-prototype-tests.mjs",
     "test:surface": "npm --prefix surface run typecheck && npm --prefix surface test",

@@ -28,10 +28,13 @@ Run the offline prototype suite with zero external packages, then install `surfa
 git clone https://github.com/MarkLernReBar/decisions-harness.git
 cd decisions-harness
 
-# 1. Zero-dependency prototype unit tests (47 test files)
+# 1. Offline demo exercising WorkObject formulas, grounding audits, and rule checks
+npm run demo
+
+# 2. Zero-dependency prototype unit tests (47 test files)
 npm run test:prototype
 
-# 2. Install typed surface dependencies and run full offline verification
+# 3. Install typed surface dependencies and run full offline verification
 npm --prefix surface ci
 npm test
 ```
@@ -132,6 +135,7 @@ Every design boundary is documented in `docs/adr/` and exercised by automated ch
 | `docs/` | Operator workspace design specs, runtime stream contract, skill workflow guide, and synthetic design-partner job catalogs (`docs/design-partners/`). |
 | `prototype/` | Zero-dependency Node workspace implementation, work-object validator (`work-object.mjs`), local CRM sandbox, operator interaction modules, and 47 offline unit test suites. |
 | `surface/` | Typed React 19 and TypeScript operator client, server engines, legacy stream adapter, 77-job library fixtures, and 1,372 offline tests. |
+| `examples/` | Offline runnable demo (`examples/demo.mjs`, invoked via `npm run demo`) proving formula recalculation, grounding checks, rule evaluation, and premise closure. |
 | `scripts/` | Deterministic offline test runner (`run-prototype-tests.mjs`). |
 
 <!-- PORTFOLIO_STACK_START -->
