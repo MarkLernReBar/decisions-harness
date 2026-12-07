@@ -1,0 +1,331 @@
+/* Connector rehearsal — styles scoped to the feature's own classes (.cr-*).
+   Loaded with the feature script; nothing outside .cr-panel is touched. */
+
+.cr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #d8d5cf;
+  border-radius: 8px;
+  background: #fbfaf7;
+  font: 14px/1.45 -apple-system, "Segoe UI", sans-serif;
+  color: #26241f;
+  max-width: 720px;
+}
+
+.cr-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cr-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cr-label {
+  font-weight: 600;
+  min-width: 96px;
+}
+
+.cr-control {
+  font: inherit;
+  padding: 4px 8px;
+  border: 1px solid #b9b5ac;
+  border-radius: 6px;
+  background: #fff;
+  max-width: 320px;
+}
+
+.cr-key-row .cr-hint {
+  color: #6d6a62;
+  font-size: 12px;
+}
+
+.cr-receipt {
+  margin: 0;
+  font-size: 12.5px;
+  color: #3f5a3f;
+  background: #eef4ec;
+  border: 1px solid #cfe0cd;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+.cr-receipt.cr-warn {
+  color: #6b4a12;
+  background: #f6efdd;
+  border-color: #e2d3ab;
+}
+
+.cr-notes {
+  font-size: 12px;
+}
+
+.cr-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cr-field {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px;
+  border: 1px solid #e3e0d8;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.cr-field-name {
+  font-weight: 600;
+  min-width: 120px;
+}
+
+.cr-action, .cr-replacement {
+  font: inherit;
+  font-size: 13px;
+}
+
+.cr-readers {
+  margin: 0;
+  padding-left: 18px;
+  flex-basis: 100%;
+  font-size: 12.5px;
+  color: #55524a;
+}
+
+.cr-reader-join::before { content: "⛓ "; }
+.cr-reader-column::before { content: "▣ "; }
+.cr-reader-formula::before { content: "∑ "; }
+.cr-reader-skill::before,
+.cr-reader-skill-mention::before,
+.cr-reader-skill-history::before { content: "§ "; }
+.cr-reader-identity::before { content: "🔑 "; }
+
+.cr-unknown-box {
+  font-size: 12.5px;
+  color: #6b4a12;
+}
+
+.cr-unknown-summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cr-unknown-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.cr-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.cr-button {
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #b9b5ac;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cr-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cr-button.cr-primary {
+  background: #2f5d3a;
+  border-color: #2f5d3a;
+  color: #fff;
+}
+
+.cr-button.cr-primary:disabled {
+  background: #9db4a2;
+  border-color: #9db4a2;
+}
+
+.cr-status {
+  margin: 0;
+  font-size: 13px;
+  color: #3d3b35;
+}
+
+.cr-status.cr-warn { color: #8a3d12; font-weight: 600; }
+
+.cr-results { display: flex; flex-direction: column; }
+
+.cr-verdict {
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.cr-verdict-pass { color: #2f5d3a; }
+.cr-verdict-fail { color: #9c2b2b; }
+.cr-verdict-unknown { color: #8a6412; }
+
+.cr-result-list {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cr-result {
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.cr-result-pass { background: #eef4ec; border: 1px solid #cfe0cd; }
+.cr-result-fail { background: #f9e9e9; border: 1px solid #e3bcbc; }
+.cr-result-unknown { background: #f6efdd; border: 1px solid #e2d3ab; }
+
+.cr-examples {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #55524a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr-panel { transition: none; }
+}
+
+/* Dependency tree: a real ARIA tree with roving tabindex. */
+
+.cr-tree-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cr-tree-hint {
+  margin: 0;
+  font-size: 12px;
+  color: #6d6a62;
+}
+
+.cr-tree {
+  border: 1px solid #e3e0d8;
+  border-radius: 6px;
+  background: #fff;
+  padding: 4px 0;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.cr-tree-node {
+  padding: 3px 10px 3px calc(10px + (var(--cr-level, 1) - 1) * 18px);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.cr-tree-node[aria-level="2"] { padding-left: 40px; }
+.cr-tree-node[aria-level="3"] { padding-left: 58px; }
+
+.cr-tree-node:focus,
+.cr-tree-node:focus-visible {
+  outline: 2px solid #2f5d3a;
+  outline-offset: -2px;
+  background: #f2f5f1;
+}
+
+.cr-tree-node[aria-selected="true"] {
+  background: #e2ece4;
+  font-weight: 600;
+}
+
+.cr-tree-node[aria-expanded="false"] > .cr-tree-label::after {
+  content: " ▸";
+  color: #8b887f;
+}
+
+.cr-tree-node[aria-expanded="true"] > .cr-tree-label::after {
+  content: " ▾";
+  color: #8b887f;
+}
+
+.cr-tree-detail {
+  color: #6d6a62;
+  font-size: 12px;
+}
+
+/* Dialog surface for the source-editor affordance: usable with no work
+   object open. Focus moves to Close on open, Escape closes and returns it. */
+
+.cr-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 28, 24, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.cr-dialog {
+  background: #fbfaf7;
+  border: 1px solid #b9b5ac;
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  padding: 12px;
+  max-width: min(760px, 94vw);
+  max-height: 88vh;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cr-dialog-close {
+  align-self: flex-end;
+}
+
+/* SDK ui-tree (vendor beta.23) presentation inside the rehearsal panel. The
+   SDK stylesheet owns structure and interaction; these add the panel look. */
+
+.cr-tree-section ui-tree {
+  border: 1px solid #e3e0d8;
+  border-radius: 6px;
+  background: #fff;
+  padding: 4px 0;
+  max-height: 320px;
+  overflow: auto;
+  display: block;
+}
+
+.cr-tree-section ui-tree-item {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 3px 10px;
+  padding-left: calc(10px + (var(--tree-level, 1) - 1) * 18px);
+}
+
+.cr-tree-section ui-tree-item:focus-visible,
+.cr-tree-section ui-tree-item:focus {
+  outline: 2px solid #2f5d3a;
+  outline-offset: -2px;
+  background: #f2f5f1;
+}
+
+.cr-tree-section ui-tree-item[data-selected] {
+  background: #e2ece4;
+  font-weight: 600;
+}
+
+.cr-tree-section ui-tree-item-indicator {
+  color: #8b887f;
+}

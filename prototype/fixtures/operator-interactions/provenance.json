@@ -1,0 +1,14 @@
+[
+  {
+    "file": "workspace-objects.json",
+    "sha256": "c6dbc23f85c1e215575d7a88ad1e396f1945a09f3fa6292b3be18ac5502afef5",
+    "source": "Normal local sandbox browser capture; retained workspace-objects.json",
+    "kind": "retained real workspace shape, synthetic CRM contents"
+  },
+  {
+    "file": "source-definitions.json",
+    "sha256": "e47edfff92de0c45eeb31e2f012040e7ca421ff5f8ff149e36628878369e3f46",
+    "source": "Normal local sandbox browser capture; retained source-definitions.json",
+    "kind": "retained real workspace shape, synthetic CRM contents"
+  }
+]

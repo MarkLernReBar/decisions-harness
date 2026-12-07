@@ -1,0 +1,186 @@
+/* Rewind (ADR 0019, DESIGN.md "Rewind"): the strip of steps and Now on one row, the step's
+   caption under the strip; in a replay the replay's buttons sit to the left. The strip is the run: one slot per step, each in the
+   hue of who made it; the marks above it are the stages, the questions, the answers, the checks
+   and the end. Nothing here moves on its own: no transitions, no animations. */
+.transport {
+  --transport-bg: var(--paper);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  grid-template-areas:
+    'track now'
+    'caption caption';
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 2px;
+  min-width: 0;
+}
+
+/* The strip and its marks: 16 px of marks (stages, questions, answers, the end), 4 px of air,
+   the 10 px strip, then the criterion checks as ticks under it. */
+.transport-track {
+  grid-area: track;
+  position: relative;
+  height: 40px;
+  border-radius: 6px;
+  outline: none;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.transport[data-dragging] .transport-track { cursor: grabbing; }
+.canvas .transport-track:focus-visible { outline-offset: 4px; }
+
+.transport-marks { position: absolute; inset: 0; pointer-events: none; }
+.tmark { position: absolute; top: 8px; transform: translate(-50%, -50%); }
+.tmark[data-kind='stage'] {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--transport-bg);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: var(--ink-2);
+  font: 600 9.5px/16px var(--sans);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.tmark[data-kind='ask'] { width: 7px; height: 7px; transform: translate(-50%, -50%) rotate(45deg); box-shadow: inset 0 0 0 1.5px var(--p-you); }
+.tmark[data-kind='answer'] { width: 7px; height: 7px; border-radius: 50%; background: var(--p-you); }
+.tmark[data-kind='met'],
+.tmark[data-kind='unmet'] { top: 36px; width: 2px; height: 7px; border-radius: 1px; background: var(--met); }
+.tmark[data-kind='unmet'] { background: var(--fail); }
+.tmark[data-kind='end'] { width: 8px; height: 8px; border-radius: 2px; background: var(--ink); }
+.tmark[data-past='false'] { opacity: 0.38; }
+
+.transport-strip {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--sunk);
+  pointer-events: none;
+}
+.transport-strip svg { display: block; width: 100%; height: 100%; }
+.transport-strip rect[data-p='computed'] { fill: var(--p-computed); }
+.transport-strip rect[data-p='read'] { fill: var(--p-read); }
+.transport-strip rect[data-p='decided'] { fill: var(--p-decided); }
+.transport-strip rect[data-p='written'] { fill: var(--p-written); }
+.transport-strip rect[data-p='you'] { fill: var(--p-you); }
+.transport-strip .transport-ahead { fill: var(--transport-bg); opacity: 0.68; }
+
+/* The head: a hairline from the marks' foot through the strip, with a knob on the strip. */
+.transport-head,
+.transport-ghost {
+  position: absolute;
+  top: 14px;
+  height: 22px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.transport-head::after {
+  content: '';
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--transport-bg);
+}
+.transport-ghost { width: 1px; margin-left: -0.5px; background: var(--ink-3); }
+
+.transport-now { grid-area: now; display: flex; justify-content: flex-end; min-width: 0; }
+.transport-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px 0 10px;
+}
+.transport-back svg { width: 15px; height: 15px; }
+.transport-live { display: inline-flex; align-items: center; gap: 7px; color: var(--accent); font: 600 12.5px/1 var(--sans); }
+.transport-live-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+.transport-caption {
+  grid-area: caption;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 18px;
+}
+.transport-step { flex: none; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.transport-by { flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); font-weight: 600; }
+.transport-text { min-width: 0; overflow: hidden; color: var(--ink); text-overflow: ellipsis; white-space: nowrap; }
+.transport-caption[data-peek] .transport-text { color: var(--ink-2); }
+
+/* Where the transport sits: in the replay bar once the job is framed, right of the replay's
+   buttons, and under the composer in a live run. Both stay under the top bar while the page
+   scrolls, flush, on the page's paper. */
+.replay-bar[data-framed='true'],
+.transport-dock {
+  position: sticky;
+  top: 52px;
+  z-index: 20;
+  padding: 12px 2px 10px;
+  border: 0;
+  border-radius: 0;
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--line);
+}
+.replay-bar[data-framed='true'] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'controls transport';
+  align-items: center;
+  column-gap: 18px;
+}
+.replay-bar[data-framed='true'] .controls { grid-area: controls; margin: 0; }
+.replay-bar[data-framed='true'] .transport { grid-area: transport; }
+
+/* A step's place scrolls into view below the top bar and the transport. */
+.canvas[data-layout='cockpit'] :is([data-region], [data-section-stage], [data-request], [data-handoff], [data-evidence], .outcome) {
+  scroll-margin-top: 152px;
+  scroll-margin-bottom: 24px;
+}
+
+/* Rewound: the page is the run as it stood; it can be read, not answered. */
+.canvas[data-rewound='true'] :is(.flow, .spine) { cursor: default; }
+
+/* Rewound, and the one commit that returns to now: nothing moves. motion.ts skips its animations
+   under data-still; this keeps a CSS transition (a progress fill, a criterion's tick) from easing
+   between two states of the run. */
+.canvas[data-still] *,
+.canvas[data-still] *::before,
+.canvas[data-still] *::after { transition: none !important; }
+
+/* Now, when the run as it is waits for the person: the mark of who it waits for. */
+.transport-back[data-waiting='true'] { color: var(--p-you); }
+
+@media (max-width: 699px) {
+  .transport { grid-template-columns: minmax(0, 1fr) 72px; column-gap: 12px; }
+  .replay-bar[data-framed='true'] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'controls' 'transport';
+    row-gap: 8px;
+  }
+  .replay-bar[data-framed='true'],
+  .transport-dock { padding: 10px 0 8px; }
+  /* In the replay bar Now joins the replay's buttons, and the strip takes the full width. */
+  .replay-bar[data-framed='true'] .transport { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'track' 'caption'; }
+  .replay-bar[data-framed='true'] .transport-now { position: absolute; top: 10px; right: 0; }
+  .canvas[data-layout='cockpit'] :is([data-region], [data-section-stage], [data-request], [data-handoff], [data-evidence], .outcome) {
+    scroll-margin-top: 196px;
+  }
+}

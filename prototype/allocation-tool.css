@@ -1,0 +1,28 @@
+/* Balance-against-quota tool. Every selector is scoped to .alloc-tool so the rules
+   cannot reach the rest of the workspace. */
+.alloc-tool { display: grid; gap: 12px; font: inherit; color: inherit; }
+.alloc-tool h4 { margin: 0 0 4px; font-size: 0.95rem; font-weight: 600; }
+.alloc-tool .alloc-block { display: grid; gap: 8px; padding: 10px 0; border-top: 1px solid rgba(127, 127, 127, 0.25); }
+.alloc-tool .alloc-hint { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+.alloc-tool .alloc-summary { margin: 0; font-variant-numeric: tabular-nums; }
+.alloc-tool .alloc-issue-head { margin: 0; font-weight: 600; }
+.alloc-tool .alloc-issues { margin: 0; padding-left: 1.2em; }
+.alloc-tool .alloc-error { margin: 0; color: #b42318; }
+.alloc-tool .alloc-notice { margin: 0; }
+.alloc-tool .alloc-stop { border-left: 3px solid #b42318; padding-left: 8px; }
+.alloc-tool .alloc-field { display: grid; gap: 4px; font-size: 0.85rem; }
+.alloc-tool .alloc-bindings { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; font-size: 0.85rem; }
+.alloc-tool .alloc-bindings dt { opacity: 0.75; }
+.alloc-tool .alloc-bindings dd { margin: 0; }
+.alloc-tool .alloc-listboxes { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; align-items: start; }
+.alloc-tool .alloc-listboxes select[size] { width: 100%; min-height: 6em; }
+.alloc-tool .alloc-meters { display: grid; gap: 6px; }
+.alloc-tool .alloc-meter-row { display: grid; grid-template-columns: minmax(6em, max-content) 9em 1fr; gap: 8px; align-items: center; font-size: 0.85rem; }
+.alloc-tool .alloc-meter { width: 100%; height: 0.9em; }
+.alloc-tool .alloc-meter-text { font-variant-numeric: tabular-nums; }
+.alloc-tool .alloc-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.alloc-tool .alloc-history { margin: 0; padding-left: 1.4em; font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .alloc-tool * { transition: none !important; animation: none !important; } }
+
+.alloc-tool ui-meter-track { height: 100%; border-radius: 4px; overflow: hidden; background: var(--line, #d1dbd1); }
+.alloc-tool ui-meter-indicator { height: 100%; background: var(--accent, #24704c); }

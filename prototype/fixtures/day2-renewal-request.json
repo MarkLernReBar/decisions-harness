@@ -1,0 +1,24 @@
+{
+  "prompt": "For the January renewal review, check each site on the attached renewal list against the current deployment state and tell me which renewals we can clear. One row per site on the renewal list, with the deployment status you actually read, the decision, and the evidence. Mark records whose state is unknown or not present.",
+  "sources": [
+    {
+      "id": "src-4b9cad06-5852-4dae-8545-14199f4538b5",
+      "title": "january-renewals.csv",
+      "text": "site_id,site_name,renewal_date,renewal_amount_usd,renewal_owner\nsite_a,Alder Creek Outfitters,2027-01-15,48000,Ren Ito\nsite_b,Blue Quarry Analytics,2027-01-20,36000,Kai Mercer\nsite_c,Copperline Studio,2027-01-22,24000,Sam Okafor\nsite_z,Zephyr Yard Works,2027-01-25,18000,Ren Ito\nsite_e,Elmwood Robotics,2027-01-28,12000,Kai Mercer"
+    },
+    {
+      "id": "mem-e5cd4fc8-3-mem-a60bea84-89ce",
+      "capabilityId": "mem-a60bea8473e74daebb77",
+      "title": "Memory \u00b7 Renewal clearing convention",
+      "text": "A site is verified only when its current deployment row has status exactly \"verified\" and the same site identity. A row with a blank status is unknown, not verified. A site with no current deployment row is absent, not verified. Never reuse a status from an earlier snapshot."
+    },
+    {
+      "id": "cnx-e5cd4fc8-4-cnn-08a15a5d-c323",
+      "title": "Current site deployment status \u00b7 4 rows",
+      "text": "Site ID,Site Name,Region,Environment,Status,Deployed at\nsite_a,Alder Creek Outfitters,us-east,production,pending,2026-12-10\nsite_b,Blue Quarry Analytics,us-east,production,verified,2026-12-10\nsite_c,Copperline Studio,us-east,production,,2026-12-10\nsite_d,Dovetail Interiors,us-east,production,verified,2026-12-10",
+      "capabilityId": "cnn-08a15a5da1da48bd98df"
+    }
+  ],
+  "history": [],
+  "previous": null
+}

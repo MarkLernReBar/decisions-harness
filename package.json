@@ -1,0 +1,17 @@
+{
+  "name": "decisions-harness",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ADR-backed operator agent workspace architecture with live source-backed artifacts, step-by-step execution rewind, decision-model-gated intake clarification, and operator-taught skills.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "npm run test:prototype && npm run test:surface",
+    "test:prototype": "node scripts/run-prototype-tests.mjs",
+    "test:surface": "npm --prefix surface run typecheck && npm --prefix surface test",
+    "test:live": "node --test prototype/live.test.mjs",
+    "start": "node prototype/live.mjs"
+  }
+}

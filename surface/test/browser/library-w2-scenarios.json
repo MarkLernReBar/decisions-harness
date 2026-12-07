@@ -1,0 +1,167 @@
+[
+  {
+    "jobId": "E01",
+    "request": "Priya's AE thinks we should go after food and beverage plants that opened a second packaging line this quarter. Before anyone builds a list, turn the idea into a testable audience: reason the plants he proposed against our CRM history, the product events and the rep feedback, admit the ones that fit and say why each of the others does not — including the ones that only look like they fit. Then give Growth and the working SDR a scoped test, and say in advance what result would make the test fail.",
+    "material": [
+      {
+        "id": "E01-material-proposed",
+        "title": "Plants proposed for the packaging-line idea",
+        "text": "Plant,Domain,Signal,Account\nHarbourline Foods — Dover,harbourline-dover.example,\"Second packaging line, opened 26 Oct\",acct-03397\nVantage Pack Co,vantagepack.example,\"Second packaging line, opened 21 Oct\",acct-03398\nRidgeway Cold Storage,ridgewaycold.example,\"Second packaging line, opened 18 Oct\",acct-03399\nMarrowfield Bakeries,marrowfieldbakeries.example,\"Second packaging line, opened 12 Oct\",acct-03400\nCopperfield Kitchens,copperfieldkitchens.example,\"Second packaging line, opened 27 Oct\",acct-03401\nLarkspur Provisions,larkspurprovisions.example,\"Second packaging line, opened 25 Oct\",acct-03402\nTollgate Freezers,tollgatefreezers.example,\"Second packaging line, opened 24 Oct\",acct-03403\nBramblewick Dairy,bramblewickdairy.example,\"Second packaging line, opened 23 Oct\",acct-03404\nFenwick Cold Cuts,fenwickcoldcuts.example,\"Second packaging line, opened 22 Oct\",acct-03405\nQuarrymoor Foods,,\"Second packaging line, opened 21 Oct\",acct-03406\n"
+      },
+      {
+        "id": "E01-material-rate",
+        "title": "The numbers the scoped test rests on",
+        "text": "rate figure,bar figure\nQ3 packaging benchmark cohort,Q2 packaging benchmark cohort\n"
+      },
+      {
+        "id": "E01-material-idea",
+        "title": "What the AE proposed",
+        "text": "The AE proposes food and beverage plants that opened a second packaging line this quarter. The unit of selection is the plant; the timely signal is the product event on the packaging benchmark. Existing customers, plants of existing customers and accounts we asked not to contact are out. A plant already worked in the prior cohort waits for that cohort's readout."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "E01.c1"
+      ],
+      "fields": {},
+      "scenario": {
+        "stepId": "rate",
+        "scenario": 0.3
+      }
+    }
+  },
+  {
+    "jobId": "E14",
+    "request": "Three teams are asking for more accounts before quarter end and we cannot run them all at once. Compare each ask with the queue we already have, the allowance we are working within and the rep capacity that is actually there, then scope, defer or decline each one with a reason. Tell the requester what will run, what will wait, and who has to authorize an override.",
+    "material": [
+      {
+        "id": "E14-material-asks",
+        "title": "Competing requests for more accounts",
+        "text": "Ask,Audience domain,Requested,Account\nDouble the Halcyon plant list,halcyonfoods.example,400 accounts,acct-03408\nFood and beverage plants — 400 more,wexleycold.example,400 accounts,acct-03409\nBenelux expansion list,larkspurlogistics.example,250 accounts,acct-03410\nRenewal saves — Q4,sablefoods.example,150 accounts,acct-03411\nCold storage plants — 250 more,tollgatecold.example,250 accounts,acct-03412\nMidwest bakeries — 300 more,bramblewickprovisions.example,300 accounts,acct-03413\nPartner referrals — Q1,,200 accounts,\nMarrowfield wholesale list,marrowfieldprovisions.example,150 accounts,acct-03414\n"
+      },
+      {
+        "id": "E14-material-allowance",
+        "title": "The capacity and the allowance this period",
+        "text": "capacity,allowance,plan\nQ4,q4-experiment,Q4 experiment allowance\n"
+      },
+      {
+        "id": "E14-material-asks-words",
+        "title": "What each team asked for",
+        "text": "Marketing asks for 400 more food and beverage plants; Sales asks for the Benelux expansion list; Partners asks for 200 referral accounts. Each ask is a list build this quarter. The current queue, the experiment allowance and the reps who would work the lists decide what runs."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "E14.c2"
+      ],
+      "fields": {},
+      "scenario": {
+        "stepId": "capacity",
+        "scenario": 2
+      }
+    }
+  },
+  {
+    "jobId": "E09",
+    "request": "The plant play reached its stop point. Before we book another cohort, compare what it actually produced — the target-fit conversations and the meetings we held — with the spend and the rep effort behind it, and say what is not measurable as well as what is. Then recommend repeating, narrowing or stopping the play, say which work or spend stops if we retire it, and state the evidence that would change the call.",
+    "material": [
+      {
+        "id": "E09-material-play",
+        "title": "The accounts the packaging play worked",
+        "text": "account,plant\nacct-03415,Quarry Ridge Foods\nacct-03416,Anvil Pressworks\nacct-03417,Gable Rigid Packaging\nacct-03418,Hearthstone Castings\nacct-03419,Indigo Pigments\n"
+      },
+      {
+        "id": "E09-material-bars",
+        "title": "The play brief the bars come from",
+        "text": "target,stop\nThe packaging play,The packaging play\n"
+      },
+      {
+        "id": "E09-material-play-words",
+        "title": "What the play was meant to do",
+        "text": "The packaging play works food and beverage plants that opened a second packaging line. Its target-fit conversations are the calls on those plants; its meetings are the ones the reps booked. The growth team wrote the play brief: the metric it is judged on, the target it must clear and the cost above which the review stops funding it."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "scenario": {
+        "stepId": "cost-per-meeting",
+        "scenario": 450
+      }
+    }
+  },
+  {
+    "jobId": "E02",
+    "request": "The audience and the allowance are approved. Build the cohort economically: choose a source for each missing field, enrich in order of marginal value, deduplicate the accounts and stop when the next provider adds too little usable coverage. Each admitted row needs a usable reason, and I need to know what reaching the final eligible population actually cost.",
+    "material": [
+      {
+        "id": "E02-material-cohort",
+        "title": "The cohort rows to build",
+        "text": "Company,Domain,Fields added,Enrichment\nCopperfield Prepared Meals,copperfieldmeals.example,3,erun-00022\nLarkspur Fine Foods,larkspurfoods.example,2,erun-00023\nTollgate Cold Stores,tollgatecoldstores.example,4,erun-00024\nBramblewick Creamery,bramblewickcream.example,1,erun-00025\nMarlow Street Bakery,marlowstreetbakery.example,2,erun-00026\nVantage Packaging Group,vantagepackaging.example,3,erun-00027\nRidgeway Cold Stores,ridgewaycoldstores.example,2,erun-00028\nHearthstone Alloy,hearthstonemetals-new.example,0,erun-00029\nIndigo Kitchens,,0,erun-00030\n"
+      },
+      {
+        "id": "E02-material-contract",
+        "title": "The provider contract this cohort is billed under",
+        "text": "contract,provider\ncohort-q4-usability,apollo\n"
+      },
+      {
+        "id": "E02-material-words",
+        "title": "What the SDR needs in the CRM",
+        "text": "The SDR receives CRM rows with evidence. Each row must carry a usable reason: the source that filled its missing field, or the reason it is not usable. Duplicate accounts are admitted once. A provider that matches on a key naming no account adds no usable coverage."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    }
+  },
+  {
+    "jobId": "E16",
+    "request": "Our SDR says the list is exhausted and wants hundreds more accounts. Before we buy another list, reconcile the cohort we already have to what was assigned, attempted, genuinely worked, excluded and still eligible, and check the effort and the spend that went into it. Either hand back usable existing work, or show me the evidence of a real sourcing gap and what closing it would cost.",
+    "material": [
+      {
+        "id": "E16-material-cohort",
+        "title": "The cohort the SDR says is exhausted",
+        "text": "Account,Domain,Assigned to,Attempts,Enrichment\nHarbourline Kitchens,harbourlinekitchens.example,Marcus Whitfield,0,erun-00031\nWexley Prepared Foods,wexleyprepared.example,Elena Novak,0,erun-00032\nLarkspur Creamery,larkspurcreamery.example,Elena Novak,0,erun-00033\nTollgate Provisions,tollgateprovisions.example,Tobias Hagen,0,erun-00034\nBramblewick Cold Cuts,bramblewickcoldcuts.example,Tobias Hagen,0,erun-00035\nFenwick Frozen Foods,fenwickfrozen.example,Elena Novak,2,erun-00036\nMarrowfield Fine Foods,marrowfieldfine.example,Marcus Whitfield,2,erun-00037\nQuarrymoor Bakeries,quarrymoorbakeries.example,Elena Novak,2,erun-00038\nGable Provisions,gableprovisions.example,Elena Novak,1,erun-00039\nSable Cold Storage,sablecold.example,Elena Novak,0,erun-00040\nRidgeline Snacks,,Elena Novak,0,erun-00041\n"
+      },
+      {
+        "id": "E16-material-replacement",
+        "title": "What a replacement list would cost",
+        "text": "replacement,provider\nreplacement-q1-list,apollo\n"
+      },
+      {
+        "id": "E16-material-words",
+        "title": "What the SDR is asking for",
+        "text": "The SDR asks for hundreds more accounts because the current list looks exhausted. The channel owner decides whether accounts that were already touched may be contacted again; until they do, those rows are not usable work."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    }
+  },
+  {
+    "jobId": "N14",
+    "request": "A cross-country deal is drawing on shared headcount again. Reconcile the proposed European allocation with the shared staffing pool, territory by territory, and ask the regional lead which countries the shared rep can actually cover. I supply the arithmetic and label the shared portion; the plan has to add up without counting the same person as dedicated capacity in two territories.",
+    "material": [
+      {
+        "id": "N14-material-allocation",
+        "title": "The proposed European allocation",
+        "text": "territory,plan\nGermany,European coverage plan — Q4\nNetherlands,European coverage plan — Q4\nFrance,European coverage plan — Q4\n"
+      },
+      {
+        "id": "N14-material-words",
+        "title": "What the deal needs covered",
+        "text": "The cross-country deal touches Germany, the Netherlands and France. The proposed allocation gives each territory the quota of the reps the coverage rules assign to it. The regional lead owns local judgment: only they can say which countries the shared rep can actually cover."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "scenario": {
+        "stepId": "covers",
+        "scenario": 1
+      }
+    }
+  }
+]

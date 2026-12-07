@@ -1,0 +1,5 @@
+deal,amount,stage
+Cedarline renewal,60000,closed-won
+Ironwood expansion,40000,closed-won
+Meridian negotiation,30000,negotiation
+Northgate proposal,20000,proposal

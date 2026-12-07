@@ -1,0 +1,153 @@
+[
+  {
+    "jobId": "T09",
+    "request": "The pipeline total of 150,000 is about to be repeated to leadership. Trace stage dates, field completeness and known exceptions to the total, and isolate the few deals on which a human decision could still change it.",
+    "material": [
+      {
+        "id": "T09-material-pipeline",
+        "title": "pipeline-before-close.csv",
+        "text": "deal,amount,stage\nCedarline renewal,60000,closed-won\nIronwood expansion,40000,closed-won\nMeridian negotiation,30000,negotiation\nNorthgate proposal,20000,proposal\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "T09.c1"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "N02",
+    "request": "A coverage figure of 120,000 is about to go to leadership. Reproduce it through its source query, compare its reporting date and definition with the signed measure and Finance close, and give the presenter the discrepancy and its cause.",
+    "material": [
+      {
+        "id": "N02-material-slide",
+        "title": "coverage-slide.md",
+        "text": "Coverage pipeline as of 2026-10-31: 120,000.\nDefinition: open pipeline plus closed-won this quarter.\n"
+      },
+      {
+        "id": "N02-material-population",
+        "title": "coverage-population.csv",
+        "text": "deal,amount\nNorthgate rollout,60000\nBasalt renewal,50000\nNorthgate expansion,4000\nBasalt upgrade,6000\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "N05",
+    "request": "Reconcile November's operating book to Finance close before the board pack. The controller's closed number differs from the leadership number, so reconcile as of the same date and classify every difference as a data error, a definition disagreement or real movement, with an owner.",
+    "material": [
+      {
+        "id": "N05-material-close",
+        "title": "finance-close-nov.csv",
+        "text": "line,deal,amount,period\n1,Harbor Freight renewal,45000,Nov\n2,Alder Foods new logo,30000,Nov\n3,Cobalt expansion,20000,Dec\n4,Dunmore add-on,10000,Nov\n5,Renewal no deal named,5000,Nov\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "E08",
+    "request": "Enough time has passed for replies and meetings to appear. Join the build logs, Outreach activity and CRM records, distinguish human from automatic replies, booked from held meetings, and new activity from an opportunity already in play, and retain wasted rep effort.",
+    "material": [
+      {
+        "id": "E08-material-cohort",
+        "title": "cohort-results.csv",
+        "text": "result,count,cohort,account\nreplies,4,spring-inbound,acct-03294\nmeetings,4,spring-inbound,acct-03294\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "N04",
+    "request": "Dana Ortiz now starts in March, not January. Keep the submitted plan fixed, move the start in the scenario, apply the named ramp curve, calculate monthly and quarter totals, and extend the horizon so the VP and CRO can tell deferred capacity from lost capacity.",
+    "material": [
+      {
+        "id": "N04-material-plan",
+        "title": "delayed-hire-plan.csv",
+        "text": "seat,rep,quota,startsAt\nseat-00001,Dana Ortiz,100,2026-01-01\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "N04.c3"
+      ],
+      "fields": {},
+      "scenario": {
+        "stepId": "start",
+        "scenario": 2
+      }
+    },
+    "change": {
+      "stepId": "start",
+      "scenario": 2
+    },
+    "shape": "plan"
+  },
+  {
+    "jobId": "N10",
+    "request": "Quarter start with a transfer and a new hiring plan. Rebuild month-by-month capacity from the dated seat ledger, quotas, start dates, vacancies and requisition status, check that an assigned seat is actually occupied, and show the uncovered capacity against the plan actually approved.",
+    "material": [
+      {
+        "id": "N10-material-seats",
+        "title": "seat-ledger.csv",
+        "text": "seat,rep,quota,start,occupied,requisition\nseat-00002,user-00064,100,2026-07-05,true,\nseat-00003,user-00065,100,2026-12-02,false,\nseat-00004,vacant,50,2027-01-01,false,req-00001\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "scenario": {
+        "stepId": "fill",
+        "scenario": 1
+      }
+    },
+    "change": {
+      "stepId": "fill",
+      "scenario": 1
+    },
+    "shape": "measure-plan"
+  },
+  {
+    "jobId": "M14",
+    "request": "Event season is changing inbound demand. Review response times, misroutes, overflow and work the regions stopped covering, identify what each region can realistically absorb, and plan next quarter's frontline coverage with the uncovered work and assumptions visible.",
+    "material": [
+      {
+        "id": "M14-material-coverage",
+        "title": "region-coverage-q1.csv",
+        "text": "region,capacity,demand\nnorth-america,60,80\nemea,30,70\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "M14.c2"
+      ],
+      "fields": {},
+      "scenario": {
+        "stepId": "demand-north-america-q1",
+        "scenario": 50
+      }
+    },
+    "change": {
+      "stepId": "demand-north-america-q1",
+      "scenario": 50
+    },
+    "shape": "plan"
+  }
+]

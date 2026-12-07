@@ -1,0 +1,73 @@
+[
+  {
+    "jobId": "T05",
+    "request": "Fix the routing rule \"Plant routing by billing location\": the plants under Ravenswood Holdings must route on their own region, not the parent's billing location. Preview which accounts would move and replay them before shipping it.",
+    "material": [
+      {
+        "id": "T05-material-change",
+        "title": "Proposed rule condition",
+        "text": "rule,field,value\nrule-00012,parentId,acct-03273\nrule-00012,region,emea\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {
+        "T05.c2": {
+          "whether reps received the expected work": "Yes — the first live week shows reps receiving the expected work."
+        }
+      }
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "A05",
+    "request": "Review the proposed CRM writes in the attached dry run before it runs: the record IDs, old and new values, the exceptions, the dependent users and the rollback. Check for a second process writing the same field.",
+    "material": [
+      {
+        "id": "A05-material-dry-run",
+        "title": "Dry run",
+        "text": "record id,object,field,before,after,exception\nacct-03278,account,implementation,not-started,in-progress,\nacct-03279,account,implementation,not-started,in-progress,\nacct-03280,account,implementation,not-started,in-progress,The owner has not approved this record.\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "A05.c2",
+        "A05.c3"
+      ],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "A15",
+    "request": "An event that occurred at one site appears against the parent account. Trace the event ID through the identity join, correct the attribution, the site and the queue, and replay the known siblings and unaffected controls.",
+    "material": [
+      {
+        "id": "A15-material-event",
+        "title": "Event",
+        "text": "event id,note\nevt-90001,Attributed to the parent account.\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "A11",
+    "request": "Retire the redundant field account.status: map the reports, flows, integrations and dbt consumers, move them to the intended field, and make it read-only before retirement.",
+    "material": [
+      {
+        "id": "A11-material-request",
+        "title": "Request",
+        "text": "Retire account.status and move its consumers to the intended field."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  }
+]

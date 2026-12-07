@@ -1,0 +1,65 @@
+{
+  "truths": {
+    "T09": "51d192a866907a1f3b4f2d780d14f5929849d8b78865a753b1ad2944af72ab79",
+    "N02": "371d8982448da52db26ea51573a951f91ee43e65531760cadf7437c76fec3895",
+    "N05": "7ebcee99fc67f15ce1008d235d212c31d84a2668df3f3abb71675c51db363808",
+    "E08": "3a9dee9067ff926f1870376cf50d694e916e6400d46140468e2c0d88806a4dc4",
+    "N04": "0e885bf3265f60b16af1a7c0767e511ba523b7b40589fdc04d59492b48eda462",
+    "N10": "41e9cb987a89c2fd397d48c2bd6088c299d7ff0ed0ebda8914a569039fbf2bb0",
+    "M14": "b699733e3c465804c2c2144094c5dcd119d4188d01dfdf61af410c2ebfed14a1"
+  },
+  "full": {
+    "seats": {
+      "count": 4,
+      "hash": "a8cdf005356c601995afa8ae76f39a65369ba9e6190c42fa83007a67c76e0c91"
+    },
+    "rampCurves": {
+      "count": 3,
+      "hash": "12d4909d51785aa9c41c99f5afbecb6c442d69dc9daa74086021877dccb0e0e9"
+    },
+    "requisitions": {
+      "count": 1,
+      "hash": "17b68fceafdf55da2387c588122fae6e0a4d98b38c2bc30f0165e1dd67ac5eae"
+    },
+    "capacityPlans": {
+      "count": 1,
+      "hash": "49ff1da9337dc57edaef2b54ad6844a215e6249d17a47e3e82c354be7260bc1c"
+    },
+    "capacityPlanLines": {
+      "count": 3,
+      "hash": "1e3ce12bfd72f4cf360e3537593b00faba82ed8e518ef40159c374f091e4528f"
+    },
+    "buildLogs": {
+      "count": 5,
+      "hash": "b17f497b7bac67f03de6709d8e516744737e504df9932742782ba70f4e271243"
+    },
+    "regionCoverage": {
+      "count": 2,
+      "hash": "eb88cfc4a4014c485fd36165534be94c24e20334d944c18a1eccb62457689946"
+    },
+    "publishedFigures": {
+      "count": 1,
+      "hash": "bbc0e21209f7e40c1519b5e8a67acf1ba0f472498e8c30c15f0e409a63a71035"
+    },
+    "signedMeasures": {
+      "count": 1,
+      "hash": "d4d817077bc590de54649449ec447d855f5e850e1d3f34fcd216da7fd5be7b3d"
+    },
+    "financeCloseLines": {
+      "count": 4,
+      "hash": "8a7bfb5c3ae405fef5119cbeb944173dcdd98736221e75f4067b9e819365239e"
+    }
+  },
+  "tails": {
+    "opportunities": {
+      "from": 1143,
+      "count": 13,
+      "hash": "73dd3031ba4fbb7e3b8a4b5c497c87d9d8bdb94d38ad8e25e87937ebedc8ae38"
+    },
+    "activities": {
+      "from": 2082,
+      "count": 8,
+      "hash": "71ed4c93f56b1e7a9eb6886d80a3113bca27d7552a2ce815165a8cc742a7f04b"
+    }
+  }
+}

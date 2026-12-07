@@ -1,0 +1,116 @@
+[
+  {
+    "jobId": "A09",
+    "request": "The close freeze has lifted. Resume the scheduled writers that were paused at the agreed boundary, at the point the freeze ended, so the first post-resume batch reaches the intended records without missing or duplicating the paused interval.",
+    "material": [
+      {
+        "id": "A09-material-schedule",
+        "title": "Writers paused at the freeze boundary",
+        "text": "writer,resume from\nClose sync to Finance,opp-00042\nBilling export refresh,opp-00672\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "T10",
+    "request": "The owner of the legacy \"Pipeline by implementation (legacy)\" report has left. Map its dependencies, check who still reads it, and retire it now that the replacement dashboard is live. Tell the users where the surviving number lives before the old surface disappears.",
+    "material": [
+      {
+        "id": "T10-material-retirement",
+        "title": "Assets to retire and their replacement",
+        "text": "asset,replacement\nPipeline by implementation (legacy),Implementation dashboard\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "T10.c2"
+      ],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "A10",
+    "request": "The service credential for the lead writeback failed partway through the run. Restore the credential within its approved scope, exercise the authorized write path on an interrupted record, and account for the work the failure interrupted.",
+    "material": [
+      {
+        "id": "A10-material-recovery",
+        "title": "The credential and the interrupted item",
+        "text": "credential,interrupted item\nLead writeback service account,Wexley Industries lead writeback\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "E12",
+    "request": "The overnight growth refresh failed after the source field changed meaning, so part of the trial cohort is missing from the CRM. Repair the owned refresh, raise its version, and point it back at the first record of the affected cohort so the missing rows are rebuilt.",
+    "material": [
+      {
+        "id": "E12-material-repair",
+        "title": "The refresh to repair and where to re-check from",
+        "text": "asset,recheck from\nTrial cohort refresh,acct-03106\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "E07",
+    "request": "The maintenance-signal audience and its copy are approved. Check the final eligible rows and the sequence version, then launch the approved play so the intended records enter it and the later readout can identify which version each record received.",
+    "material": [
+      {
+        "id": "E07-material-launch",
+        "title": "The approved play to launch",
+        "text": "play,channel\nMaintenance signal play,sequencer\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "A14",
+    "request": "Ellis needs the product usage signal for a time-bounded experiment. Trace the signal to its source and give the experiment a narrow isolated output, so it does not become a competing writer to the shared CS lifecycle field the existing consumers read.",
+    "material": [
+      {
+        "id": "A14-material-output",
+        "title": "The signal and its isolated output",
+        "text": "signal,output\nProduct usage signal,experimentUsageSignal\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "M12",
+    "request": "Leadership approved the new inbound acceptance rule. Pilot it in one region: brief its manager, activate the pilot rule there, and inspect the first batch so the expected behavior is visible in real records after training.",
+    "material": [
+      {
+        "id": "M12-material-pilot",
+        "title": "The pilot and the region chosen for it",
+        "text": "pilot,region\nInbound acceptance pilot,emea\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  }
+]

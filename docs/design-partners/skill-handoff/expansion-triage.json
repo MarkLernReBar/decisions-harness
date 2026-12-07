@@ -1,0 +1,13 @@
+{
+  "format": "operator-skill",
+  "version": 1,
+  "skill": {
+    "name": "Expansion triage",
+    "instructions": "An open opportunity always takes precedence: Hold even if usage is missing. Otherwise Review if either verified active plants or the open opportunity field is unknown. If open opportunity is No, Work when verified active plants is at least two, otherwise Hold. Total sites do not establish usage.",
+    "outcomes": [
+      "Work",
+      "Hold",
+      "Review"
+    ]
+  }
+}

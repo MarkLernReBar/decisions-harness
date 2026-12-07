@@ -1,0 +1,25 @@
+[
+  {
+    "jobId": "T06",
+    "request": "Priya just heard from a buyer at Wrenfield Industrial: another part of the company already uses our product, and the Sandusky plant is still getting the plant-maintenance follow-up. Trace the example through CRM history, the implementation, sequence membership, the hierarchy and the partner referrals to find where the outreach slipped through. Then screen the follow-up list against the known failures and the genuinely new prospects before we suppress anything — a new prospect that only looks like the customer must stay eligible. Suppress the outreach to whoever the screen holds back, and leave the registrants it clears exactly as they are.",
+    "material": [
+      {
+        "id": "follow-up-list",
+        "title": "Plant maintenance benchmark follow-up, Q4",
+        "text": "Company,Domain,Enrollment\nWrenfield Fabrication — Sandusky,wrenfieldfab-sandusky.com,enr-00304\nWrenfield Industrial,wrenfieldindustrial.com,enr-00303\nWrenfield Machining,wrenfieldmachining.com,enr-00305\nQuarrymoor Services,,enr-00306\n"
+      },
+      {
+        "id": "buyer-note",
+        "title": "What the buyer told Priya",
+        "text": "The buyer at Wrenfield Industrial says the Sandusky plant is part of their group and already uses the product through the parent. She asked us to stop the plant-maintenance follow-up to the plant, but not to touch the other companies on the list that only look related."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "T06.c4"
+      ],
+      "fields": {}
+    },
+    "gate": "approved"
+  }
+]

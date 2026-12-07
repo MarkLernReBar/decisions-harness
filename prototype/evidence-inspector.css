@@ -1,0 +1,339 @@
+/* Evidence inspector (evidence-inspector.js), drawn inside #row-evidence by workspace.js.
+   Tokens come from workspace.css. Motion is one-shot and event-driven, played by the script
+   (docs/adr/0008-live-ledger-motion.md); nothing here animates on its own. */
+
+.ei { display: grid; gap: 12px; }
+
+.ei-decision {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.ei-k,
+.ei-rule-k,
+.evidence-subhead {
+  font: 600 11px/1.3 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ei-verdict {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.ei-verdict[data-undecided] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--muted);
+}
+.ei-basis { font-size: 12.5px; color: var(--muted); }
+
+.ei-rule {
+  margin: 0;
+  padding: 10px 14px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  font: 15px/1.5 var(--serif);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.ei-rule-k { display: block; margin-bottom: 4px; }
+
+.ei-receipts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.ei-receipt {
+  padding: 10px 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+.ei-receipt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 8px;
+  font: 600 12.5px/1.3 var(--sans);
+  color: var(--ink);
+}
+.ei-file { min-width: 0; overflow-wrap: anywhere; }
+.ei-line { flex: none; font: 500 11.5px/1.3 var(--mono); color: var(--muted); }
+.ei-pairs { display: grid; gap: 2px; margin: 0; }
+.ei-kv {
+  display: grid;
+  grid-template-columns: minmax(84px, 42%) minmax(0, 1fr);
+  gap: 8px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.ei-kv dt { color: var(--muted); overflow-wrap: anywhere; }
+.ei-kv dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ei-kv[data-cited="true"] { background: var(--accent-soft); }
+.ei-kv[data-cited="true"] dd { font-weight: 600; color: var(--accent-ink); }
+
+.ei-receipt[data-kind="absent"] { border-color: #e8d5ae; background: var(--amber-soft); }
+.ei-receipt[data-kind="absent"] .ei-receipt-head,
+.ei-absent { color: var(--amber); }
+.ei-absent { margin: 0; font-size: 12.5px; }
+
+.ei-legend { margin: -4px 0 0; font-size: 11.5px; color: var(--muted); }
+.ei-legend::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(29, 107, 79, 0.28);
+  vertical-align: -1px;
+}
+
+.evidence-subhead { margin: 4px 0 -4px; }
+
+.evidence-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.evidence-keys kbd {
+  display: inline-block;
+  min-width: 18px;
+  margin-right: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line-strong), inset 0 -1px 0 var(--line-strong);
+  font: 600 10.5px/17px var(--sans);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+/* The narrative Evidence column is read in the inspector, so its cell keeps a four-line
+   preview and opens to its full text only while it is being edited. */
+textarea.cell-input.is-narrative {
+  max-block-size: 7.4em;
+  overflow: hidden;
+  resize: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent);
+}
+textarea.cell-input.is-narrative:focus {
+  max-block-size: 20em;
+  overflow: auto;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.evidence-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+
+/* Asking about one record. The composer chip stands where the material count was: it names
+   exactly what the next question sends. */
+.record-scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin-left: 6px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+}
+.record-scope[hidden] { display: none; }
+.record-scope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(280px, 52vw);
+  height: 28px;
+  padding: 0 10px 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 12.5px/1 var(--sans);
+}
+.record-scope-chip span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.record-scope-chip svg,
+.record-scope-clear svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.record-scope-chip svg { width: 15px; height: 15px; }
+.record-scope-clear {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+.record-scope-clear svg { width: 14px; height: 14px; }
+.record-scope-clear:hover { background: var(--accent-soft); color: var(--accent-ink); }
+
+.record-scope-panel {
+  margin: 0 12px 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+.record-scope-panel[hidden] { display: none; }
+.record-scope-lead { margin: 0 0 6px; }
+.record-scope-lead b { font-weight: 600; color: var(--ink); }
+.record-scope-excerpt {
+  max-height: 116px;
+  margin: 0 0 6px;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--card);
+  font: 11.5px/1.5 var(--mono);
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+}
+
+/* The record's name on its way from the inspector to the composer chip. */
+.ei-ghost {
+  position: fixed;
+  z-index: 80;
+  display: block;
+  max-width: 280px;
+  height: 28px;
+  padding: 0 10px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line-strong), 0 12px 28px -12px rgba(22, 33, 28, 0.35);
+  font: 600 12.5px/28px var(--sans);
+  color: var(--accent-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* An answer about one record is titled by that record. */
+.reply-scope { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0; }
+.reply-scope[hidden] { display: none; }
+.reply-record {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 26px;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  font: 600 13px/1.3 var(--sans);
+  color: var(--accent-ink);
+  overflow-wrap: anywhere;
+}
+button.reply-record:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.reply-question { font-size: 13px; color: var(--ink-soft); }
+
+@media (hover: none) {
+  .evidence-keys { display: none; }
+  /* Touch: the 28px chip and clear button get 40px tall targets without growing the row.
+     The wider gap keeps the two targets from overlapping. */
+  .record-scope { gap: 6px; }
+  .record-scope-chip,
+  .record-scope-clear { position: relative; }
+  .record-scope-chip::before,
+  .record-scope-clear::before { content: ''; position: absolute; }
+  .record-scope-chip::before { inset: -6px 0; }
+  .record-scope-clear::before { inset: -6px; }
+}
+
+/* Phone: the inspector is a sheet that rises from the bottom edge. Its head stays in view
+   while the body scrolls and is the handle the sheet is pulled down by. */
+@media (max-width: 560px) {
+  /* The chip rarely fits beside Attach and Paste here; it takes its own line, where a
+     divider would stand alone, and its icon lines up with the Attach icon above it. */
+  .record-scope {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 2px;
+    border-left: 0;
+  }
+  /* A transformed, filtered or will-change ancestor holds a fixed element inside itself. The
+     panel's reveal (workspace.css, kept verbatim) leaves an identity transform and blur(0) in
+     place at rest; while the sheet is open they are dropped, which changes nothing on screen.
+     They are dropped at once: a transition to none would keep them for its 400 ms and hold the
+     sheet inside the panel, out of place, until it ended. */
+  .object-panel[data-open="true"]:has(#row-evidence:not([hidden])) {
+    transform: none;
+    filter: none;
+    will-change: auto;
+    transition: none;
+  }
+  .row-evidence {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    max-height: min(78vh, 640px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 0 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    border-width: 1px 0 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -14px 40px rgba(22, 33, 28, 0.16);
+    scroll-margin-top: 0;
+  }
+  .row-evidence .evidence-head {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 22px 0 10px;
+    background: #fbfaf4;
+    cursor: grab;
+    touch-action: none;
+  }
+  .row-evidence .evidence-head::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: var(--line-strong);
+  }
+  .row-evidence .evidence-head .btn { min-height: 40px; }
+  .row-evidence .evidence-body { margin-top: 0; }
+  .evidence-keys { display: none; }
+  .ei-receipts { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-contrast: more) {
+  .ei-kv[data-cited="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+  .ei-verdict { box-shadow: inset 0 0 0 1px var(--accent-ink); }
+}

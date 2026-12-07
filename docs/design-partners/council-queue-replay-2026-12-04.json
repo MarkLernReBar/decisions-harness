@@ -1,0 +1,466 @@
+{
+  "purpose": "Read-only synthetic queue triage review. One run per input form. No external records or actions.",
+  "models": {
+    "rank": "Qwen3-Reranker-0.6B",
+    "answer": "Qwen3-4B-Instruct-2507"
+  },
+  "sourceFingerprints": {
+    "live.mjs": "24f8a45a1d27442a8f939b114adab77e5befb573eb2ae95067c7aee76f17e052",
+    "work-object.mjs": "e3d359b1914f3d6cee517ef9c8a0feeb2417c3309a5efe64c490267e4cca530f",
+    "first-policy.mjs": "a7b8aac61d657044c2a53564d4c9089cf04da0e43b1f3f5fd1bc2f2cb26526f3",
+    "skill-table.mjs": "ebd8c54527f355a4ea6a92272e25bb080aa3cd55f2941b66e53222fccec41cdd"
+  },
+  "expected": {
+    "L-401": "Covered",
+    "L-402": "Follow up",
+    "L-403": "Assign",
+    "L-404": "Covered"
+  },
+  "baseline": {
+    "query": "SELECT c.\"Lead ID\", CASE\n  WHEN trim(c.\"Assigned owner\") = '' THEN 'Assign'\n  WHEN CAST(c.\"Age hours\" AS INTEGER) > 12\n   AND NOT EXISTS (SELECT 1 FROM activity AS a\n     WHERE a.\"Lead ID\" = c.\"Lead ID\" AND a.Activity = 'Outbound call' AND a.Status = 'Completed') THEN 'Follow up'\n  ELSE 'Covered' END AS disposition\nFROM crm AS c ORDER BY c.\"Lead ID\"",
+    "result": {
+      "L-401": "Covered",
+      "L-402": "Follow up",
+      "L-403": "Assign",
+      "L-404": "Covered"
+    }
+  },
+  "separateExports": {
+    "request": {
+      "prompt": "For my inbound queue review, give Sara one worklist row per lead ID. The CRM export and the engagement export are complete for this period. Match them by Lead ID. Read the assigned owner from CRM. A blank owner takes precedence: Assign even if the lead has been called. If an owned lead is older than 12 hours and has no completed outbound call in engagement, mark Follow up. Otherwise mark Covered. The CRM first-touch field can lag. Use the labels Assign, Follow up, Covered and show the evidence for each row.",
+      "previous": null,
+      "history": [],
+      "sources": [
+        {
+          "id": "crm",
+          "title": "crm-queue.csv",
+          "text": "Lead ID,Account,Assigned owner,Age hours,CRM first touch\nL-401,Copper Finch,Ren,18,\nL-402,Blue Quarry,Kai,20,\nL-403,Indigo Glass,,19,\nL-404,Ochre Loom,Mira,6,"
+        },
+        {
+          "id": "activity",
+          "title": "engagement.csv",
+          "text": "Lead ID,Activity,Status\nL-403,Outbound call,Completed\nL-402,Outbound call,Scheduled\nL-401,Outbound call,Completed"
+        }
+      ]
+    },
+    "result": {
+      "http": 200,
+      "ms": 11707,
+      "events": [
+        {
+          "type": "status",
+          "message": "Reading the material you supplied…"
+        },
+        {
+          "type": "status",
+          "message": "Choosing the parts that matter with Qwen3-Reranker-0.6B…"
+        },
+        {
+          "type": "status",
+          "message": "Copying values from the sheet, not from the model…"
+        },
+        {
+          "type": "status",
+          "message": "Working out the analysed columns with Qwen3-4B-Instruct-2507…"
+        },
+        {
+          "type": "status",
+          "message": "Laying out the object…"
+        },
+        {
+          "type": "status",
+          "message": "The layout reply was incomplete. Choosing a simpler view…"
+        },
+        {
+          "type": "answer",
+          "text": "One row per lead ID with assigned owner, age, and follow-up status based on CRM and engagement data. 29 cells are blank; the notes say which.",
+          "object": {
+            "title": "Inbound Queue Worklist",
+            "kind": "table",
+            "fields": [
+              "Lead ID",
+              "Account",
+              "Assigned owner",
+              "Age hours",
+              "CRM first touch",
+              "Activity",
+              "Status",
+              "Label",
+              "Evidence"
+            ],
+            "columns": [
+              {
+                "field": "Lead ID",
+                "kind": "sourced",
+                "basis": "directly from crm-queue.csv"
+              },
+              {
+                "field": "Account",
+                "kind": "sourced",
+                "basis": "directly from crm-queue.csv"
+              },
+              {
+                "field": "Assigned owner",
+                "kind": "sourced",
+                "basis": "directly from crm-queue.csv"
+              },
+              {
+                "field": "Age hours",
+                "kind": "sourced",
+                "basis": "directly from crm-queue.csv"
+              },
+              {
+                "field": "CRM first touch",
+                "kind": "sourced",
+                "basis": "directly from crm-queue.csv"
+              },
+              {
+                "field": "Activity",
+                "kind": "sourced",
+                "basis": "directly from engagement.csv"
+              },
+              {
+                "field": "Status",
+                "kind": "sourced",
+                "basis": "directly from engagement.csv"
+              },
+              {
+                "field": "Label",
+                "kind": "derived",
+                "basis": "If Assigned owner is blank, assign label 'Assign'. If owner≠"
+              },
+              {
+                "field": "Evidence",
+                "kind": "narrative",
+                "basis": "Reason for label: e.g., 'Owner missing, so assign'; or 'Lead"
+              }
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "L-401",
+                  "Copper Finch",
+                  "Ren",
+                  "18",
+                  "",
+                  "",
+                  "",
+                  "Assign",
+                  "Assigned owner: Ren, Age hours: 18, no outbound call completed"
+                ],
+                "sources": [
+                  "crm"
+                ]
+              },
+              {
+                "cells": [
+                  "L-402",
+                  "Blue Quarry",
+                  "Kai",
+                  "20",
+                  "",
+                  "",
+                  "",
+                  "Follow up",
+                  "Assigned owner: Kai, Age hours: 20, no completed outbound call"
+                ],
+                "sources": [
+                  "crm"
+                ]
+              },
+              {
+                "cells": [
+                  "L-403",
+                  "Indigo Glass",
+                  "",
+                  "19",
+                  "",
+                  "",
+                  "",
+                  "Follow up",
+                  "No assigned owner, Age hours: 19, no completed outbound call"
+                ],
+                "sources": [
+                  "crm"
+                ]
+              },
+              {
+                "cells": [
+                  "L-404",
+                  "Ochre Loom",
+                  "Mira",
+                  "6",
+                  "",
+                  "",
+                  "",
+                  "Covered",
+                  ""
+                ],
+                "sources": [
+                  "crm"
+                ]
+              },
+              {
+                "cells": [
+                  "L-403",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "Outbound call",
+                  "Completed",
+                  "",
+                  "Outbound call completed for L-403, but not relevant to assignment logic"
+                ],
+                "sources": [
+                  "activity"
+                ]
+              },
+              {
+                "cells": [
+                  "L-402",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "Outbound call",
+                  "Scheduled",
+                  "",
+                  "Scheduled outbound call for L-402, not completed, no action taken"
+                ],
+                "sources": [
+                  "activity"
+                ]
+              },
+              {
+                "cells": [
+                  "L-401",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "Outbound call",
+                  "Completed",
+                  "",
+                  "Outbound call completed for L-401, but not relevant to assignment logic"
+                ],
+                "sources": [
+                  "activity"
+                ]
+              }
+            ],
+            "notes": [
+              "“Activity” is not a column of crm-queue.csv. Kept blank.",
+              "“Status” is not a column of crm-queue.csv. Kept blank.",
+              "“CRM first touch” is blank where the material states no value (line 2, line 3, line 4, line 5). Kept blank.",
+              "“Assigned owner” is blank where the material states no value (line 4). Kept blank.",
+              "“Account” is not a column of engagement.csv. Kept blank.",
+              "“Assigned owner” is not a column of engagement.csv. Kept blank.",
+              "“Age hours” is not a column of engagement.csv. Kept blank.",
+              "“CRM first touch” is not a column of engagement.csv. Kept blank.",
+              "4 worked-out cells are blank: no value came back for them, or the value that came back could not be checked against the row.",
+              "Cleared because the numbers or the comparison did not check out: “12” is not in the material and is not arithmetic on the row’s own numbers. (Evidence).",
+              "7 cells describe something as absent. Read those as “no record in the material”, which is not proof it did not happen."
+            ],
+            "blocks": [
+              {
+                "view": "table",
+                "title": "Inbound Queue Worklist",
+                "fields": [
+                  "Lead ID",
+                  "Account",
+                  "Assigned owner",
+                  "Age hours",
+                  "CRM first touch",
+                  "Activity",
+                  "Status",
+                  "Label",
+                  "Evidence"
+                ]
+              }
+            ]
+          },
+          "citations": [
+            "crm",
+            "activity"
+          ],
+          "sources": []
+        }
+      ]
+    }
+  },
+  "joinedExport": {
+    "request": {
+      "prompt": "For my inbound queue review, give Sara one worklist row per lead ID. This complete queue export has one row per lead, with the CRM owner and a Completed outbound call column from engagement. Read the assigned owner from the row. A blank owner takes precedence: Assign even if the lead has been called. If an owned lead is older than 12 hours and has no completed outbound call in engagement, mark Follow up. Otherwise mark Covered. The CRM first-touch field can lag. Use the labels Assign, Follow up, Covered and show the evidence for each row.",
+      "previous": null,
+      "history": [],
+      "sources": [
+        {
+          "id": "reconciled",
+          "title": "queue-with-engagement.csv",
+          "text": "Lead ID,Account,Assigned owner,Age hours,CRM first touch,Completed outbound call\nL-401,Copper Finch,Ren,18,,Yes\nL-402,Blue Quarry,Kai,20,,No\nL-403,Indigo Glass,,19,,Yes\nL-404,Ochre Loom,Mira,6,,No"
+        }
+      ]
+    },
+    "result": {
+      "http": 200,
+      "ms": 8548,
+      "events": [
+        {
+          "type": "status",
+          "message": "Reading the material you supplied…"
+        },
+        {
+          "type": "status",
+          "message": "Choosing the parts that matter with Qwen3-Reranker-0.6B…"
+        },
+        {
+          "type": "status",
+          "message": "Copying values from the sheet, not from the model…"
+        },
+        {
+          "type": "status",
+          "message": "Working out the analysed columns with Qwen3-4B-Instruct-2507…"
+        },
+        {
+          "type": "status",
+          "message": "Laying out the object…"
+        },
+        {
+          "type": "status",
+          "message": "The layout reply was incomplete. Choosing a simpler view…"
+        },
+        {
+          "type": "answer",
+          "text": "One row per lead ID with assigned owner, age, and follow-up status based on ownership and outbound call completion. 2 cells are blank; the notes say which.",
+          "object": {
+            "title": "Inbound Queue Worklist for Sara",
+            "kind": "table",
+            "fields": [
+              "Lead ID",
+              "Account",
+              "Assigned owner",
+              "Age hours",
+              "CRM first touch",
+              "Completed outbound call",
+              "Label",
+              "Evidence"
+            ],
+            "columns": [
+              {
+                "field": "Lead ID",
+                "kind": "sourced",
+                "basis": "Directly from the input table"
+              },
+              {
+                "field": "Account",
+                "kind": "sourced",
+                "basis": "Directly from the input table"
+              },
+              {
+                "field": "Assigned owner",
+                "kind": "sourced",
+                "basis": "Directly from the input table; blank takes precedence"
+              },
+              {
+                "field": "Age hours",
+                "kind": "sourced",
+                "basis": "Directly from the input table"
+              },
+              {
+                "field": "CRM first touch",
+                "kind": "sourced",
+                "basis": "Directly from the input table"
+              },
+              {
+                "field": "Completed outbound call",
+                "kind": "sourced",
+                "basis": "Directly from the input table"
+              },
+              {
+                "field": "Label",
+                "kind": "derived",
+                "basis": "If Assigned owner is blank, assign 'Assign'. If Assigned is"
+              },
+              {
+                "field": "Evidence",
+                "kind": "narrative",
+                "basis": "Reason for label: e.g., 'Blank owner → Assign', 'Older than"
+              }
+            ],
+            "rows": [
+              {
+                "cells": [
+                  "L-401",
+                  "Copper Finch",
+                  "Ren",
+                  "18",
+                  "",
+                  "Yes",
+                  "Assign",
+                  ""
+                ],
+                "sources": [
+                  "reconciled"
+                ]
+              }
+            ],
+            "notes": [
+              "Showing rows where “Lead ID” is “L-401”. 3 of 4 rows are not shown.",
+              "“CRM first touch” is blank where the material states no value (line 2). Kept blank.",
+              "1 worked-out cell is blank: no value came back for it, or the value that came back could not be checked against the row.",
+              "Cleared because the numbers or the comparison did not check out: “12” is not in the material and is not arithmetic on the row’s own numbers. (Evidence).",
+              "1 cell describes something as absent. Read it as “no record in the material”, which is not proof it did not happen."
+            ],
+            "blocks": [
+              {
+                "view": "table",
+                "title": "Inbound Queue Worklist for Sara",
+                "fields": [
+                  "Lead ID",
+                  "Account",
+                  "Assigned owner",
+                  "Age hours",
+                  "CRM first touch",
+                  "Completed outbound call",
+                  "Label",
+                  "Evidence"
+                ]
+              }
+            ]
+          },
+          "citations": [
+            "reconciled"
+          ],
+          "sources": []
+        }
+      ]
+    }
+  },
+  "comparison": [
+    [
+      "L-401",
+      "Covered",
+      "Assign",
+      "Assign"
+    ],
+    [
+      "L-402",
+      "Follow up",
+      "Follow up",
+      "Omitted"
+    ],
+    [
+      "L-403",
+      "Assign",
+      "Follow up",
+      "Omitted"
+    ],
+    [
+      "L-404",
+      "Covered",
+      "Covered",
+      "Omitted"
+    ]
+  ]
+}

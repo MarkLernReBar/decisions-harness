@@ -1,0 +1,78 @@
+job_id,persona,job,shape,confidence,shapes_involved,two_or_more_shapes,classifier
+T01,Tess,Explain a collision between account owners,investigate,1.0,investigate,no,auto
+T02,Tess,Screen a list before outreach,screen,1.0,screen,no,auto
+T03,Tess,Give a CRM field a business definition,define,1.0,define,no,auto
+T04,Tess,Establish what a campaign contributed,measure,1.0,measure,no,auto
+T05,Tess,Change routing without disturbing existing books,change,1.0,change,no,auto
+T06,Tess,Contain outreach to an existing customer,investigate,0.48,investigate + change + screen,yes,review
+T07,Tess,Clear the operations exception queue,screen,0.87,screen,no,auto
+T08,Tess,Answer a rep during a live call,screen,0.97,screen,no,auto
+T09,Tess,Defend a number before close,measure,0.99,measure,no,auto
+T10,Tess,Retire a dashboard or report safely,change,1.0,change,no,auto
+T11,Tess,Teach someone to answer the next question,communicate,1.0,communicate,no,auto
+T12,Tess,Size a strategic coverage or segment decision,plan,1.0,plan,no,auto
+T13,Tess,Align operational and financial definitions,measure,0.65,measure + define,yes,review
+T14,Tess,Repair one deteriorating source,investigate,0.9,investigate,no,auto
+T15,Tess,Observe how a rep actually works,investigate,0.8,investigate,no,review
+T16,Tess,Carry a sales promise into implementation,investigate,0.66,investigate + change,yes,review
+T17,Tess,Hand an investigation to another operator,communicate,0.84,communicate,no,review
+N01,Nadia,Explain pipeline movement before the review,investigate,0.92,investigate,no,auto
+N02,Nadia,Check the number on a leadership slide,measure,0.99,measure,no,auto
+N03,Nadia,Record a decision and its effective date,define,0.99,define,no,auto
+N04,Nadia,Model a delayed hire in the meeting,plan,1.0,plan,no,auto
+N05,Nadia,Reconcile the operating book to Finance close,measure,0.84,measure,no,review
+N06,Nadia,Resolve the evidence in a credit dispute,investigate,0.67,investigate + define,yes,review
+N07,Nadia,Find structural errors in the commercial model,screen,0.75,screen + monitor,yes,review
+N08,Nadia,Onboard a rep to quota and credit,communicate,1.0,communicate,no,auto
+N09,Nadia,Publish a ruling where reps work,communicate,0.97,communicate,no,auto
+N10,Nadia,Rebuild coverage after a reorg,plan,0.82,plan + measure,yes,review
+N11,Nadia,Set out the evidence for a ramp assumption,plan,0.85,plan,no,auto
+N12,Nadia,Prepare the quarterly business review,measure,0.86,measure,no,auto
+N13,Nadia,Turn a definition into implementable cases,define,0.54,define + communicate,yes,review
+N14,Nadia,Coordinate shared European coverage,plan,0.95,plan,no,auto
+N15,Nadia,Coach the analyst to run the review,communicate,0.87,communicate,no,auto
+M01,Mateo,Find records that have no workable owner,screen,0.96,screen,no,auto
+M02,Mateo,Answer an ownership question in the moment,screen,0.71,screen + define,yes,review
+M03,Mateo,Work a shift in the overflow queue,investigate,0.89,investigate,no,auto
+M04,Mateo,Investigate missed first-touch targets,investigate,0.53,investigate + screen,yes,review
+M05,Mateo,Check whether acceptance led to real work,investigate,0.95,investigate,no,auto
+M06,Mateo,Keep a handoff rule usable,define,0.83,define + communicate,yes,review
+M07,Mateo,Clear questions in office hours,communicate,0.93,communicate,no,auto
+M08,Mateo,Check the first follow-up after an event,investigate,0.69,investigate + screen,yes,review
+M09,Mateo,Refresh territory lists,screen,0.41,screen + change,yes,review
+M10,Mateo,Arrange temporary coverage,change,0.57,change + define,yes,review
+M11,Mateo,Resolve a partner-registration collision,investigate,1.0,investigate,no,auto
+M12,Mateo,Pilot a new commercial motion,change,0.77,change,no,review
+M13,Mateo,Prune the operating playbook,define,1.0,define,no,auto
+M14,Mateo,Plan next quarter's frontline coverage,plan,1.0,plan,no,auto
+A01,Asha,Detect a feed that went quiet,monitor,0.99,monitor,no,auto
+A02,Asha,"Triage requests for fields, views and reports",change,0.72,change + screen,yes,review
+A03,Asha,Repair partial writes and duplicate tasks,change,0.88,change,no,auto
+A04,Asha,Explain a single surprising CRM value,investigate,1.0,investigate,no,auto
+A05,Asha,Review the proposed CRM writes,change,1.0,change,no,auto
+A06,Asha,Maintain replay cases,monitor,0.92,monitor,no,auto
+A07,Asha,Verify that a queue earns its place,investigate,0.7,investigate + monitor,yes,review
+A08,Asha,Make operational alerts actionable,monitor,0.98,monitor,no,auto
+A09,Asha,Pause and resume jobs across a freeze,change,0.99,change,no,auto
+A10,Asha,Maintain integration access,change,0.92,change,no,auto
+A11,Asha,Retire redundant fields without breaking consumers,change,1.0,change,no,auto
+A12,Asha,Check enrichment match quality and cost,measure,0.85,measure,no,auto
+A13,Asha,Rehearse peak renewal volume,monitor,0.92,monitor,no,auto
+A14,Asha,Supply a signal to a growth experiment,change,0.87,change,no,auto
+A15,Asha,Correct a product signal attributed to the wrong plant,change,0.97,change,no,auto
+E01,Ellis,Translate a growth idea into a testable audience,plan,0.4,plan + screen,yes,review
+E02,Ellis,Build an economically usable cohort,measure,0.38,measure + plan + screen,yes,review
+E03,Ellis,Apply eligibility and suppressions,screen,1.0,screen,no,auto
+E04,Ellis,Audit high-confidence matches,investigate,0.51,investigate + screen,yes,review
+E05,Ellis,Prove a buying signal works on the phone,communicate,0.55,communicate + investigate,yes,review
+E06,Ellis,Draft a message and a useful variant,communicate,1.0,communicate,no,auto
+E07,Ellis,Launch an approved cohort,change,0.8,change,no,review
+E08,Ellis,Measure the cohort honestly,measure,1.0,measure,no,auto
+E09,Ellis,Decide whether the play deserves another cohort,plan,0.66,plan + measure,yes,review
+E10,Ellis,Learn from the accounts reps discard,investigate,0.51,investigate + change,yes,review
+E11,Ellis,Diagnose a bounce spike or reply collapse,investigate,0.99,investigate,no,auto
+E12,Ellis,Restore a broken growth workflow,change,0.87,change,no,auto
+E13,Ellis,Stop paying for enrichment that earns nothing,measure,0.76,measure,no,review
+E14,Ellis,Triage competing requests for more accounts,screen,0.69,screen + plan,yes,review
+E15,Ellis,Map sibling plants for an expansion conversation,screen,0.75,screen + investigate,yes,review
+E16,Ellis,Recover unworked accounts before buying another list,screen,0.53,screen + measure,yes,review

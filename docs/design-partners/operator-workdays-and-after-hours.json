@@ -1,0 +1,445 @@
+[
+  {
+    "name": "Tess Rios",
+    "role": "Director of GTM Operations & Systems",
+    "org": "Kilnpath Software",
+    "source": "session-01#msg=1637",
+    "day": [
+      {
+        "time": "07:40",
+        "kind": "Daily opening",
+        "job": "Read the overnight exceptions before Slack",
+        "action": "Compare sync failures with earlier days. In her example, nine ownership records fail. She fixes three routine cases and parks six that would change someone’s book, recording the error signature for follow-up."
+      },
+      {
+        "time": "08:20",
+        "kind": "Daily rep support",
+        "job": "Answer the customer-status lookups",
+        "action": "Open account and parent records for reps starting calls. Return IDs where the match is clear and name the unresolved possibilities. A lookup that turns into an ownership dispute goes into a separate investigation."
+      },
+      {
+        "time": "09:00–10:30",
+        "kind": "Review-day block",
+        "job": "Prepare and defend the coverage number",
+        "action": "Read the opportunity query, attribution fields and exception list. Take the CRO a number, its uncertainty and two deals needing a human call. Learn which figure the CRO will repeat so Tess knows what to double-check. Leadership decides coverage."
+      },
+      {
+        "time": "10:40",
+        "kind": "Deadline interruption",
+        "job": "Screen a webinar list before the 11:30 send",
+        "action": "Imani asks for help. Check the audience against customers, active opportunities, implementations and recent touches. Send back the named records, counts and matching method. The scheduled replay loses its slot."
+      },
+      {
+        "time": "11:30",
+        "kind": "Rotating deep work",
+        "job": "Make an ambiguous field usable",
+        "action": "One team counts trials and another counts completed evaluations. Test the boundary on three records, trace the consumers and draft the population rule and exclusions. Send the owner the two questions that still need a business decision."
+      },
+      {
+        "time": "13:15",
+        "kind": "Deferred requests and coaching",
+        "job": "Resolve what the morning lookups exposed",
+        "action": "Build a dated account history for a rep and CS lead who both claim it. Give their managers the same timeline and ask for a ruling. Review Maya’s work with her rather than silently taking it over."
+      },
+      {
+        "time": "15:00",
+        "kind": "Build-and-test block",
+        "job": "Try a standing check against known records",
+        "action": "Run a named sandbox sample with known failures and clean controls. The check catches the three expected failures but also stops two controls. Record those examples and queue the next test."
+      },
+      {
+        "time": "16:30",
+        "kind": "Daily close",
+        "job": "Leave Maya a resumable job",
+        "action": "Write what changed, what is parked, who owes a decision and what to open first tomorrow. Today that includes six ownership exceptions, the unsigned definition, the sandbox rerun and Leah’s correction to the proposed field values."
+      }
+    ],
+    "incidents": [
+      {
+        "title": "A sequence is sending to customers who should be suppressed",
+        "when": "Immediate while messages are leaving or the next send precedes the next staffed check. A rep report or a pre-send check reveals the affected records.",
+        "first": "Tess can pause the sequence and suppress the affected set. Imani owns the campaign decision.",
+        "contain": "Pause first. Read the recipient history, identify who was already reached and hold the remaining affected records.",
+        "proof": "The sending system shows the pause, the sent count is known and no further affected messages leave.",
+        "later": "Trace the failed suppression and agree on a permanent change with Sales and CS. The campaign owner decides whether to cancel or resume."
+      },
+      {
+        "title": "The CRO’s morning deck contains a wrong number",
+        "when": "Time-sensitive correction. In the described case it can still be changed before the morning meeting.",
+        "first": "Tess flags the affected figure to the CRO or presenter in the channel where she gave it.",
+        "contain": "Trace the number to its source, prepare the correction and tell the presenter which version to use.",
+        "proof": "The presenter has the corrected figure before it is repeated.",
+        "later": "Reconcile the wider reporting problem during working hours."
+      },
+      {
+        "title": "A customer is about to be promised an unsupported feature",
+        "when": "Immediate for the person holding the customer conversation. It is a business escalation to CS.",
+        "first": "Leah or the CS lead controls the conversation. Tess supplies the evidence.",
+        "contain": "Find the contract or opportunity record showing what was sold and get it to Leah before the call.",
+        "proof": "Leah has the record in time to correct what is said to the customer.",
+        "later": "Review why the promise was unclear and whether the handoff needs changing."
+      }
+    ],
+    "coverage": "No formal GTM rota was identified. A few leaders text her directly. Tess can contain CRM or outreach problems within her remit. Product Engineering has its own on-call path.",
+    "bump": "An imminent webinar send displaces a planned sandbox replay. Tess leaves the displaced work and outstanding tests in writing for Maya and tomorrow’s review.",
+    "nonpage": "A leader texts at night that pipeline looks off. With no customer action or publication before morning, put it first in the morning review."
+  },
+  {
+    "name": "Nadia Iqbal",
+    "role": "Senior Manager, Revenue Operations",
+    "org": "Lindenfold Software",
+    "source": "session-08#msg=838",
+    "day": [
+      {
+        "time": "06:40",
+        "kind": "Daily opening at home",
+        "job": "Scan for cutoffs before the inbox takes over",
+        "action": "Read Europe’s overnight Slack handoff, especially anything involving payout, a closed period or a deck about to circulate. Write three priorities and one deliberately deferred item."
+      },
+      {
+        "time": "08:00",
+        "kind": "Morning casework",
+        "job": "Prepare a manager’s credit-dispute page",
+        "action": "Open the opportunity, dated territory agreement and yesterday’s snapshot. Write what moved, its effect on the rep and who decides. An upset manager calls at 08:40. Nadia takes the call and finishes the written account before starting another case."
+      },
+      {
+        "time": "09:15",
+        "kind": "When a figure is due out",
+        "job": "Check the number the presenter will repeat",
+        "action": "Put the source query beside the last signed definition. Reconcile to the underlying records. Tell the presenter whether a difference reflects bad data, a disputed definition or actual movement."
+      },
+      {
+        "time": "10:30",
+        "kind": "Rotating deep work",
+        "job": "Rebuild the part of the plan that changed",
+        "action": "On this day a hire slips. Change the start in the working scenario, preserve the submitted plan and show four months of capacity. Other days this block goes to definition examples or reconciliation."
+      },
+      {
+        "time": "12:15",
+        "kind": "Midday break",
+        "job": "Make room for a difficult conversation",
+        "action": "Take a walking lunch, sometimes with the one sensitive call she has been avoiding. Any ruling that matters still needs a written record."
+      },
+      {
+        "time": "13:30",
+        "kind": "Analyst review",
+        "job": "Review Jules’s movement list",
+        "action": "Pick an ambiguous inclusion and exclusion. Ask Jules to explain both so she can defend the reasoning when she presents. Give her the judgment to work through."
+      },
+      {
+        "time": "15:00",
+        "kind": "Close-cycle dependent",
+        "job": "Reconcile Finance variances or repair hygiene",
+        "action": "During close, classify each variance and name the owner. Outside close, turn unmapped reps, orphan plants or occupied-looking vacant seats into a correction specification for Data."
+      },
+      {
+        "time": "16:30",
+        "kind": "After a ruling",
+        "job": "Close the loop with managers and reps",
+        "action": "Publish the agreed interpretation where reps look, with two worked examples. Check whether the same question comes back. A published answer that leaves them guessing needs work."
+      },
+      {
+        "time": "17:30–18:15",
+        "kind": "Daily close",
+        "job": "Leave the next decision and evidence together",
+        "action": "Before leaving, record unresolved cases, who can decide, what evidence is outstanding and tomorrow’s first check. Jules can continue the analysis. Corrected books or a financial decision go through the appropriate owner."
+      }
+    ],
+    "incidents": [
+      {
+        "title": "A payroll file is about to pay reps incorrectly",
+        "when": "Immediate if the payroll cutoff will pass before the issue can be addressed. A wrong transfer date can leave a rep underpaid for a cycle.",
+        "first": "Payroll Ops or Finance responds first. Nadia is the business escalation for scoping the error.",
+        "contain": "Compare the file with the effective agreement, identify the known affected reps and tell Finance what remains unknown. Finance or the controller authorizes holding or adjusting the run.",
+        "proof": "Finance confirms the hold or correction in writing and the affected rep knows what will happen and when.",
+        "later": "Complete the broader reconciliation and root-cause work after the immediate cutoff is protected."
+      },
+      {
+        "title": "New bookings are continuously assigned to the wrong territory",
+        "when": "Immediate while new assignments are accumulating. An isolated old error has different urgency.",
+        "first": "Data Engineering handles a faulty job. Nadia investigates incorrect application of a rule. Sales leadership owns a freeze that changes book assignment.",
+        "contain": "Bound the affected accounts, obtain the sales VP’s decision on freezing reassignments and capture the last bad assignment time.",
+        "proof": "No new misattributions appear after that timestamp, and the already-affected set is counted.",
+        "later": "Rebuild the historical books and settle credit with the authorized owners."
+      },
+      {
+        "title": "A board or leadership deck has a wrong figure",
+        "when": "Deadline-driven. In this example the deck can be corrected before presentation.",
+        "first": "Nadia alerts the presenter and her VP. The presenter owns distribution.",
+        "contain": "Name the disputed figure and version, reconcile it, and get the correction to whoever will present it.",
+        "proof": "The presenter can identify the corrected figure and its supporting records.",
+        "later": "Address the broader reporting discrepancy after the meeting risk is handled."
+      }
+    ],
+    "coverage": "No formal RevOps rota was identified. Payroll Ops, the controller or Nadia’s VP may call her for business analysis. Jules covers analysis. Her VP is the escalation for an authority gap.",
+    "bump": "A manager’s call interrupts the credit dispute. She protects the written ruling by completing it immediately afterward, even when it delays the next block.",
+    "nonpage": "A rep reports a large pipeline drop at 21:40 before a 09:00 forecast call. The records are intact and no payment or irreversible action is pending. Nadia takes it in the morning."
+  },
+  {
+    "name": "Mateo Reyes",
+    "role": "GTM Operations Business Partner",
+    "org": "Lindenfold Software",
+    "source": "session-09#msg=824",
+    "day": [
+      {
+        "time": "07:40",
+        "kind": "Daily opening at home",
+        "job": "Choose the one overnight thread that cannot wait",
+        "action": "Scan EMEA Slack, live-buyer ownership questions and notices of Revenue Systems changes. Check leadership email for anything that changes the day. Decide what needs attention before 08:30."
+      },
+      {
+        "time": "08:15",
+        "kind": "Daily exception sweep",
+        "job": "Give unowned work a reachable owner",
+        "action": "Compare the saved Salesforce report with yesterday: missing owner, departed owner, two owners or wrong region. Assign a genuinely unowned record under the existing rule. Send contested named accounts to the regional manager with the timeline. On Mondays, prepare Sara’s missed-touch list against Outreach and the overflow sheet."
+      },
+      {
+        "time": "08:50",
+        "kind": "Live rep interruption",
+        "job": "Settle the next contact while a buyer is waiting",
+        "action": "A rep asks who should act after two reps emailed a plant or a partner claim appeared. Apply the rules of engagement or name the exception owner. Resume the saved report at the next row."
+      },
+      {
+        "time": "09:30",
+        "kind": "Twice-weekly observation",
+        "job": "Sit in the overflow queue with a rep",
+        "action": "Watch where one shift’s work stalls, including steps the dashboard says were completed. On other days use the block to speak with a manager."
+      },
+      {
+        "time": "10:30",
+        "kind": "Protected writing on selected days",
+        "job": "Produce a rule or build specification",
+        "action": "Write the one-page handoff, expected behavior for Revenue Systems or an event triage sheet. A field-event list with suspect routing can displace this block because it has a fixed handoff date."
+      },
+      {
+        "time": "12:00",
+        "kind": "Midday break",
+        "job": "Step away before the afternoon casework",
+        "action": "Mateo describes taking about forty minutes away from the desk before moving into sampling and manager conversations."
+      },
+      {
+        "time": "13:00",
+        "kind": "Rotating sampling",
+        "job": "Establish what happened to a small set of records",
+        "action": "Trace event follow-up into the receiving region, compare partner registration dates with rep activity, or compare CRM acceptance with an actual Outreach touch. Give the relevant owner a short, dated evidence page."
+      },
+      {
+        "time": "14:30",
+        "kind": "Manager conversations",
+        "job": "Agree how the next case will be handled",
+        "action": "Speak with Sara, Dev or a regional manager about a rule their team relies on. Mateo keeps the conversation himself. Managers retain disputed books and Partnerships retains sourcing decisions."
+      },
+      {
+        "time": "16:15",
+        "kind": "Daily close",
+        "job": "Assign the open threads before leaving",
+        "action": "Give each item a name, the specific decision needed and a due time in Slack. A disputed book waiting on a manager and a rollout waiting on a date go to the top of tomorrow’s list."
+      }
+    ],
+    "incidents": [
+      {
+        "title": "A new rule sends a region’s inbound to the wrong queue",
+        "when": "Immediate while the bad batch grows and reps are contacting buyers. Reps may be the first to report out-of-region records.",
+        "first": "The on-shift manager or Revenue Systems can receive the first report. When reached, Mateo and the engineer work together.",
+        "contain": "Mateo holds the pilot and asks reps to stop working the affected batch. The engineer reverts routing. Regional managers decide book changes.",
+        "proof": "Check newly created records in the receiving queues. Mateo’s example was watching an hour of arrivals and inspecting the first twenty. That was his incident check, not a standing SLA.",
+        "later": "Reconcile earlier misroutes, communicate to affected reps and review the rollout."
+      },
+      {
+        "title": "Two people are about to give a live buyer conflicting instructions",
+        "when": "Immediate if the second contact is about to reach the same named buyer. An internal ownership argument alone can wait.",
+        "first": "The rep alerts Mateo. Dev can intervene on the partner side and the regional manager on the sales side.",
+        "contain": "Show both owners the thread and agree on one person to continue. The authorized owner pauses the duplicate outreach.",
+        "proof": "The buyer has one active thread and one recognized contact, and the second outreach is stopped.",
+        "later": "Settle longer-term sourcing and account credit with the respective owners."
+      },
+      {
+        "title": "A partner receives records outside its scope",
+        "when": "Immediate exposure if the share remains accessible.",
+        "first": "Mateo alerts his GTM Ops lead, the relationship owner and the security response owner. Access must be contained by someone able to revoke it.",
+        "contain": "Take down or request revocation of the exposed share and establish which file, recipients and records were involved. Route the incident through the responsible owners.",
+        "proof": "Access to the shared link is revoked and its known scope is documented. Copies already downloaded remain a separate question for the response owner.",
+        "later": "Reissue only the intended records under the owner’s direction and revisit the export process."
+      }
+    ],
+    "coverage": "Mateo reports no assigned shift and no history of being paged. Overnight, the manager on duty, Revenue Systems or CS follows its own chain. Mateo usually reconstructs the frontline impact the next morning.",
+    "bump": "A field-event export appears to route plants to the wrong region. Mateo checks the export and prior event touches immediately. The writing block moves to Thursday.",
+    "nonpage": "A territory transfer arrived one day early for a single rep. Nobody is contacting the buyer and the change is reversible. It waits until morning."
+  },
+  {
+    "name": "Asha Benjamin",
+    "role": "Senior GTM Systems Engineer",
+    "org": "Lindenfold Software",
+    "source": "session-10#msg=594",
+    "day": [
+      {
+        "time": "07:55",
+        "kind": "Daily opening",
+        "job": "Check arrival patterns before Slack",
+        "action": "Open the freshness view, run logs and Snowflake load timestamps. Look for missing windows, abnormal row counts or late arrivals even when the job reports success. Let it catch up, pause it, or give Data Engineering the upstream evidence."
+      },
+      {
+        "time": "08:25",
+        "kind": "Daily intake",
+        "job": "Sort the queue without beginning repairs",
+        "action": "Read European handoffs, Slack and tickets. Decide who needs a response today and what can be scheduled. Protect the morning against the first request consuming it."
+      },
+      {
+        "time": "08:45",
+        "kind": "Rep and CS replies",
+        "job": "Trace a surprising field back to its first wrong value",
+        "action": "Open the source event and CRM field history. Give the rep or CSM a record-level explanation, or acknowledge the bad value and say when the scoped answer will arrive."
+      },
+      {
+        "time": "10:00",
+        "kind": "Rotating deep work",
+        "job": "Prepare an inspectable technical change",
+        "action": "Review a proposed write set, maintain replay cases, or trace field consumers and vendor match quality. At 10:40 a rep sends a cropped screenshot mid-deal. Ask for the ID, commit to a response time and move undated dependency work to Thursday."
+      },
+      {
+        "time": "12:15",
+        "kind": "Daily second look",
+        "job": "Catch a job that broke after the morning check",
+        "action": "Reopen the feeds and run status. An expired token or partial run since arrival matters more than the earlier green result."
+      },
+      {
+        "time": "13:00",
+        "kind": "Review slot on selected days",
+        "job": "Approve the technical safety of a change",
+        "action": "Walk the builder or field owner through before-and-after values, awkward records and rollback. Sign the technical side or block the write. On days without a review, use the slot for deferred replies."
+      },
+      {
+        "time": "14:00",
+        "kind": "Routine cleanup",
+        "job": "Repair failed writes and duplicates",
+        "action": "Determine which records are missing or duplicated. Choose targeted repair or a replay and check the actual values the downstream user sees. Leave the affected team a plain-language note."
+      },
+      {
+        "time": "15:15",
+        "kind": "Periodic operations",
+        "job": "Check whether queues, alerts and vendors are useful",
+        "action": "On selected days, sit with the people using the queue, tune a noisy threshold or compare provider volume with the contract. These compete for the same block."
+      },
+      {
+        "time": "16:30",
+        "kind": "Daily close",
+        "job": "Verify what will run after she leaves",
+        "action": "Confirm any intended resumption, inspect the first resulting records, and account for jobs that should stay paused. List outstanding cases, who is waiting and what to inspect at the next morning’s feed check."
+      }
+    ],
+    "incidents": [
+      {
+        "title": "A mapping is actively writing to the wrong accounts",
+        "when": "Immediate while incorrect writes accumulate, particularly when they trigger outbound tasks or customer contact.",
+        "first": "Platform on-call handles infrastructure incidents. Asha owns a mapping fault when reached. The business owner approves changes to policy meaning.",
+        "contain": "Pause the writer. Find the first incorrect write and affected IDs. Keep the repair decision separate from the authority to stop.",
+        "proof": "Confirm bad writes cease. After a controlled restart, inspect the first clean destination records and confirm the bad pattern does not return.",
+        "later": "Plan the historical repair and coordinate any customer communication with CS."
+      },
+      {
+        "title": "Yesterday’s feed silently stopped",
+        "when": "In Asha’s example queues stop filling, but no incorrect outbound writes are occurring. This gets business-hours recovery.",
+        "first": "Asha usually detects it in the morning freshness check and involves the upstream data owner.",
+        "contain": "Warn the queue owner, hold use of stale results as appropriate, locate the missing input window and recover the feed.",
+        "proof": "New inputs and destination records appear for the expected window, and missed records are accounted for.",
+        "later": "Review why freshness monitoring did not surface the problem earlier."
+      },
+      {
+        "title": "A service credential expires mid-batch",
+        "when": "Usually self-limiting when writes fail cleanly. A time-critical live dependency or unsafe retry changes the assessment.",
+        "first": "Asha owns the integration credential. Job infrastructure can involve platform on-call.",
+        "contain": "Establish which records succeeded before expiry. Restore authorized access, verify a destination write and reconcile the partial batch before retrying.",
+        "proof": "A real destination record confirms recovery and the rerun does not duplicate already completed work.",
+        "later": "Handle routine rotation and the broader cleanup in the staffed window when no harm is spreading."
+      }
+    ],
+    "coverage": "Monitoring points to platform on-call. Asha has no confirmed personal Revenue Systems rotation or known overnight mapping backup. A semantic mapping error can therefore survive until a rep reports it or she checks the next morning.",
+    "bump": "A live-deal screenshot interrupts dependency work. She asks for the missing record ID, gives the rep a time and moves the field-consumer inventory to a named later block.",
+    "nonpage": "A rep wants a whole territory re-stamped for a changed commission rule. With no ongoing bad writes or customer impact, the business owner interprets the rule during working hours."
+  },
+  {
+    "name": "Ellis Park",
+    "role": "GTM Engineer, Growth",
+    "org": "Lindenfold Software",
+    "source": "session-11#msg=848",
+    "day": [
+      {
+        "time": "08:10",
+        "kind": "Daily opening",
+        "job": "Check what sent and what is queued next",
+        "action": "Open Outreach before Slack. Inspect overnight sends, bounces and apparent auto-replies, then scheduled Clay runs. Decide whether a cohort scheduled for today should be held."
+      },
+      {
+        "time": "08:35",
+        "kind": "Two SDR-floor mornings a week",
+        "job": "Inspect the rows reps skipped",
+        "action": "Sit with reps, show three cohort records and ask which they would call first. Find the inclusion rule or explanation that falls apart in conversation. Write down the two observations worth keeping before leaving the floor."
+      },
+      {
+        "time": "10:05",
+        "kind": "When a cohort is in flight",
+        "job": "Build an honest scorecard",
+        "action": "Join activity, replies, meetings and actual spend. Identify meetings that predated the cohort and replies generated by forwarding rules. The head of Growth gets a defensible readout later in the week."
+      },
+      {
+        "time": "10:45",
+        "kind": "Rotating build block",
+        "job": "Define and sample the next cohort",
+        "action": "Close Slack, work in SQL and Clay, apply inclusion and suppression criteria, and spot-check source records before launch. The outcome is a small audience an SDR can defend account by account."
+      },
+      {
+        "time": "12:40",
+        "kind": "Routine plumbing",
+        "job": "Repair a refresh or source mapping",
+        "action": "Inspect scheduled runs and provider field changes. Patch the experiment workflow and check the active cohort for gaps. Shared dbt changes go through their owner."
+      },
+      {
+        "time": "13:30",
+        "kind": "Daily request window",
+        "job": "Clear the decisions holding work up",
+        "action": "Triage new audience requests, answer rep questions, get copy cleared by the channel owner and resolve provider questions together to protect build time."
+      },
+      {
+        "time": "14:20–15:30",
+        "kind": "Example interruption",
+        "job": "Handle a customer’s stop-emailing complaint",
+        "action": "A rep forwards the customer’s reply. Check suppression and whether more messages are scheduled, stop the affected cohort where warranted, and establish who was reached. Signal prototyping loses most of its second block."
+      },
+      {
+        "time": "16:00–17:15",
+        "kind": "Daily close",
+        "job": "Give tomorrow’s SDR a workable starting point",
+        "action": "Send the row changes, which accounts to skip and which two to call first. Update the play rule and verify tomorrow’s scheduled sends. Leave the disputed reply definition, suspect provider and cohort-retirement question visible before signing off."
+      }
+    ],
+    "incidents": [
+      {
+        "title": "A live sequence is reaching suppressed recipients",
+        "when": "Immediate while blocked recipients remain queued. Each additional delivery is irreversible. A rep complaint or pre-send check can reveal it.",
+        "first": "Ellis can contain his cohort when reached. Marketing Ops owns suppression policy and the channel owner controls sending configuration.",
+        "contain": "Stop the cohort and pull the sent and queued recipients. Give Marketing Ops and the channel owner the known affected set.",
+        "proof": "The sending system confirms the halt, no further sends reach the affected set and prior recipients are enumerated.",
+        "later": "Investigate how the list entered the sequence and let the authorized owner decide any customer response."
+      },
+      {
+        "title": "A live cohort is sending wrong or unapproved content",
+        "when": "Immediate when incorrect messages are still leaving at volume, for example a merge field names another plant.",
+        "first": "Ellis stops his cohort. The channel owner controls the approved version and the restart.",
+        "contain": "Pause sending, inspect what rendered for actual recipients and identify the version and records already sent.",
+        "proof": "The affected version has stopped and the team can enumerate which recipients received it.",
+        "later": "Repair the mapping or copy and obtain clearance before restarting."
+      },
+      {
+        "title": "An enrichment table is burning credits overnight",
+        "when": "Ellis treats this as costly operating work. In his example there is no customer-facing consequence or known overnight page.",
+        "first": "Ellis owns the workflow within the agreed allowance.",
+        "contain": "Stop the loop when discovered, check the provider run log and bound the spend by table and cohort.",
+        "proof": "Paid calls to the looping table cease and the affected allowance is understood.",
+        "later": "Explain the cost the same morning and correct the scheduled refresh."
+      }
+    ],
+    "coverage": "No known Growth pager. Ellis usually discovers sequence problems in his morning send check. He may be reached informally as the cohort builder, while the channel owner and Marketing Ops control broader changes.",
+    "bump": "A customer asks why messages are still arriving. Cohort triage takes the afternoon signal-prototyping slot. He may salvage a short block, but most of the prototype moves to another day.",
+    "nonpage": "A founder asks late at night for every plant using a competitor. Nothing is sending or breaking. Ellis scopes the audience, cost and displaced work the next morning."
+  }
+]

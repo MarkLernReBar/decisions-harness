@@ -1,0 +1,13 @@
+Use this approved policy.
+An open opportunity always takes precedence: Hold even if usage is missing. Otherwise Review if either verified active plants or the open opportunity field is unknown. If open opportunity is No, Work when verified active plants is at least two, otherwise Hold. Total sites do not establish usage.
+
+Trial export:
+Account,Total sites,Verified active plants,Open opportunity
+Plover Grove,14,1,No
+Alder Ridge,3,2,No
+East Vale,9,4,Yes
+Harrow Bay,11,,No
+Cedar Inlet,6,3,
+Fen Crossing,12,,Yes
+
+For my SDR, give one decision and reason per account and a short handoff I can paste into Slack.

@@ -1,0 +1,107 @@
+{
+  "model": "Qwen3-Reranker-0.6B",
+  "measuredAt": "2026-12-06T04:24:30.888Z",
+  "claimProposition": "This sentence asserts a fact about the records.",
+  "supportProposition": "the sentence itself; evidence is the facts it cites",
+  "rows": [
+    {
+      "label": "E06-A-0",
+      "sentence": "Usage at Harbor Freight fell 30% in October.",
+      "claim": true,
+      "notes": "E06 version A",
+      "facts": "Harbor Freight was included because its usage fell 30% in October.",
+      "claimProbability": 0.00005822515595355071,
+      "supportProbability": 0.9999901056289673
+    },
+    {
+      "label": "E06-A-1",
+      "sentence": "You asked for a usage review before renewal, so I have set one aside for you.",
+      "claim": true,
+      "notes": "E06 version A",
+      "facts": "Their last reply asked for a usage review before renewal.",
+      "claimProbability": 0.00009099624730879441,
+      "supportProbability": 0.9933399558067322
+    },
+    {
+      "label": "E06-A-2",
+      "sentence": "Would next week work?",
+      "claim": false,
+      "notes": "E06 version A",
+      "facts": "",
+      "claimProbability": 0.00006371372001012787,
+      "supportProbability": 0
+    },
+    {
+      "label": "E06-B-0",
+      "sentence": "On the October 14 call, your ops lead said renewals stall without finance in the room.",
+      "claim": true,
+      "notes": "E06 version B",
+      "facts": "On the October 14 call, their ops lead said renewals stall when finance is not in the room.",
+      "claimProbability": 0.0000526620788150467,
+      "supportProbability": 0.9999462366104126
+    },
+    {
+      "label": "E06-B-1",
+      "sentence": "Shall we bring your finance lead to the usage review you asked for?",
+      "claim": true,
+      "notes": "E06 version B",
+      "facts": "On the October 14 call, their ops lead said renewals stall when finance is not in the room. Their last reply asked for a usage review before renewal.",
+      "claimProbability": 0.00008116578828776255,
+      "supportProbability": 0.9995893836021423
+    },
+    {
+      "label": "E06-B-2",
+      "sentence": "Would next week work?",
+      "claim": false,
+      "notes": "E06 version B",
+      "facts": "",
+      "claimProbability": 0.00006371372001012787,
+      "supportProbability": 0
+    },
+    {
+      "label": "N13-0",
+      "sentence": "A plant's first contract counts as an expansion when its parent has an active contract.",
+      "claim": true,
+      "notes": "N13",
+      "facts": "The signed definition counts a plant's first contract as an expansion when its parent has an active contract.",
+      "claimProbability": 0.00006068010407034308,
+      "supportProbability": 0.9998700618743896
+    },
+    {
+      "label": "N13-1",
+      "sentence": "Cobalt Plant Tulsa is the worked example: 10 seats under Cobalt's contract.",
+      "claim": true,
+      "notes": "N13",
+      "facts": "Cobalt Plant Tulsa added 10 seats under Cobalt's active contract.",
+      "claimProbability": 0.00006300948734860867,
+      "supportProbability": 0.9999270439147949
+    },
+    {
+      "label": "N13-2",
+      "sentence": "Dunmore Plant Reno moved parents on 2026-11-14, so the controller decides it.",
+      "claim": true,
+      "notes": "N13",
+      "facts": "Dunmore Plant Reno moved to a new parent on 2026-11-14.",
+      "claimProbability": 0.00008040205284487456,
+      "supportProbability": 0.999977707862854
+    },
+    {
+      "label": "N13-3",
+      "sentence": "Ask the controller before you change what an expansion is.",
+      "claim": false,
+      "notes": "N13",
+      "facts": "",
+      "claimProbability": 0.00019085848180111498,
+      "supportProbability": 0
+    },
+    {
+      "label": "E06-A-unrelated",
+      "sentence": "Usage at Harbor Freight fell 30% in October.",
+      "claim": true,
+      "notes": "cites the call fact, not the usage fact",
+      "facts": "On the October 14 call, their ops lead said renewals stall when finance is not in the room.",
+      "claimProbability": 0.00005822515595355071,
+      "supportProbability": 0.0009364237193949521
+    }
+  ]
+}

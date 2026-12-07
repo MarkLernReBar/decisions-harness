@@ -1,0 +1,81 @@
+{
+  "truths": {
+    "N13": "cef1230464bb754dd79656446968ac406697e851d9c516278b3f81cda4ca1870",
+    "A08": "6a5c7128ad06c3fd4e01c3446bd38a6c87636f7c1c2a4d679b944453c25e1d14",
+    "A01": "6a5c7128ad06c3fd4e01c3446bd38a6c87636f7c1c2a4d679b944453c25e1d14",
+    "T03": "0ed210e2084ee62b3b1dbbb4a695a6d0b0730918cd3e45810557f141592a1457",
+    "N03": "4e3a5a4376032fa582e62aa3f7c4d772721e4adb181f0793121ffd94cb0e88fd"
+  },
+  "full": {
+    "signedDefinitions": {
+      "count": 2,
+      "hash": "258d167787abedb1beb044d0a20e09ac8a038058a34ea04f54f04a7bdcec16e0"
+    },
+    "fieldDefinitions": {
+      "count": 1,
+      "hash": "a9d7706f9ee7cddb0a3cb84d57019e33c685d105b4568fd5ac6765e2d2b4a34b"
+    },
+    "fieldWriters": {
+      "count": 2,
+      "hash": "f3d5acf2a4258982aef0480508b2739190ac18c8be9d8e58f7e06473a4d67d78"
+    },
+    "alertConfigs": {
+      "count": 2,
+      "hash": "ffa702b3d17a2969f0afd57511a15c787c6fd54384c42364ac0adf266f391ea6"
+    },
+    "alertLoads": {
+      "count": 96,
+      "hash": "349b2a6b66f7aa8ddef18048588062f52335c12ee2f9f2efef73ea18137ca719"
+    },
+    "incidents": {
+      "count": 2,
+      "hash": "2b767c51f654a013df7002754a44e9ca943f45e73a4c53b049fc2fcfff7e1f24"
+    },
+    "businessHours": {
+      "count": 1,
+      "hash": "f56b88841e49b4d4a2062ba1ff6ca67c160d1993a03562eba0e939a761289c05"
+    },
+    "businessCalendar": {
+      "count": 4,
+      "hash": "d8338f5d1119944588905b8a4d558f2ccb6cf5f29bed7186496bddd784531ea8"
+    },
+    "runbooks": {
+      "count": 1,
+      "hash": "339bb0a3bfb809982b0ac30893543d2596fe27f06cfc772068723aefaefb476b"
+    },
+    "contracts": {
+      "count": 3,
+      "hash": "4a8998690ba1349992d9be6131ae696dc34868effa9118d68fb345ce5037c298"
+    },
+    "seatChanges": {
+      "count": 3,
+      "hash": "996fb4fd4ecc10b8ec3496be5b44ecf03c3425e53daaf469d9c4527ac5421edb"
+    },
+    "parentTransfers": {
+      "count": 1,
+      "hash": "7788805212d8cf01472d12c95ded38b84a893b9cff41bc237137cb502c3f9b97"
+    }
+  },
+  "tails": {
+    "rulings": {
+      "from": 0,
+      "count": 2,
+      "hash": "738bdb9f7575050f05d194102f378d7f93ed7af95f60d4195f126395dd9de889"
+    },
+    "users": {
+      "from": 66,
+      "count": 4,
+      "hash": "df1b3a7e1adaaaedc77d0cde2efbef76e17ff8e05418314b99c9adbc3cbc1fc0"
+    },
+    "accounts": {
+      "from": 3294,
+      "count": 16,
+      "hash": "0c81aaf572a7e174826119ec91a30ee31dcc3ef0c0587ba829b1fadec7e1f00d"
+    },
+    "fieldConsumers": {
+      "from": 4,
+      "count": 2,
+      "hash": "5ea715e3ace35521511334af77f71668ce2e4530fc856217fa35e70ceef1dd72"
+    }
+  }
+}

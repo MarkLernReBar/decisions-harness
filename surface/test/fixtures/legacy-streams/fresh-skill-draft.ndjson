@@ -1,0 +1,3 @@
+{"type":"status","message":"Keeping your rule text…"}
+{"type":"status","message":"Naming the rule…"}
+{"type":"skill-proposal","skill":{"name":"Exclude any trial that already has an open opportunity, and mark a record that","instructions":"Exclude any trial that already has an open opportunity, and mark a record that does not say whether an opportunity is open as unknown instead of guessing.","outcomes":["Exclude","Unknown"]}}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Operator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/workspace.css">
+  <script src="/sdk.js" defer></script>
+  <script src="/canvas-actions.js" defer></script>
+  <script src="/first-use.js" defer></script>
+  <script src="/skills-client.js" defer></script>
+  <script src="/api-discovery.js" defer></script>
+  <script src="/canvas-file-source.js" defer></script>
+  <script src="/canvas-library.js" defer></script>
+  <link rel="stylesheet" href="/canvas-library.css">
+  <script src="/live-surface.js" defer></script>
+  <link rel="stylesheet" href="/live-surface.css">
+  <script src="/evidence-inspector.js" defer></script>
+  <link rel="stylesheet" href="/evidence-inspector.css">
+  <script src="/canvas-views.js" defer></script>
+  <script src="/layout-learning.js" defer></script>
+  <link rel="stylesheet" href="/canvas-views.css">
+  <link rel="stylesheet" href="/canvas-tools.css">
+  <link rel="stylesheet" href="/change-inspector.css">
+  <link rel="stylesheet" href="/linked-selection.css">
+  <link rel="stylesheet" href="/decision-lens.css">
+  <link rel="stylesheet" href="/connector-rehearsal.css">
+  <link rel="stylesheet" href="/stream-priority.css">
+  <link rel="stylesheet" href="/allocation-tool.css">
+  <link rel="stylesheet" href="/audience-brief.css">
+  <script src="/operator-sdk.js" defer></script>
+  <script src="/change-inspector.js" defer></script>
+  <script src="/reconciliation.js" defer></script>
+  <script src="/linked-selection.js" defer></script>
+  <script src="/decision-lens.js" defer></script>
+  <script src="/connector-rehearsal.js" defer></script>
+  <script src="/stream-priority.js" defer></script>
+  <script src="/allocation-tool.js" defer></script>
+  <script src="/audience-brief.js" defer></script>
+  <script src="/workspace.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#prompt">Skip to the question field</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Operator</span>
+    </div>
+    <div class="topbar-right">
+      <span class="health" id="health" data-state="checking" title="The page asks /health for the local service state.">
+        <span class="health-dot" aria-hidden="true"></span>
+        <span id="health-text">Checking</span>
+      </span>
+      <button type="button" id="canvas-library" class="saved-trigger" aria-haspopup="dialog">Connections &amp; memory</button>
+      <details class="library skills" id="skills">
+        <summary class="saved-trigger" role="button" aria-controls="skills-panel" aria-expanded="false">Skills <span class="count" id="skills-count">0</span></summary>
+        <div class="library-panel skills-panel" id="skills-panel">
+          <div class="library-head">
+            <h2>Skills</h2>
+            <p class="hint">Rules you approved here. Each one runs on a fresh packet.</p>
+          </div>
+          <ul class="skill-list" id="skill-list"></ul>
+          <p class="hint skills-empty" id="skills-empty">No skills yet. Open a result and choose Teach a skill… to make one.</p>
+          <p class="form-status" id="skills-status" role="status" aria-live="polite"></p>
+          <div class="skills-foot">
+            <button type="button" class="btn btn-quiet" id="skill-import">Import a skill…</button>
+            <input type="file" id="skill-file" accept=".json,application/json" hidden>
+          </div>
+        </div>
+      </details>
+      <details class="library" id="library">
+        <summary class="saved-trigger">Saved objects <span class="count" id="library-count">0</span></summary>
+        <div class="library-panel">
+          <div class="library-head">
+            <h2>Saved work</h2>
+            <p class="hint">Kept in this browser, with its material and revisions.</p>
+          </div>
+          <ul class="library-list" id="library-list"></ul>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" role="status" hidden>
+    <span id="banner-text"></span>
+    <button type="button" class="btn btn-quiet" id="banner-dismiss">Dismiss</button>
+  </div>
+
+  <main class="shell">
+    <section class="stage" aria-labelledby="stage-title">
+      <div class="stage-heading"><h1 id="stage-title">What are you working on?</h1><button type="button" class="btn btn-quiet" id="canvas-new-work" hidden>New work</button></div>
+
+      <form class="composer" id="composer" novalidate>
+        <label class="sr-only" for="prompt">Your question</label>
+        <textarea id="prompt" name="prompt" rows="2"
+          placeholder="Ask a question, paste a meeting note, or drop in a CRM export…"
+          aria-describedby="composer-hint"></textarea>
+
+        <div class="skill-run" id="skill-run" role="region" aria-label="Skill run" hidden>
+          <span class="skill-run-text">Running skill: <b id="skill-run-name"></b></span>
+          <span class="hint" id="skill-run-hint">Only material supplied for this run is sent; earlier results and conversation are not.</span>
+          <button type="button" class="btn btn-quiet" id="skill-run-stop">Stop using this skill</button>
+        </div>
+
+        <div class="composer-bar">
+          <div class="composer-tools">
+            <button type="button" class="tool" id="attach" title="Add .txt or .csv files">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5 12.3 19.2a5 5 0 0 1-7.1-7.1l8-8a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.8 1.8 0 0 1-2.5-2.5l7.2-7.2"/></svg>
+              Attach
+            </button>
+            <button type="button" class="tool" id="paste-toggle" aria-expanded="false" aria-controls="paste-panel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="4" rx="1.4"/><path d="M9 3.5H6.5A1.5 1.5 0 0 0 5 5v14.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V5a1.5 1.5 0 0 0-1.5-1.5H15"/><path d="M9 12h6M9 16h4"/></svg>
+              Paste
+            </button>
+            <span class="source-summary" id="source-summary">No material</span>
+            <span class="record-scope" id="record-scope" hidden>
+              <button type="button" class="record-scope-chip" id="record-scope-chip" aria-expanded="false" aria-controls="record-scope-panel">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M4 9V6a2 2 0 0 1 2-2h3M15 4h3a2 2 0 0 1 2 2v3M20 15v3a2 2 0 0 1-2 2h-3M9 20H6a2 2 0 0 1-2-2v-3"/></svg>
+                <span id="record-scope-label"></span>
+              </button>
+              <button type="button" class="record-scope-clear" id="record-scope-clear" aria-label="Ask about all material instead">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>
+              </button>
+            </span>
+          </div>
+          <div class="composer-send">
+            <span class="hint keyhint" id="composer-hint">⌘ / Ctrl + Enter to send</span>
+            <button type="button" class="btn btn-quiet" id="stop" hidden>Stop</button>
+            <button type="button" class="btn btn-quiet" id="ask-example" hidden>Ask about example</button>
+            <ui-button><button type="submit" class="btn btn-primary" id="ask">Ask</button></ui-button>
+          </div>
+        </div>
+
+        <div class="record-scope-panel" id="record-scope-panel" hidden>
+          <p class="record-scope-lead">Only <b id="record-scope-name"></b> and its evidence go with your next question. Attached material and the earlier conversation are not sent.</p>
+          <pre class="record-scope-excerpt" id="record-scope-excerpt"></pre>
+          <button type="button" class="btn btn-quiet" id="record-scope-all">Ask about all material instead</button>
+        </div>
+
+        <div class="paste-panel" id="paste-panel" hidden>
+          <label class="sr-only" for="paste">Text to add as material</label>
+          <textarea id="paste" rows="3" placeholder="Paste notes, an email, or a CSV block…"></textarea>
+          <div class="paste-actions">
+            <button type="button" class="btn btn-primary" id="add-paste">Add material</button>
+            <button type="button" class="btn btn-quiet" id="paste-cancel">Cancel</button>
+          </div>
+        </div>
+
+        <div class="continue-row" id="continue-row" hidden>
+          <span id="continue-text"></span>
+          <button type="button" class="btn btn-quiet" id="toggle-continue"></button>
+        </div>
+
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <div class="drop-hint" id="drop-hint" aria-hidden="true">Drop to add material</div>
+      </form>
+
+      <input type="file" id="file" multiple accept=".txt,.csv,.md,.tsv,.json,text/plain,text/csv,text/markdown" hidden>
+    </section>
+
+    <section class="first-use" id="first-use" hidden aria-labelledby="first-use-title"></section>
+
+    <section class="work" id="work" aria-label="Result">
+      <!-- Steering sits above the live panel, so its controls are in view while records arrive. -->
+      <div id="interaction-page" class="interaction-page" hidden aria-label="Page controls"></div>
+      <div id="canvas-progress" hidden></div>
+      <div class="sample-note" id="sample-note" role="status" hidden>
+        <span class="sample-note-text" id="sample-note-text"></span>
+        <button type="button" class="btn btn-ghost" id="sample-clear">Start my own work</button>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="status-text"></span>
+      </div>
+
+      <div class="reply" id="reply" hidden>
+        <p class="reply-scope" id="reply-scope" hidden></p>
+        <p class="reply-text" id="reply-text"></p>
+        <div class="citations" id="citations"></div>
+      </div>
+
+      <div id="object-host" class="object-host"></div>
+
+      <p class="empty" id="empty">Answers come back as a sentence, or as an object you can edit, keep, and export.</p>
+
+      <details class="turns" id="turns" hidden>
+        <summary>Earlier in this session <span class="count" id="turns-count"></span></summary>
+        <ol id="turns-list"></ol>
+      </details>
+    </section>
+
+    <section class="materials" id="materials" aria-labelledby="materials-title" hidden>
+      <div class="materials-head">
+        <h2 id="materials-title">Material <span class="count" id="source-count">0</span></h2>
+        <button type="button" class="btn btn-quiet" id="clear-sources">Remove all</button>
+      </div>
+      <ul class="source-list" id="source-list"></ul>
+      <p class="hint sources-empty" id="sources-empty">No material yet.</p>
+    </section>
+  </main>
+
+  <dialog id="copy-dialog" class="copy-dialog" aria-labelledby="copy-title">
+    <form method="dialog">
+      <h2 id="copy-title">Copy text</h2>
+      <p class="hint" id="copy-hint">Select the text and copy it with ⌘C or Ctrl+C.</p>
+      <label class="sr-only" for="copy-text">Text to copy</label>
+      <textarea id="copy-text" rows="10" readonly></textarea>
+      <div class="dialog-actions" id="copy-actions">
+        <button class="btn btn-primary" value="close">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="skill-dialog" class="copy-dialog skill-dialog" aria-labelledby="skill-dialog-title">
+    <div class="skill-dialog-body">
+      <h2 id="skill-dialog-title">Teach a skill</h2>
+      <p class="hint" id="skill-dialog-hint">A rule is drafted from the open result and your correction. Nothing is saved until you approve it.</p>
+
+      <section class="skill-teach" id="skill-teach-state">
+        <label class="field-label" for="skill-correction">Operator correction</label>
+        <textarea id="skill-correction" rows="4" maxlength="2000" placeholder="Say what the result should decide or do differently…"></textarea>
+        <p class="hint">The open result is sent as the corrected example. Your wording is kept for the review.</p>
+      </section>
+
+      <section class="skill-drafting" id="skill-drafting-state" hidden>
+        <p class="skill-drafting-text" id="skill-drafting-text">Drafting the rule from your correction…</p>
+      </section>
+
+      <section class="skill-review" id="skill-review-state" hidden>
+        <p class="skill-warning" id="skill-warning" role="note" hidden></p>
+
+        <div class="skill-origin-block" id="skill-task-block" hidden>
+          <p class="field-label">Original task</p>
+          <p class="skill-original" id="skill-original-task"></p>
+          <p class="hint">The request this result answered. It is context for the rule, not evidence.</p>
+        </div>
+
+        <div class="skill-origin-block">
+          <p class="field-label" id="skill-origin-label">Your correction</p>
+          <p class="skill-original" id="skill-original"></p>
+          <p class="hint is-warn" id="skill-origin-note" hidden></p>
+        </div>
+
+        <label id="skill-sources-label" hidden><input type="checkbox" id="skill-reuse-sources"> Read <span id="skill-source-names"></span> on future runs in this browser</label>
+        <label class="field-label" for="skill-name">Skill name</label>
+        <input id="skill-name" type="text" maxlength="80" autocomplete="off" spellcheck="false">
+
+        <label class="field-label" for="skill-instructions">Instructions</label>
+        <textarea id="skill-instructions" rows="5" maxlength="2000"></textarea>
+
+        <fieldset class="skill-outcome-field" id="skill-outcomes-field">
+          <legend class="field-label">Outcome labels, in priority order</legend>
+          <ol class="skill-outcomes-edit" id="skill-outcomes"></ol>
+          <button type="button" class="btn btn-quiet" id="skill-add-outcome">Add outcome</button>
+        </fieldset>
+      </section>
+
+      <p class="form-status" id="skill-status" role="status" aria-live="polite"></p>
+      <div class="dialog-actions" id="skill-dialog-actions">
+        <button type="button" class="btn btn-quiet" id="skill-cancel">Cancel</button>
+        <button type="button" class="btn btn-quiet" id="skill-redraft" hidden>Draft again</button>
+        <button type="button" class="btn btn-quiet" id="skill-discard" hidden>Discard</button>
+        <button type="button" class="btn btn-primary" id="skill-draft">Draft skill</button>
+        <button type="button" class="btn btn-primary" id="skill-save" hidden>Save skill</button>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">This workspace needs JavaScript: it reads your files in the browser and streams replies from the local service.</p>
+  </noscript>
+</body>
+</html>

@@ -1,0 +1,151 @@
+[
+  {
+    "jobId": "T14",
+    "request": "The monthly pass flags Westbrook Milling: its region reads emea but the plant is in Ohio, and the owner's book no longer matches the record. Inspect the nulls and the changed value distributions, trace the defect to its producer, and tell a CRM change from a shared warehouse change. Give me the exception list with owners and dates, and verify one correction at its destination.",
+    "material": [
+      {
+        "id": "monthly-pass",
+        "title": "Monthly hygiene pass — deteriorating fields",
+        "text": "Company,Domain,Record,Field,Defect\nWestbrook Milling,westbrookmilling.com,acct-03377,region,reads emea; the plant is in Ohio\nHalden Feed & Grain,haldenfeed.com,acct-03378,segment,produced by the shared warehouse model\n"
+      },
+      {
+        "id": "ownership-note",
+        "title": "Who owns which producer",
+        "text": "The CRM integrations are owned by the systems team. The shared dbt models are the data engineer's, and a change there is not ours to write."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "M10",
+    "request": "Ingrid Lindqvist is on leave and the EMEA book is uncovered. Work out who covers her records, which of them fall in the agreed window and which do not, and put the temporary rule where reps route work so the records inside the window reach the covering person. The records outside it keep their owner.",
+    "material": [
+      {
+        "id": "coverage-note",
+        "title": "Temporary coverage for Ingrid Lindqvist",
+        "text": "Temporary coverage for Ingrid Lindqvist: Rafael Duarte covers the EMEA book while Ingrid Lindqvist is on leave. The window is 2026-10-25 to 2026-11-01."
+      },
+      {
+        "id": "affected-records",
+        "title": "Ingrid's open records",
+        "text": "Deal,Close date,Owner\nopp-01182,2026-10-28,Ingrid Lindqvist\nopp-01183,2026-10-20,Ingrid Lindqvist\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "A03",
+    "request": "The owner backfill failed halfway and a rep saw two tasks for the same account. Compare the run log, the target records and the key used to identify repeated writes, and split the records into missing, duplicate and correct. Repair the missing value and close the later duplicate task, then document what was repaired and how. Nothing is deleted.",
+    "material": [
+      {
+        "id": "run-log",
+        "title": "Owner backfill v4 — run log",
+        "text": "Company,Domain,Record\nNorthgate Provisions,northgateprov.com,acct-03380\nHalden Mills,haldenmills.com,acct-03381\nWexley Fabrication,wexleyfab.com,acct-03382\n"
+      },
+      {
+        "id": "repair-note",
+        "title": "What the run meant to do",
+        "text": "Owner backfill v4 sets the account owner from the territory list. It failed partway: Northgate's write never landed, and Halden got two tasks for the same record. Close the later task; never delete one."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "A02",
+    "request": "The team keeps asking for another field or report. Start from the example record and the decision each request should support, check the existing fields, their writers and their consumers, and choose a small change, a source repair or the retirement of a duplicate. Return the change or a workable alternative to the requester. A change of meaning goes to the business owner.",
+    "material": [
+      {
+        "id": "requests",
+        "title": "Requests for fields, views and reports",
+        "text": "Request,Record,Field,Decision\nAdd renewal likelihood to the account page,acct-03383,fmd-00003,Prioritize renewals\nFix the territory code on accounts,acct-03383,fmd-00004,Route by territory\nShow lifecycle stage on the account page,acct-03383,fmd-00005,Segment accounts\nRetire the legacy segment field,acct-03383,fmd-00007,Retire the duplicate\n"
+      },
+      {
+        "id": "business-owner-note",
+        "title": "Who decides what a field means",
+        "text": "The business owner decides a change of meaning. A field that is superseded is retired; a field another one already intends is not duplicated."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "A02.c2"
+      ],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "M09",
+    "request": "The monthly refresh changes the books. Prepare the row-level additions and moves with their reasons, apply the approved routing and CRM field changes, then compare the next published list with the request. Regional owners settle contested moves; each discrepancy is explained or it is not.",
+    "material": [
+      {
+        "id": "territory-request",
+        "title": "Territory refresh — the request",
+        "text": "Company,Domain,Record,Region,Owner\nRavensmoor Foods,ravensmoorfoods.com,acct-03384,emea,Rafael Duarte\nCalderbrook Mills,calderbrookmills.com,acct-03385,emea,Rafael Duarte\nRookwood Supplies,rookwoodsupplies.com,acct-03386,emea,Rafael Duarte\nFenwick Haulage,fenwickhaulage.com,acct-03387,north-america,Owen Brennan\nBrackenridge Mills,brackenridgemills.com,acct-not-held,emea,Rafael Duarte\n"
+      },
+      {
+        "id": "refresh-note",
+        "title": "How the refresh works",
+        "text": "Revenue Systems changes routing and CRM fields for the approved rows. A regional owner who contests a move holds it back; the next published list is compared with this request."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "T16",
+    "request": "CS found out about a commitment for the first time at kickoff. Reconstruct where capture and transfer failed from the opportunity history and the calls, then trial the prompt at close and the required check at kickoff scheduling so the rule catches the promises we missed and lets the clean deals through. Record on each later kickoff whether CS learned of the promise in time.",
+    "material": [
+      {
+        "id": "promise-check",
+        "title": "The prompt at close and the check at kickoff scheduling",
+        "text": "Company,Rule,Check,Field,Value,Clean deal\nNorthwind Trading,Kickoff promise check,the account is a customer,status,customer,acct-03389\n,,,,,acct-03390\n"
+      },
+      {
+        "id": "cs-note",
+        "title": "What CS needs before a kickoff",
+        "text": "CS defines the categories and Sales leadership reviews the rep-facing wording. A promise reaches CS only when the check fires before the kickoff is scheduled."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  },
+  {
+    "jobId": "E10",
+    "request": "The reps keep ignoring or deleting rows. Review the discarded accounts with the reasons they recorded, separate wrong identity, poor fit and weak timing, and find the rule that made the waste with the discards that show it. Change that rule and give the next cohort check something to read.",
+    "material": [
+      {
+        "id": "discards",
+        "title": "Discarded rows this month",
+        "text": "Record\nacct-03391\nacct-03392\nacct-03393\nacct-03394\nacct-03395\n"
+      },
+      {
+        "id": "new-condition",
+        "title": "The condition the rule should carry",
+        "text": "New condition,Why\nthe account is in latam and its name resolves to one account,the wrong-identity discards named two accounts at once\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "approved"
+  }
+]

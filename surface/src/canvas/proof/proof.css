@@ -1,0 +1,218 @@
+/* The proof sheet (ADR 0018, surface/DESIGN.md "Proof sheet").
+ *
+ * A sheet: --plane, a 1 px --line border, --r-sheet, no shadow. Numerals are Baskervville.
+ * Motion is only what ProofSheet.tsx starts through motion.ts; this file has two colour
+ * transitions and no animation. Class names are proof-*: the browser checks count .outcome,
+ * .criterion, .state, .box, .handoff, .write, .readback and .gate elsewhere on the canvas. */
+
+.canvas .proof {
+  display: grid;
+  gap: 0;
+  min-width: 0;
+  /* The work column's measure: the sheet lines up with the stages above it, and the sticky
+     rewind bar covers it as it scrolls under. */
+  max-width: min(100%, 880px);
+  margin-inline: auto;
+  background: var(--plane);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sheet);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.canvas .proof :where(h2, h3, p, ul, li) { min-width: 0; }
+
+.canvas .proof-head { display: grid; gap: 10px; padding: 24px 24px 20px; min-width: 0; }
+
+.canvas .proof-headline {
+  font: 400 48px/52px var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.canvas .proof-headline-word { color: var(--ink-2); }
+.canvas .proof-num { display: inline-block; font-variant-numeric: tabular-nums lining-nums; }
+.canvas .proof-reason { font: 13.5px/20px var(--sans); color: var(--ink-2); text-wrap: pretty; overflow-wrap: anywhere; max-width: 68ch; }
+.canvas .proof-asked { font: 12px/16px var(--sans); color: var(--ink-3); text-wrap: pretty; overflow-wrap: anywhere; max-width: 68ch; }
+.canvas .proof-asked-label { font-weight: 600; margin-right: 4px; }
+
+.canvas .proof-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.canvas .proof-copy {
+  appearance: none;
+  padding: 7px 12px;
+  background: var(--plane-2);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-control);
+  font: 500 13px/18px var(--sans);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.canvas .proof-copy:hover { background: var(--hover); }
+.canvas .proof-copy:active { background: var(--press); }
+.canvas .proof-copy-status { min-width: 0; }
+.canvas .proof-copied { font: 500 12px/16px var(--sans); color: var(--met); }
+.canvas .proof-copy-error {
+  font: 13px/18px var(--sans);
+  color: var(--fail);
+  background: var(--fail-tint);
+  border-radius: var(--r-control);
+  padding: 8px 10px;
+  overflow-wrap: anywhere;
+}
+
+.canvas .proof-block { display: grid; gap: 10px; padding: 18px 24px; border-top: 1px solid var(--line); min-width: 0; }
+.canvas .proof-label {
+  font: 600 11px/14px var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  text-wrap: balance;
+}
+.canvas .proof-plain { font: 13.5px/20px var(--sans); color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere; }
+.canvas .proof-note { font: 12px/16px var(--sans); color: var(--ink-3); text-wrap: pretty; overflow-wrap: anywhere; }
+.canvas .proof-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 12px/16px var(--sans); color: var(--ink-3); min-width: 0; }
+.canvas .proof-mono { font: 12px/18px var(--mono); overflow-wrap: anywhere; }
+
+/* Who made it: one segmented bar, then the legend. */
+.canvas .proof-bar { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--sunk); }
+.canvas .proof-seg { min-width: 4px; background: var(--ink-3); }
+.canvas .proof-seg[data-seg='computed'] { background: var(--p-computed); }
+.canvas .proof-seg[data-seg='read'] { background: var(--p-read); }
+.canvas .proof-seg[data-seg='decided'] { background: var(--p-decided); }
+.canvas .proof-seg[data-seg='written'] { background: var(--p-written); }
+.canvas .proof-seg[data-seg='you'] { background: var(--p-you); }
+.canvas .proof-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 12px/16px var(--sans); color: var(--ink-2); }
+.canvas .proof-key { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.canvas .proof-key b { font-weight: 600; color: var(--ink); }
+
+/* Criteria. */
+.canvas .proof-checks { display: grid; gap: 0; }
+.canvas .proof-check { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.canvas .proof-check:first-child { border-top: 0; padding-top: 2px; }
+.canvas .proof-check-body { display: grid; gap: 4px; min-width: 0; }
+.canvas .proof-check-text { font: 13.5px/20px var(--sans); text-wrap: pretty; overflow-wrap: anywhere; }
+.canvas .proof-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1px solid var(--line-2);
+  color: var(--ink-3);
+  background: var(--plane);
+}
+.canvas .proof-mark[data-status='met'] { color: var(--met); background: var(--met-tint); border-color: transparent; }
+.canvas .proof-mark[data-status='not-met'] { color: var(--fail); background: var(--fail-tint); border-color: transparent; }
+.canvas .proof-status-word { font-weight: 600; color: var(--ink-2); }
+.canvas .proof-check[data-status='met'] .proof-status-word { color: var(--met); }
+.canvas .proof-check[data-status='not-met'] .proof-status-word { color: var(--fail); }
+.canvas .proof-by { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.canvas .proof-chips { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.canvas .proof-chip {
+  max-width: 100%;
+  padding: 1px 7px;
+  font: 12px/18px var(--mono);
+  color: var(--ink-2);
+  background: var(--plane-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-chip);
+  overflow-wrap: anywhere;
+}
+
+/* Not reached: hatched and labelled. */
+.canvas .proof-check[data-status='not-reached'],
+.canvas .proof-stage[data-end='not-reached'] {
+  background-image: repeating-linear-gradient(135deg, var(--hatch) 0 1px, transparent 1px 7px);
+}
+.canvas .proof-check[data-status='not-reached'] { padding-left: 8px; padding-right: 8px; border-radius: var(--r-chip); }
+.canvas .proof-check[data-status='not-reached'] .proof-check-text { color: var(--ink-2); }
+
+/* Stages. */
+.canvas .proof-stages { display: grid; gap: 4px; }
+.canvas .proof-stage { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r-chip); background-color: var(--plane); }
+.canvas .proof-stage-title { font: 13.5px/20px var(--sans); overflow-wrap: anywhere; }
+.canvas .proof-stage-meta { font: 12px/20px var(--sans); color: var(--ink-3); }
+.canvas .proof-stage[data-end='not-reached'] .proof-stage-meta { font-weight: 600; color: var(--ink-2); }
+.canvas .proof-stage[data-end='failed'] .proof-stage-meta { color: var(--fail); }
+
+/* Writes, hand-offs, approvals. */
+.canvas .proof-items { display: grid; gap: 8px; }
+.canvas .proof-item { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-chip); background: var(--plane-2); min-width: 0; }
+.canvas .proof-item-title { font: 500 13.5px/20px var(--sans); text-wrap: pretty; overflow-wrap: anywhere; }
+.canvas .proof-readback { font: 500 12px/16px var(--sans); color: var(--met); }
+.canvas .proof-readback[data-ok='false'] { color: var(--fail); }
+.canvas .proof-readback[data-ok='none'] { color: var(--open); }
+.canvas .proof-changes { display: grid; gap: 4px; margin-top: 2px; }
+.canvas .proof-change { display: flex; flex-wrap: wrap; gap: 2px 12px; padding-top: 4px; border-top: 1px solid var(--line); min-width: 0; }
+.canvas .proof-delta { color: var(--ink-2); min-width: 0; overflow-wrap: anywhere; }
+.canvas .proof-found { font: 12px/18px var(--sans); color: var(--met); }
+.canvas .proof-change[data-found='differs'] .proof-found { color: var(--fail); }
+.canvas .proof-change[data-found='not-read'] .proof-found,
+.canvas .proof-change[data-found='no-readback'] .proof-found { color: var(--open); }
+
+.canvas .proof-seal {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0 7px;
+  font: 600 11px/18px var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-chip);
+  vertical-align: 1px;
+}
+.canvas .proof-kept { display: grid; gap: 2px; font: 13.5px/20px var(--sans); }
+.canvas .proof-kept li { padding-left: 14px; position: relative; overflow-wrap: anywhere; }
+.canvas .proof-kept li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 5px; height: 5px; border-radius: 1px; background: var(--ink-4); }
+
+@media (max-width: 699px) {
+  .canvas .proof-head { padding: 18px 16px 16px; }
+  .canvas .proof-block { padding: 16px; }
+  .canvas .proof-headline { font-size: 36px; line-height: 40px; }
+}
+
+@media (prefers-contrast: more) {
+  .canvas .proof-seal, .canvas .proof-chip { border-color: var(--ink-3); }
+}
+
+/* Print: the proof sheet alone, on light paper, with no shadow. Everything that is neither the
+ * sheet, inside it, nor an ancestor of it is not printed; the ancestors lose their layout so the
+ * sheet flows from the top of the first page. */
+@media print {
+  html, body { background: #fff !important; }
+  body *:not(:has(.proof, [data-proof])):not(.proof):not(.proof *) { display: none !important; }
+  body :has(.proof) {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    transform: none !important;
+  }
+  .canvas .proof {
+    --plane: #ffffff; --plane-2: #f7f7f1; --sunk: #eceee5;
+    --ink: #15302a; --ink-2: #3f554b; --ink-3: #5a695f; --ink-4: #6b786f;
+    --line: #d4d8cc; --line-2: #b9c0b3; --hatch: rgba(21, 48, 42, 0.18);
+    --met: #126348; --met-tint: #e2efe6; --open: #7a5516; --fail: #9a352c; --fail-tint: #f8e5e1;
+    --p-computed: #46594f; --p-read: #1d6a72; --p-decided: #8a5a12; --p-written: #5948b6; --p-you: #2c55c6;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: none !important;
+    border: 0;
+    border-radius: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .canvas .proof * { box-shadow: none !important; text-shadow: none !important; }
+  .canvas .proof-copy, .canvas .proof-copy-status, .canvas .proof-copy-error { display: none !important; }
+  .canvas .proof-block, .canvas .proof-item, .canvas .proof-check { break-inside: avoid; }
+}

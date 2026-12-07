@@ -1,0 +1,58 @@
+/* Linked selection — control surface and row gestures.
+   Scoped to .ls-* so nothing leaks into the workspace's own styles. */
+
+.ls-panel {
+  display: block;
+  border: 1px solid #cfd6c8;
+  border-radius: 10px;
+  background: #fffef9;
+  padding: 16px 18px;
+  margin: 12px 0;
+  font: 14px/1.45 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #23382f;
+}
+
+.ls-title { margin: 0 0 4px; font-size: 15px; letter-spacing: -0.01em; }
+.ls-sub { margin: 0 0 10px; color: #5b6d61; font-size: 12.5px; }
+.ls-status { margin: 0 0 8px; font-weight: 600; font-size: 13px; }
+.ls-note { color: #62716a; font-size: 12px; }
+.ls-warn { color: #8a4b12; font-size: 12px; }
+
+.ls-list { list-style: none; margin: 0 0 12px; padding: 0; max-height: 320px; overflow: auto; }
+.ls-item { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-top: 1px solid #e6e9df; flex-wrap: wrap; }
+.ls-item:first-child { border-top: 0; }
+.ls-item-label { font-size: 13px; }
+.ls-checkbox, .ls-row-check, .ls-value-box, .ls-only-box { width: 15px; height: 15px; accent-color: #2c5a48; }
+
+.ls-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+.ls-btn { border: 1px solid #c3cdc0; background: #fbfcf6; border-radius: 6px; padding: 5px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.ls-btn:hover:not([disabled]) { background: #e9efdf; }
+.ls-btn[disabled] { opacity: 0.55; cursor: default; }
+.ls-follow { background: #234c3e; border-color: #234c3e; color: #fff; }
+.ls-follow:hover { background: #163b2f; }
+
+.ls-field { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; }
+.ls-field-label { color: #5b6d61; }
+.ls-select { border: 1px solid #c3cdc0; border-radius: 6px; padding: 4px 6px; background: #fbfcf6; }
+
+.ls-values { display: flex; flex-direction: column; gap: 4px; margin: 8px 0; }
+.ls-value { display: inline-flex; gap: 7px; align-items: center; font-size: 13px; }
+
+.ls-carried { border: 1px dashed #b9c9ae; border-radius: 8px; padding: 8px 10px; margin: 10px 0; background: #f4f7ec; }
+.ls-carried-text { margin: 0 0 6px; font-size: 12.5px; }
+.ls-unmatched { margin-top: 10px; }
+.ls-unmatched-head { margin: 0 0 4px; font-size: 12.5px; color: #8a4b12; }
+.ls-unmatched-list { margin: 4px 0; padding-left: 18px; font-size: 12.5px; color: #4f5f53; }
+
+.ls-scope { margin-top: 10px; }
+.ls-scope-details summary { cursor: pointer; font-size: 12.5px; color: #365a46; }
+.ls-scope-pre { white-space: pre-wrap; font-size: 12px; background: #f5f7ee; border: 1px solid #e0e5d6; border-radius: 6px; padding: 8px; max-height: 220px; overflow: auto; }
+
+/* Row gesture in the workspace's own table/card list. */
+.ls-col-head { width: 64px; font-weight: 600; }
+.ls-row-cell { display: inline-flex; align-items: center; margin-right: 8px; vertical-align: middle; }
+.ls-row-dim { opacity: 0.35; }
+
+.ls-toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 8px 4px 10px; border-bottom: 1px solid #dfe4d8; margin-bottom: 8px; font-size: 12.5px; }
+.ls-toolbar-count { font-weight: 600; }
+.ls-only { display: inline-flex; gap: 6px; align-items: center; color: #4f5f53; margin-left: auto; }

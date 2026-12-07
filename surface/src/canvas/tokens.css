@@ -1,0 +1,201 @@
+/* Design tokens of the operator cockpit (surface/DESIGN.md, ADR 0018).
+ *
+ * One source for colour, type, radius, elevation and easing. Light is the default; dark follows
+ * the device unless `data-theme` pins it. The names the P0–P4 region styles use (--card,
+ * --foreground, --muted-foreground, --border, --muted, --primary …) are kept as aliases so every
+ * region keeps its look until it is restyled.
+ *
+ * Provenance is the cockpit's signature: each producer has a hue and a shape, so a value says who
+ * made it in colour and in form (print and colour-blind readers keep the shape).
+ *   computed  code              square
+ *   read      extraction model  ring
+ *   decided   decision model    diamond
+ *   written   generation model  triangle
+ *   you       the operator      dot
+ */
+
+@font-face {
+  font-family: "Baskervville";
+  src: url("./fonts/baskervville-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Baskervville";
+  src: url("./fonts/baskervville-latin-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+.canvas {
+  --serif: "Baskervville", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Inter", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --r-sheet: 12px;
+  --r-control: 8px;
+  --r-chip: 6px;
+
+  /* Planes */
+  --paper: #f4f3ec;
+  --plane: #fffefa;
+  --plane-2: #f7f7f1;
+  --sunk: #eceee5;
+  --spine: #efefe7;
+  /* Ink */
+  --ink: #15302a;
+  --ink-2: #3f554b;
+  --ink-3: #5a695f;
+  --ink-4: #6b786f;
+  /* Lines */
+  --line: #e1e3d9;
+  --line-2: #c9cfc3;
+  --hover: rgba(21, 48, 42, 0.045);
+  --press: rgba(21, 48, 42, 0.08);
+  --hatch: rgba(21, 48, 42, 0.1);
+  --shadow-raise: 0 1px 0 rgba(21, 48, 42, 0.04), 0 10px 28px -14px rgba(21, 48, 42, 0.22);
+  --shadow-float: 0 1px 0 rgba(21, 48, 42, 0.05), 0 24px 48px -20px rgba(21, 48, 42, 0.32);
+
+  /* State */
+  --accent: #126348;
+  --accent-ink: #fbfdf9;
+  --accent-ring: rgba(18, 99, 72, 0.34);
+  --met: #126348;
+  --met-tint: #e2efe6;
+  --open: #7a5516;
+  --open-tint: #f6ecd1;
+  --fail: #9a352c;
+  --fail-tint: #f8e5e1;
+
+  /* Provenance */
+  --p-computed: #46594f;
+  --p-computed-tint: #eaede5;
+  --p-read: #1d6a72;
+  --p-read-tint: #dcedee;
+  --p-decided: #8a5a12;
+  --p-decided-tint: #f6ecd1;
+  --p-written: #5948b6;
+  --p-written-tint: #ebe8fa;
+  --p-you: #2c55c6;
+  --p-you-tint: #e3eafc;
+
+  /* Aliases the P0–P4 region styles read. */
+  --background: var(--paper);
+  --card: var(--plane);
+  --foreground: var(--ink);
+  --muted-foreground: var(--ink-3);
+  --border: var(--line);
+  --muted: var(--sunk);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-ink);
+  --success: var(--met);
+  --warning-soft: var(--open-tint);
+  --warning-text: var(--open);
+  --error-text: var(--fail);
+  --error-soft: var(--fail-tint);
+}
+
+.canvas[data-theme='dark'] {
+  --paper: #0d1311;
+  --plane: #141c19;
+  --plane-2: #18211e;
+  --sunk: #1b2521;
+  --spine: #101715;
+  --ink: #e5ece2;
+  --ink-2: #bccbbd;
+  --ink-3: #9eafa2;
+  --ink-4: #8a9a90;
+  --line: #232f2a;
+  --line-2: #33443c;
+  --hover: rgba(229, 236, 226, 0.05);
+  --press: rgba(229, 236, 226, 0.09);
+  --hatch: rgba(229, 236, 226, 0.12);
+  --shadow-raise: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 32px -14px rgba(0, 0, 0, 0.65);
+  --shadow-float: 0 1px 0 rgba(0, 0, 0, 0.35), 0 28px 56px -20px rgba(0, 0, 0, 0.75);
+  --accent: #86d1a8;
+  --accent-ink: #0c1d15;
+  --accent-ring: rgba(134, 209, 168, 0.38);
+  --met: #86d1a8;
+  --met-tint: #1c3529;
+  --open: #e7c582;
+  --open-tint: #3a311c;
+  --fail: #f1a597;
+  --fail-tint: #3e2420;
+  --p-computed: #bccbbd;
+  --p-computed-tint: #1d2622;
+  --p-read: #7cc8d0;
+  --p-read-tint: #142e2e;
+  --p-decided: #e7c582;
+  --p-decided-tint: #3a311c;
+  --p-written: #b9adf6;
+  --p-written-tint: #29243f;
+  --p-you: #9fb6ff;
+  --p-you-tint: #1d2844;
+}
+
+@media (prefers-color-scheme: dark) {
+  .canvas:not([data-theme='light']) {
+    --paper: #0d1311;
+    --plane: #141c19;
+    --plane-2: #18211e;
+    --sunk: #1b2521;
+    --spine: #101715;
+    --ink: #e5ece2;
+    --ink-2: #bccbbd;
+    --ink-3: #9eafa2;
+    --ink-4: #8a9a90;
+    --line: #232f2a;
+    --line-2: #33443c;
+    --hover: rgba(229, 236, 226, 0.05);
+    --press: rgba(229, 236, 226, 0.09);
+    --hatch: rgba(229, 236, 226, 0.12);
+    --shadow-raise: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 32px -14px rgba(0, 0, 0, 0.65);
+    --shadow-float: 0 1px 0 rgba(0, 0, 0, 0.35), 0 28px 56px -20px rgba(0, 0, 0, 0.75);
+    --accent: #86d1a8;
+    --accent-ink: #0c1d15;
+    --accent-ring: rgba(134, 209, 168, 0.38);
+    --met: #86d1a8;
+    --met-tint: #1c3529;
+    --open: #e7c582;
+    --open-tint: #3a311c;
+    --fail: #f1a597;
+    --fail-tint: #3e2420;
+    --p-computed: #bccbbd;
+    --p-computed-tint: #1d2622;
+    --p-read: #7cc8d0;
+    --p-read-tint: #142e2e;
+    --p-decided: #e7c582;
+    --p-decided-tint: #3a311c;
+    --p-written: #b9adf6;
+    --p-written-tint: #29243f;
+    --p-you: #9fb6ff;
+    --p-you-tint: #1d2844;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .canvas { --line: #9aa59c; --line-2: #7c887f; --ink-3: #465349; --ink-4: #55625a; }
+}
+
+/* ------------------------------------------------------------------ provenance mark
+ * <span class="pmark" data-p="decided"></span>: the producer's shape in its hue, 8 px.
+ * Decorative beside a label that names the producer; never the only carrier of meaning. */
+.pmark {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  vertical-align: 0.05em;
+  background: var(--pc, var(--ink-3));
+}
+.pmark[data-p='computed'] { --pc: var(--p-computed); border-radius: 1.5px; }
+.pmark[data-p='read'] { --pc: transparent; box-shadow: inset 0 0 0 1.6px var(--p-read); border-radius: 50%; }
+.pmark[data-p='decided'] { --pc: var(--p-decided); border-radius: 1px; transform: rotate(45deg) scale(0.82); }
+.pmark[data-p='written'] { --pc: var(--p-written); clip-path: polygon(50% 4%, 98% 96%, 2% 96%); }
+.pmark[data-p='you'] { --pc: var(--p-you); border-radius: 50%; }

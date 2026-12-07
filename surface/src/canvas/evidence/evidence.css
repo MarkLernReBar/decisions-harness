@@ -1,0 +1,255 @@
+/* The evidence inspector and the provenance view (ADR 0018, DESIGN.md).
+ *
+ * This file loads before canvas.css in the bundle, so its rules carry the specificity they need
+ * and never rely on coming later.
+ *
+ * Motion (ADR 0008): the inspector's entrance is WAAPI (motion.ts panelIn, sheetIn). The only
+ * transition here is the provenance tint, a background-color change of 150 ms, which reduced
+ * motion allows as it is. No keyframes, no loops, no timers.
+ */
+
+/* ------------------------------------------------------------------ tagged elements
+ * An element with data-evidence opens the inspector. It is focusable (tabindex 0), so the
+ * canvas's own :focus-visible ring already shows where the keys are. */
+.canvas [data-evidence] { cursor: pointer; }
+.canvas:focus { outline: none; }
+
+/* The selected element keeps a 2 px outline in the operator's blue while the inspector is open.
+ * It sits inside the element so a region that clips (overflow: hidden) does not cut it. */
+.canvas [data-evidence][data-selected='true'][tabindex] {
+  outline: 2px solid var(--p-you);
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------ provenance view (P)
+ * Every value that says who made it gets that producer's tint and a 1 px inset edge in the same
+ * hue. Switching is a colour change of the background only: nothing resizes, nothing moves. The
+ * element keeps its own border-radius. */
+.canvas [data-by] { transition: background-color 150ms linear; }
+
+.canvas[data-provenance='on'] [data-by='computed'] {
+  background-color: var(--p-computed-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-computed) 45%, transparent);
+}
+.canvas[data-provenance='on'] [data-by='read'] {
+  background-color: var(--p-read-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-read) 45%, transparent);
+}
+.canvas[data-provenance='on'] [data-by='decided'] {
+  background-color: var(--p-decided-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-decided) 45%, transparent);
+}
+.canvas[data-provenance='on'] [data-by='written'] {
+  background-color: var(--p-written-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-written) 45%, transparent);
+}
+.canvas[data-provenance='on'] [data-by='you'] {
+  background-color: var(--p-you-tint);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--p-you) 45%, transparent);
+}
+
+.canvas .provenance-toggle {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+  transition: background-color 150ms linear, color 150ms linear;
+}
+.canvas .provenance-toggle kbd {
+  font: 600 11px/1 var(--mono);
+  padding: 2px 5px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  color: var(--ink-3);
+}
+.canvas .provenance-toggle[aria-pressed='true'] {
+  background-color: var(--sunk);
+  border-color: var(--ink-3);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ the inspector
+ * 700 px and wider: a drawer on the right edge, 400 px, full height. Under 700 px: a bottom sheet
+ * of at most 75vh. A closed inspector is not in the DOM, so nothing sits off-screen. */
+.canvas .inspector {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  background: var(--plane);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-float);
+  font: 13.5px/20px var(--sans);
+}
+
+.canvas .inspector-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 8px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.canvas .inspector-kind {
+  font: 600 11px/14px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.canvas .inspector .inspector-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--ink-2);
+}
+.canvas .inspector .inspector-close svg { width: 12px; height: 12px; }
+
+.canvas .inspector-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.canvas .inspector-title {
+  font: 600 15px/20px var(--sans);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.canvas .inspector-place { margin-top: -2px; font-size: 12.5px; line-height: 18px; color: var(--ink-3); text-wrap: pretty; overflow-wrap: anywhere; }
+.canvas .inspector-value { text-wrap: pretty; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.canvas .inspector-decision,
+.canvas .inspector-reason {
+  display: grid;
+  grid-template-columns: 4.5em minmax(0, 1fr);
+  gap: 0 8px;
+  color: var(--ink-2);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.canvas .inspector-decision > span,
+.canvas .inspector-reason > span {
+  display: inline-block;
+  min-width: 4.5em;
+  font: 600 11px/14px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.canvas .inspector-facts { display: grid; gap: 8px; margin: 0; }
+.canvas .inspector-facts > div { display: grid; grid-template-columns: 4.5em minmax(0, 1fr); gap: 4px 8px; align-items: baseline; }
+.canvas .inspector-facts dt { font: 600 11px/14px var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.canvas .inspector-facts dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; overflow-wrap: anywhere; }
+.canvas .inspector-word { font-weight: 600; }
+.canvas .inspector-by { font: 12px/16px var(--mono); color: var(--ink-2); }
+.canvas .inspector-missing { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+
+.canvas .inspector h3 {
+  font: 600 11px/14px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.canvas .inspector-receipts ol { display: grid; gap: 8px; }
+.canvas .receipt {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--plane-2);
+  min-width: 0;
+}
+.canvas .receipt code { font: 12px/18px var(--mono); overflow-wrap: anywhere; }
+.canvas .receipt-source { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.canvas .receipt-title { font-weight: 600; overflow-wrap: anywhere; }
+.canvas .receipt-source code { color: var(--ink-3); }
+.canvas .receipt-place { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.canvas .receipt-place [data-part='field'] { color: var(--ink-2); }
+.canvas .receipt-excerpt {
+  font: 12px/18px var(--mono);
+  color: var(--ink-2);
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: var(--sunk);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.canvas .receipt-excerpt mark {
+  background: var(--open-tint);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+
+.canvas .inspector-cited ul { display: grid; gap: 4px; }
+.canvas .inspector-cited button {
+  width: 100%;
+  height: auto;
+  min-height: 28px;
+  padding: 4px 8px;
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 18px;
+  overflow-wrap: anywhere;
+}
+.canvas .cited-kind { font-weight: 600; color: var(--ink-3); margin-right: 4px; }
+.canvas .cited-value { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.canvas .cited-place { display: block; color: var(--ink-3); }
+
+.canvas .inspector-gaps {
+  display: grid;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--ink-3);
+  text-wrap: pretty;
+}
+
+.canvas .inspector-handle { display: none; }
+
+@media (max-width: 699.98px) {
+  .canvas .inspector {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 75vh;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    border-radius: var(--r-sheet) var(--r-sheet) 0 0;
+  }
+  .canvas .inspector-handle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    height: 20px;
+    cursor: grab;
+    touch-action: none;
+  }
+  .canvas .inspector-handle span { width: 36px; height: 4px; border-radius: 2px; background: var(--line-2); }
+  .canvas .inspector[data-presentation='sheet'] .inspector-head { touch-action: none; padding-top: 0; }
+}

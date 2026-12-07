@@ -1,0 +1,541 @@
+/* Live surface — temporary in-flight panel (prototype/live-surface.js).
+ *
+ * It sits in the page's own column and uses the workspace palette with fallbacks.
+ * Nothing here loops or runs on its own: every phase, record and row is already
+ * real, so motion is only ever a short response to an event the run reported
+ * (docs/adr/0008-live-ledger-motion.md) — a row inking in when it is decided, the
+ * cursor gliding to the record that started, waiting rows moving when steered.
+ */
+
+.ls {
+  --ls-wash: var(--accent-soft, #e6ecdf);
+  --ls-moved: var(--amber-soft, #f7edd9);
+  --ls-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ls-ease-move: cubic-bezier(0.77, 0, 0.175, 1);
+  margin: 0 0 18px;
+  padding: 18px 20px 16px;
+  border: 1px solid var(--line, #e2e0d3);
+  border-radius: 12px;
+  background: var(--card, #fffdf7);
+  color: var(--ink, #16211c);
+  font: 15px/1.5 var(--sans, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+}
+
+.ls [hidden] { display: none !important; }
+
+.ls-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.ls-title {
+  margin: 0;
+  font: 600 15px/1.3 var(--sans, inherit);
+  letter-spacing: 0.01em;
+  color: var(--ink, #16211c);
+}
+
+.ls-status {
+  margin: 0;
+  color: var(--ink-soft, #3a4740);
+  min-height: 1.5em;
+}
+
+.ls-status:empty { display: none; }
+
+/* Earlier phases, oldest first. Static text only. */
+.ls-phases {
+  margin: 10px 0 0;
+  padding: 0 0 0 18px;
+  color: var(--muted, #6b776f);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ls-phases:empty { display: none; }
+
+.ls-phase { margin: 0; }
+
+.ls-block {
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line, #e2e0d3);
+}
+
+.ls-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.ls-h3 {
+  margin: 0;
+  font: 600 13px/1.4 var(--sans, inherit);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted, #6b776f);
+}
+
+.ls-count {
+  color: var(--muted, #6b776f);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ls-source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  /* minmax(0, …) keeps a long unbroken record from widening the whole panel. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.ls-source {
+  min-width: 0;
+  border: 1px solid var(--line, #e2e0d3);
+  border-radius: 9px;
+  background: var(--card, #fffdf7);
+  background: color-mix(in srgb, var(--card, #fffdf7) 88%, var(--paper, #f3f1e8));
+}
+
+.ls-details { padding: 0; }
+
+.ls-summary {
+  padding: 9px 12px;
+  cursor: pointer;
+  /* The native disclosure marker sits on its own line next to a flex row, so the
+     marker below is drawn by the row itself and stays beside the title. */
+  list-style: none;
+}
+
+.ls-summary::-webkit-details-marker { display: none; }
+
+.ls-summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+
+.ls-summary-row::before {
+  content: "";
+  flex: 0 0 auto;
+  align-self: center;
+  width: 0;
+  height: 0;
+  margin-right: -4px;
+  border-left: 5px solid var(--muted, #6b776f);
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
+
+.ls-details[open] .ls-summary-row::before {
+  transform: rotate(90deg);
+}
+
+.ls-summary:focus-visible {
+  outline: 2px solid var(--accent, #1d6b4f);
+  outline-offset: -2px;
+  border-radius: 9px;
+}
+
+.ls-source-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.ls-kind {
+  flex: 0 0 auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft, #e6ecdf);
+  color: var(--accent-ink, #0f3f2e);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ls-meta {
+  flex: 0 0 auto;
+  color: var(--muted, #6b776f);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* One collapsed line so a fetched record is readable without a click. */
+.ls-source-snippet {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted, #6b776f);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ls-source-text {
+  margin: 0;
+  padding: 2px 12px 10px;
+  max-height: 220px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-soft, #3a4740);
+}
+
+.ls-note {
+  margin: 0;
+  padding: 0 12px 10px;
+  color: var(--muted, #6b776f);
+  font-size: 12px;
+}
+
+.ls-more {
+  margin: 0 12px 10px;
+  padding: 4px 10px;
+  border: 1px solid var(--line-strong, #c9cdbf);
+  border-radius: 7px;
+  background: transparent;
+  font-size: 12.5px;
+  color: var(--accent-ink, #0f3f2e);
+}
+
+.ls-more:hover { border-color: var(--accent, #1d6b4f); }
+
+/* Rows scroll inside the panel so a wide export never widens the page. Positioned so the
+   decision cursor scrolls with the rows it marks. */
+.ls-table-scroll {
+  position: relative;
+  overflow: auto;
+  max-height: 320px;
+  border-radius: 9px;
+}
+
+.ls-table-scroll:focus-visible {
+  outline: 2px solid var(--accent, #1d6b4f);
+  outline-offset: 2px;
+}
+
+.ls-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ls-caption {
+  caption-side: top;
+  padding: 0 0 6px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink, #16211c);
+}
+
+.ls-table th,
+.ls-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line, #e2e0d3);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.ls-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card, #fffdf7);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted, #6b776f);
+  white-space: nowrap;
+}
+
+.ls-chip {
+  display: inline-block;
+  margin: 0 4px 4px 0;
+  padding: 1px 7px;
+  border: 1px solid var(--line-strong, #c9cdbf);
+  border-radius: 999px;
+  color: var(--ink-soft, #3a4740);
+  font-size: 11.5px;
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.ls-chip[data-unresolved] {
+  border-style: dashed;
+  color: var(--muted, #6b776f);
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+}
+
+/* ── Ledger: one row per record from the plan, inked in as each is decided ── */
+
+.ls-ledger {
+  position: relative;
+  z-index: 1; /* rows sit above the cursor band, which shows through their cells */
+}
+
+.ls-ledger td {
+  font-variant-numeric: tabular-nums;
+  /* The ink reaches each column a moment after the one before it. */
+  transition: color 420ms var(--ls-ease-out);
+  transition-delay: calc(var(--ls-col, 0) * 45ms);
+}
+
+.ls-lrow[data-state="waiting"] td,
+.ls-lrow[data-state="not-reached"] td { color: var(--muted, #6b776f); }
+.ls-lrow[data-state="deciding"] td { color: var(--ink-soft, #3a4740); }
+.ls-lrow[data-state="decided"] td { color: var(--ink, #16211c); }
+
+/* Not reached: the run was stopped before this record started. The hatch is painted on the
+ * row, not on each cell, so the stripes run unbroken across the column edges. */
+.ls-lrow[data-state="not-reached"] {
+  background-image: repeating-linear-gradient(-45deg, transparent 0 6px,
+    color-mix(in srgb, var(--line-strong, #c9cdbf) 55%, transparent) 6px 7px);
+}
+
+.ls-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--accent, #1d6b4f) 9%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent, #1d6b4f) 24%, transparent);
+  opacity: 0;
+  transition:
+    transform 380ms var(--ls-ease-move),
+    height 380ms var(--ls-ease-move),
+    opacity 200ms ease;
+}
+
+.ls-cursor[data-on="true"] { opacity: 1; }
+.ls-cursor[data-on="true"][data-rest="true"] { opacity: 0.4; }
+
+.ls-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 1px 8px;
+  border: 1px dashed var(--line-strong, #c9cdbf);
+  border-radius: 999px;
+  color: var(--muted, #6b776f);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ls-pill[data-pill="deciding"] {
+  border-style: solid;
+  border-color: var(--accent, #1d6b4f);
+  background: var(--accent-soft, #e6ecdf);
+  color: var(--accent-ink, #0f3f2e);
+}
+
+/* A still dot, not a pulse: the row is being decided, and nothing claims how far along. */
+.ls-pill[data-pill="deciding"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent, #1d6b4f);
+}
+
+.ls-pill[data-pill="not-reached"] {
+  border-style: solid;
+  background: var(--card, #fffdf7);
+}
+
+.ls-verdict {
+  display: inline-block;
+  padding: 1px 9px;
+  border: 1px solid #cddcc4;
+  border-radius: 999px;
+  background: var(--accent-soft, #e6ecdf);
+  color: var(--accent-ink, #0f3f2e);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ls-verdict[data-undecided] {
+  border-style: dashed;
+  border-color: var(--line-strong, #c9cdbf);
+  background: transparent;
+  color: var(--muted, #6b776f);
+  font-weight: 500;
+}
+
+/* Decided, its label still on the way (a long run sends rows in batches). */
+.ls-verdict[data-pending] {
+  border-color: var(--line, #d9dccf);
+  background: transparent;
+  color: var(--muted, #6b776f);
+  font-weight: 500;
+}
+
+.ls-tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 10px;
+}
+
+.ls-tchip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 3px 11px;
+  border: 1px solid var(--line, #e2e0d3);
+  border-radius: 999px;
+  background: var(--card, #fffdf7);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ls-tchip[data-undecided] { border-style: dashed; }
+.ls-tchip-label { color: var(--ink-soft, #3a4740); }
+
+/* The count rolls: the old number leaves upward while the new one arrives, stacked in one cell. */
+.ls-tchip-n {
+  display: inline-grid;
+  overflow: hidden;
+  color: var(--ink, #16211c);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-tchip-n > .ls-n { grid-area: 1 / 1; }
+
+.ls[data-state="stopped"] .ls-title { color: var(--amber, #8a5a12); }
+
+.ls-dismiss {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong, #c9cdbf);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft, #3a4740);
+  font-size: 13px;
+  transition: transform 140ms var(--ls-ease-out), border-color 140ms ease;
+}
+
+.ls-dismiss:hover { border-color: var(--accent, #1d6b4f); }
+.ls-dismiss:active { transform: scale(0.96); }
+
+/* Direction change: the only control, kept quiet and out of the way of the reader. */
+.ls-steer {
+  margin: 16px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--line, #e2e0d3);
+}
+
+.ls-steer-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.ls-steer-input {
+  flex: 1 1 auto;
+  min-height: 44px;
+  max-height: 140px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-strong, #c9cdbf);
+  border-radius: 9px;
+  background: var(--card, #fffdf7);
+  color: var(--ink, #16211c);
+  /* 16px keeps iOS from zooming the page when the field is focused. */
+  font-size: 16px;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.ls-steer-input:focus-visible {
+  outline: 2px solid var(--accent, #1d6b4f);
+  outline-offset: 1px;
+}
+
+.ls-steer-send {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--accent, #1d6b4f);
+  border-radius: 9px;
+  background: var(--accent, #1d6b4f);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ls-steer-send:disabled { opacity: 0.55; }
+
+.ls-steer-error {
+  margin: 8px 0 0;
+  color: var(--red, #9a352c);
+  font-size: 13px;
+}
+
+.ls-steer-error:empty { display: none; }
+
+.ls-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .ls { margin: 0 -12px 14px; padding: 14px 12px 12px; border-radius: 10px; }
+  .ls-table-scroll { max-height: 250px; }
+  .ls-steer-row { flex-direction: column; align-items: stretch; }
+  .ls-steer-send { width: 100%; }
+  .ls-dismiss { min-height: 44px; }
+}
+
+/* Reduced motion: nothing moves. The panel itself never transitions; inside it a change
+   may only fade, briefly, and the script swaps every glide and stamp for the same fade. */
+@media (prefers-reduced-motion: reduce) {
+  .ls,
+  .ls * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+  .ls { transition: none !important; }
+  .ls * {
+    transition-property: opacity, color, background-color !important;
+    transition-duration: 150ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .ls { border-color: currentColor; }
+  .ls-chip, .ls-more, .ls-pill, .ls-verdict, .ls-tchip, .ls-dismiss { border-color: currentColor; }
+  .ls-cursor { box-shadow: inset 4px 0 0 currentColor; }
+}

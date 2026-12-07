@@ -1,0 +1,4 @@
+seat,rep,quota,start,occupied,requisition
+seat-00002,user-00064,100,2026-07-05,true,
+seat-00003,user-00065,100,2026-12-02,false,
+seat-00004,vacant,50,2027-01-01,false,req-00001

@@ -1,0 +1,5 @@
+deal,amount
+Northgate rollout,60000
+Basalt renewal,50000
+Northgate expansion,4000
+Basalt upgrade,6000

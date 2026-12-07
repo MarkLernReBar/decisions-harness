@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CRM sandbox · Operator workspace</title>
+  <link href="/workspace.css" rel="stylesheet">
+  <style>
+    main { max-width: 43rem; margin: clamp(2rem, 9vh, 6rem) auto; padding: 0 1.25rem; }
+    h1 { font: 400 clamp(2.2rem, 7vw, 3.3rem)/1.12 var(--serif); margin: 1.25rem 0 .65rem; }
+    h2 { font: 500 1.3rem/1.3 var(--serif); }
+    p { color: var(--ink-soft); }
+    section { background: var(--card); border: 1px solid var(--line-strong); border-radius: .7rem; margin-top: 1.4rem; padding: 1.25rem; }
+    .actions { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem; margin-top:1rem; }
+    a { color:var(--accent-ink); }
+    .btn-primary { background:var(--accent); color:white; }
+    #access { font-weight:650; color:var(--accent-ink); }
+    #error { color:var(--red); }
+    small { display:block; margin-top:1.25rem; color:var(--ink-soft); }
+  </style>
+  <script defer src="/crm-sandbox.js"></script>
+</head>
+<body><main>
+  <a href="/">← Workspace</a>
+  <h1>CRM sandbox</h1>
+  <p>Connect a private set of synthetic deals and see how your workspace handles changes on its next read.</p>
+  <section aria-labelledby="access-heading">
+    <h2 id="access-heading">Workspace access</h2>
+    <p id="access" role="status">Checking access…</p>
+    <p>The connector can read deal IDs, names, stages and amounts.</p>
+    <div class="actions"><button class="btn btn-primary" id="authorize" disabled>Authorize read access</button>
+      <a class="btn btn-primary" id="connect" href="/#connect-crm-sandbox" hidden>Open in workspace</a>
+      <button class="btn btn-quiet" id="revoke" hidden>Revoke read access</button></div>
+  </section>
+  <section aria-labelledby="day"><h2 id="day">Deal changes</h2>
+    <p id="changes">Save your first worklist. Then advance the sandbox to change one deal, remove another and add a new one.</p>
+    <button class="btn" id="advance" disabled>Advance to day two</button>
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <small>This sandbox resets when the local workspace service restarts. Saved worklists keep their original records.</small>
+</main></body></html>

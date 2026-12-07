@@ -1,0 +1,149 @@
+[
+  {
+    "jobId": "N13",
+    "request": "Turn the signed booking-type definition into cases Data and Salesforce can implement: parent versus plant, renewal versus expansion, and a mid-month transfer.",
+    "material": [
+      {
+        "id": "N13-material",
+        "title": "booking-type-definition-signed",
+        "text": "Signed booking-type definition, effective 2026-10-01, owned by Rina Okafor. Accounts the definition is worked against: acct-03296; acct-03295; acct-03299; acct-03297; acct-03300."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "classify": {
+        "N13.c1": "expansion"
+      }
+    },
+    "shape": "define"
+  },
+  {
+    "jobId": "A08",
+    "request": "The lead feed alert paged on-call twice over the holiday and once for the real outage. Make it fire on outages only.",
+    "material": [
+      {
+        "id": "A08-material-history",
+        "title": "lead feed alert history",
+        "text": "hour,rows,during_business_hours\n2026-10-26T00:00:00-04:00,0,false\n2026-10-26T01:00:00-04:00,0,false\n2026-10-26T02:00:00-04:00,0,false\n2026-10-26T03:00:00-04:00,0,false\n2026-10-26T04:00:00-04:00,0,false\n2026-10-26T05:00:00-04:00,0,false\n2026-10-26T06:00:00-04:00,0,false\n2026-10-26T07:00:00-04:00,0,false\n2026-10-26T08:00:00-04:00,0,false\n2026-10-26T09:00:00-04:00,0,false\n2026-10-26T10:00:00-04:00,0,false\n2026-10-26T11:00:00-04:00,0,false\n2026-10-26T12:00:00-04:00,0,false\n2026-10-26T13:00:00-04:00,0,false\n2026-10-26T14:00:00-04:00,0,false\n2026-10-26T15:00:00-04:00,0,false\n2026-10-26T16:00:00-04:00,0,false\n2026-10-26T17:00:00-04:00,0,false\n2026-10-26T18:00:00-04:00,0,false\n2026-10-26T19:00:00-04:00,0,false\n2026-10-26T20:00:00-04:00,0,false\n2026-10-26T21:00:00-04:00,0,false\n2026-10-26T22:00:00-04:00,0,false\n2026-10-26T23:00:00-04:00,0,false\n2026-10-27T00:00:00-04:00,100,false\n2026-10-27T01:00:00-04:00,101,false\n2026-10-27T02:00:00-04:00,102,false\n2026-10-27T03:00:00-04:00,103,false\n2026-10-27T04:00:00-04:00,104,false\n2026-10-27T05:00:00-04:00,105,false\n2026-10-27T06:00:00-04:00,106,false\n2026-10-27T07:00:00-04:00,107,false\n2026-10-27T08:00:00-04:00,108,false\n2026-10-27T09:00:00-04:00,0,true\n2026-10-27T10:00:00-04:00,0,true\n2026-10-27T11:00:00-04:00,0,true\n2026-10-27T12:00:00-04:00,112,true\n2026-10-27T13:00:00-04:00,113,true\n2026-10-27T14:00:00-04:00,114,true\n2026-10-27T15:00:00-04:00,115,true\n2026-10-27T16:00:00-04:00,116,true\n2026-10-27T17:00:00-04:00,117,false\n2026-10-27T18:00:00-04:00,118,false\n2026-10-27T19:00:00-04:00,119,false\n2026-10-27T20:00:00-04:00,120,false\n2026-10-27T21:00:00-04:00,121,false\n2026-10-27T22:00:00-04:00,122,false\n2026-10-27T23:00:00-04:00,123,false\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "shape": "monitor"
+  },
+  {
+    "jobId": "A01",
+    "request": "The SDR queue feed has loaded nothing since last night. Compare expected arrivals with load times and counts, and say whether this is a quiet period or a missing upstream feed.",
+    "material": [
+      {
+        "id": "A01-material-history",
+        "title": "SDR queue feed load history",
+        "text": "hour,rows,during_business_hours\n2026-10-28T00:00:00-04:00,0,false\n2026-10-28T01:00:00-04:00,0,false\n2026-10-28T02:00:00-04:00,0,false\n2026-10-28T03:00:00-04:00,0,false\n2026-10-28T04:00:00-04:00,0,false\n2026-10-28T05:00:00-04:00,0,false\n2026-10-28T06:00:00-04:00,0,false\n2026-10-28T07:00:00-04:00,0,false\n2026-10-28T08:00:00-04:00,0,false\n2026-10-28T09:00:00-04:00,0,false\n2026-10-28T10:00:00-04:00,0,false\n2026-10-28T11:00:00-04:00,0,false\n2026-10-28T12:00:00-04:00,0,false\n2026-10-28T13:00:00-04:00,0,false\n2026-10-28T14:00:00-04:00,0,false\n2026-10-28T15:00:00-04:00,0,false\n2026-10-28T16:00:00-04:00,0,false\n2026-10-28T17:00:00-04:00,0,false\n2026-10-28T18:00:00-04:00,0,false\n2026-10-28T19:00:00-04:00,0,false\n2026-10-28T20:00:00-04:00,0,false\n2026-10-28T21:00:00-04:00,0,false\n2026-10-28T22:00:00-04:00,0,false\n2026-10-28T23:00:00-04:00,0,false\n2026-10-29T00:00:00-04:00,0,false\n2026-10-29T01:00:00-04:00,0,false\n2026-10-29T02:00:00-04:00,0,false\n2026-10-29T03:00:00-04:00,0,false\n2026-10-29T04:00:00-04:00,0,false\n2026-10-29T05:00:00-04:00,0,false\n2026-10-29T06:00:00-04:00,0,false\n2026-10-29T07:00:00-04:00,0,false\n2026-10-29T08:00:00-04:00,0,false\n2026-10-29T09:00:00-04:00,0,true\n2026-10-29T10:00:00-04:00,0,true\n2026-10-29T11:00:00-04:00,0,true\n2026-10-29T12:00:00-04:00,122,true\n2026-10-29T13:00:00-04:00,123,true\n2026-10-29T14:00:00-04:00,124,true\n2026-10-29T15:00:00-04:00,125,true\n2026-10-29T16:00:00-04:00,126,true\n2026-10-29T17:00:00-04:00,127,false\n2026-10-29T18:00:00-04:00,128,false\n2026-10-29T19:00:00-04:00,129,false\n2026-10-29T20:00:00-04:00,130,false\n2026-10-29T21:00:00-04:00,131,false\n2026-10-29T22:00:00-04:00,132,false\n2026-10-29T23:00:00-04:00,133,false\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "shape": "monitor"
+  },
+  {
+    "jobId": "T03",
+    "request": "Two teams read the Account domain field differently. Give the Account domain field a business definition: trace how it is populated, who writes it, which reports read it, and show a record on either side of the proposed definition.",
+    "material": [
+      {
+        "id": "T03-material-meaning",
+        "title": "Account domain field proposed meaning",
+        "text": "Proposed meaning of the Account domain field, effective 2026-07-01, owned by Halima Okoro. Accounts the meaning is read against: acct-03302; acct-03305; acct-03304; acct-03303; acct-03306."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "T03.c1"
+      ],
+      "fields": {}
+    },
+    "shape": "define"
+  },
+  {
+    "jobId": "N03",
+    "request": "A review has ended in a ruling on the disputed onboarding credit. Record the decision and its effective date: who decided, what changes, which dates and records are covered, and how already-credited cases are treated, so managers can repeat it.",
+    "material": [
+      {
+        "id": "N03-material-ruling",
+        "title": "Ruling on the disputed onboarding credit",
+        "text": "Ruling effective 2026-07-01, decided and enforced by Ines Duarte. Accounts the ruling is read against: acct-03307; acct-03308; acct-03309; acct-03310."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "N03.c2"
+      ],
+      "fields": {}
+    },
+    "shape": "define"
+  },
+  {
+    "jobId": "E06",
+    "request": "Draft Priya's follow-up to Harborline Fabrication from the renewal-risk build, and one variant worth testing.",
+    "material": [
+      {
+        "id": "E06-build-log",
+        "title": "renewal-risk-build-nov.csv",
+        "text": "account,reason\nHarborline Fabrication,usage fell 30% in October\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "E06.c3"
+      ],
+      "fields": {
+        "E06.c1": {
+          "hypothesis": "Version A predicts the inclusion reason earns a reply; version B predicts the call language does. We test which angle gets a reply."
+        }
+      }
+    },
+    "shape": "communicate"
+  },
+  {
+    "jobId": "T17",
+    "request": "Package the lead-feed investigation for Maya, with the current draft and the test results, then record what changed and Tess's open decisions.",
+    "material": [
+      {
+        "id": "T17-working-records",
+        "title": "lead-feed-investigation.txt",
+        "text": "The lead-feed investigation's working records:\nThe lead feed stopped\nThe connector log\nWhose outage it was\nRe-run the sandbox replay\nThe claim was widened\nWhether to publish the adjusted check\nCurrent draft: the lead-feed outage\nTest results:\nSandbox replay\nLive replay\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "T17.c2",
+        "T17.c4"
+      ],
+      "fields": {}
+    },
+    "shape": "communicate"
+  },
+  {
+    "jobId": "N09",
+    "request": "Publish the November commission split ruling where reps work, with examples, and watch the next questions.",
+    "material": [
+      {
+        "id": "N09-ruling",
+        "title": "commission-ruling-nov.pdf",
+        "text": "November commission split ruling, effective 2026-11-01, decided by Nadia Osei. Worked examples: opp-01157; opp-01158; opp-01159."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "classify": {
+        "N09.c1": "recalculated"
+      }
+    },
+    "shape": "communicate"
+  }
+]

@@ -1,0 +1,318 @@
+/* Interactive tool controls for a WorkObject.
+ *
+ * Namespaced under .canvas-tool so the workspace panel keeps its own typography.
+ * Native inputs, labels and buttons: the bundled SDK bridge and a person see the
+ * same controls. No layout depends on JavaScript having run.
+ */
+
+.canvas-tool {
+  --tool-card: var(--card, #fffdf7);
+  --tool-ink: var(--ink, #16211c);
+  --tool-muted: var(--muted, #6b776f);
+  --tool-line: var(--line, #e2e0d3);
+  --tool-accent: var(--accent, #1d6b4f);
+  --tool-red: var(--red, #9a352c);
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid var(--tool-line);
+  border-radius: 12px;
+  background: var(--tool-card);
+  color: var(--tool-ink);
+}
+
+.canvas-tool-head {
+  display: grid;
+  gap: 4px;
+}
+
+.canvas-tool-kicker {
+  margin: 0;
+  color: var(--tool-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.canvas-tool-purpose {
+  margin: 0;
+  max-width: 62ch;
+  color: var(--tool-muted);
+  font-size: 14px;
+}
+
+.canvas-tool-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px 16px;
+  align-items: start;
+}
+
+.canvas-tool-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.canvas-tool-label {
+  grid-column: 1 / -1;
+  color: var(--tool-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* A number field's label is also a sideways scrub handle. */
+.canvas-tool-scrub {
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.canvas-tool-field.is-scrubbing .canvas-tool-label {
+  color: var(--tool-accent);
+}
+
+.canvas-tool-control {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--line-strong, #c9cdbf);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tool-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.canvas-tool-control[aria-invalid='true'] {
+  border-color: var(--tool-red);
+  background: var(--red-soft, #f8e7e3);
+}
+
+.canvas-tool-toggle {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--tool-accent);
+}
+
+.canvas-tool-unit {
+  color: var(--tool-muted);
+  font-size: 13px;
+}
+
+.canvas-tool-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  grid-column: 1 / -1;
+}
+
+.canvas-tool-range-value {
+  min-width: 3.5ch;
+  color: var(--tool-ink);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.canvas-tool-error {
+  grid-column: 1 / -1;
+  min-height: 0;
+  margin: 0;
+  color: var(--tool-red);
+  font-size: 12px;
+}
+
+.canvas-tool-error:empty {
+  display: none;
+}
+
+.canvas-tool-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--tool-line);
+}
+
+/* Rows pack to the top: a card with a meter is taller than one without, and the
+ * shorter card's rows must not stretch, or its value sits lower than its neighbour's. */
+.canvas-tool-result {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #e2e0d3);
+  border-radius: 10px;
+  background: var(--accent-soft, #e6ecdf);
+}
+
+.canvas-tool-result dt {
+  color: var(--tool-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.canvas-tool-value {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  overflow: hidden;
+  color: var(--accent-ink, #0f3f2e);
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* The live value, and the outgoing copy the roll animates out of the same box. Both
+ * need a box of their own for translateY to apply, and the ghost must not affect layout. */
+.canvas-tool-value > span {
+  display: inline-block;
+}
+
+.canvas-tool-roll-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.canvas-tool-meter {
+  display: block;
+  height: 6px;
+  margin: 6px 0 2px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: var(--tool-line);
+}
+.canvas-tool-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tool-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.canvas-tool-formula {
+  margin: 0;
+  color: var(--tool-muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.canvas-tool-checklist {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.canvas-tool-item {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--tool-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.canvas-tool-item-line {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.canvas-tool-item-line label {
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.canvas-tool-detail {
+  margin: 0;
+  color: var(--tool-muted);
+  font-size: 12px;
+}
+
+.canvas-tool-note {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--tool-line);
+  border-radius: 7px;
+  background: var(--paper, #f3f1e8);
+  font-size: 13px;
+}
+
+.canvas-tool-summary {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--tool-line);
+  color: var(--tool-ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.canvas-tool-summary:empty {
+  display: none;
+}
+
+.canvas-tool ui-button {
+  display: contents;
+}
+
+.canvas-tool-reset {
+  justify-self: start;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong, #c9cdbf);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tool-muted);
+  font-size: 12px;
+}
+
+.canvas-tool-reset:hover {
+  border-color: var(--tool-accent);
+  color: var(--tool-accent);
+}
+
+.canvas-tool-status {
+  margin: 0;
+  color: var(--tool-red);
+  font-size: 12px;
+}
+
+.canvas-tool-status:empty {
+  display: none;
+}
+
+.canvas-tool :where(input, select, button):focus-visible {
+  outline: 2px solid var(--tool-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .canvas-tool-value {
+    transition: color 150ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .canvas-tool-meter i {
+    transition: none;
+  }
+}

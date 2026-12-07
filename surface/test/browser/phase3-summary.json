@@ -1,0 +1,830 @@
+{
+ "T09": {
+  "end": {
+   "outcome": "Done. All 6 criteria are met.",
+   "state": "Done \u00b7 6 of 6 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "T09.s1",
+    "subject": "the operational figure",
+    "by": "code",
+    "criterion": "T09.c3",
+    "values": [
+     {
+      "field": "tolerance",
+      "value": "33.3% of the total is unresolved",
+      "receipts": [
+       "opportunity\u2502opp-01146\u2502amount\u2502",
+       "opportunity\u2502opp-01147\u2502amount\u2502",
+       "opportunity\u2502opp-01144\u2502amount\u2502",
+       "opportunity\u2502opp-01145\u2502amount\u2502",
+       "opportunity\u2502opp-01146\u2502amount\u2502",
+       "opportunity\u2502opp-01147\u2502amount\u2502"
+      ]
+     }
+    ]
+   },
+   {
+    "stage": "T09.s2",
+    "subject": "the operational figure",
+    "by": "code",
+    "criterion": "T09.c2",
+    "values": [
+     {
+      "field": "unresolved deals",
+      "value": "Meridian negotiation: on Operational total only; Northgate proposal: on Operational total only",
+      "receipts": [
+       "opportunity\u2502opp-01146\u2502amount\u2502",
+       "user\u2502user-00053\u2502name\u2502",
+       "opportunity\u2502opp-01147\u2502amount\u2502",
+       "user\u2502user-00053\u2502name\u2502"
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 47,
+   "byKind": {
+    "transition": 28,
+    "waapi": 19
+   },
+   "violations": []
+  },
+  "criteriaShown": 6,
+  "figures": {
+   "total": {
+    "value": "150,000",
+    "asOf": "as of 2026-11-02"
+   },
+   "settled": {
+    "value": "100,000",
+    "asOf": "as of 2026-11-02"
+   },
+   "tolerance": {
+    "value": "0.3333",
+    "asOf": ""
+   }
+  },
+  "recons": [
+   {
+    "id": "total-less-settled",
+    "gap": "50000",
+    "differences": [
+     {
+      "amount": "30000",
+      "kind": "movement",
+      "owner": "Sam Delgado, the deal owner"
+     },
+     {
+      "amount": "20000",
+      "kind": "movement",
+      "owner": "Sam Delgado, the deal owner"
+     }
+    ]
+   }
+  ],
+  "series": {},
+  "gaps": {},
+  "scenarioShown": null,
+  "movedMarks": 0,
+  "edited": false,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "N02": {
+  "end": {
+   "outcome": "Done. All 3 criteria are met.",
+   "state": "Done \u00b7 3 of 3 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "N02.s1",
+    "subject": "the published figure",
+    "by": "code",
+    "criterion": "N02.c1",
+    "values": [
+     {
+      "field": "reproducible or difference quantified",
+      "value": "difference quantified",
+      "receipts": [
+       "opportunity\u2502opp-01150\u2502amount\u2502",
+       "opportunity\u2502opp-01151\u2502amount\u2502",
+       "signed-measure\u2502sm-00001\u2502definition\u2502",
+       "user\u2502user-00054\u2502name\u2502"
+      ]
+     },
+     {
+      "field": "the reproduction or the quantified difference",
+      "value": "The published figure is 10000 above the recomputed figure.",
+      "receipts": [
+       "opportunity\u2502opp-01150\u2502amount\u2502",
+       "opportunity\u2502opp-01151\u2502amount\u2502",
+       "signed-measure\u2502sm-00001\u2502definition\u2502",
+       "user\u2502user-00054\u2502name\u2502"
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 16,
+   "byKind": {
+    "transition": 4,
+    "waapi": 12
+   },
+   "violations": []
+  },
+  "criteriaShown": 3,
+  "figures": {
+   "published": {
+    "value": "120,000",
+    "asOf": "as of 2026-10-31"
+   },
+   "recomputed": {
+    "value": "110,000",
+    "asOf": "as of 2026-10-31"
+   }
+  },
+  "recons": [
+   {
+    "id": "published-less-recomputed",
+    "gap": "10000",
+    "differences": [
+     {
+      "amount": "10000",
+      "kind": "definition",
+      "owner": "Nadia Farooq, the presenter"
+     }
+    ]
+   }
+  ],
+  "series": {},
+  "gaps": {},
+  "scenarioShown": null,
+  "movedMarks": 0,
+  "edited": false,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "N05": {
+  "end": {
+   "outcome": "Done. All 2 criteria are met.",
+   "state": "Done \u00b7 2 of 2 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 15,
+   "byKind": {
+    "transition": 4,
+    "waapi": 11
+   },
+   "violations": []
+  },
+  "criteriaShown": 2,
+  "figures": {
+   "operating-book": {
+    "value": "110,000",
+    "asOf": "as of 2026-11-02"
+   },
+   "finance-close": {
+    "value": "90,000",
+    "asOf": "as of 2026-11-02"
+   }
+  },
+  "recons": [
+   {
+    "id": "operating-book-less-finance-close",
+    "gap": "20000",
+    "differences": [
+     {
+      "amount": "5000",
+      "kind": "data-error",
+      "owner": "Priya Shah, the deal owner"
+     },
+     {
+      "amount": "20000",
+      "kind": "definition",
+      "owner": "Rina Kaur, the controller"
+     },
+     {
+      "amount": "-5000",
+      "kind": "definition",
+      "owner": "Rina Kaur, the controller"
+     }
+    ]
+   }
+  ],
+  "series": {},
+  "gaps": {},
+  "scenarioShown": null,
+  "movedMarks": 0,
+  "edited": false,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "E08": {
+  "end": {
+   "outcome": "Done. All 3 criteria are met.",
+   "state": "Done \u00b7 3 of 3 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "E08.s3",
+    "subject": "the scorecard",
+    "by": "code",
+    "criterion": "E08.c2",
+    "values": [
+     {
+      "field": "unmeasurable results",
+      "value": "Automatic replies counted as replies; Meetings booked but not held; Opportunities already in play",
+      "receipts": [
+       "activity\u2502act-02085\u2502id\u2502",
+       "activity\u2502act-02086\u2502id\u2502",
+       "user\u2502user-00058\u2502name\u2502",
+       "activity\u2502act-02088\u2502id\u2502",
+       "activity\u2502act-02089\u2502id\u2502",
+       "user\u2502user-00058\u2502name\u2502",
+       "activity\u2502act-02090\u2502id\u2502",
+       "user\u2502user-00059\u2502name\u2502"
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 18,
+   "byKind": {
+    "transition": 4,
+    "waapi": 14
+   },
+   "violations": []
+  },
+  "criteriaShown": 3,
+  "figures": {
+   "denominator": {
+    "value": "5",
+    "asOf": "as of 2026-11-02"
+   },
+   "negative-cases": {
+    "value": "2",
+    "asOf": "as of 2026-11-02"
+   },
+   "uncertain": {
+    "value": "2",
+    "asOf": "as of 2026-11-02"
+   },
+   "reported": {
+    "value": "8",
+    "asOf": "as of 2026-11-02"
+   },
+   "honest": {
+    "value": "3",
+    "asOf": "as of 2026-11-02"
+   }
+  },
+  "recons": [
+   {
+    "id": "reported-less-honest",
+    "gap": "5",
+    "differences": [
+     {
+      "amount": "2",
+      "kind": "unclassified",
+      "owner": "Mira Chandra, RevOps"
+     },
+     {
+      "amount": "2",
+      "kind": "unclassified",
+      "owner": "Mira Chandra, RevOps"
+     },
+     {
+      "amount": "1",
+      "kind": "unclassified",
+      "owner": "Ravi Menon, Finance"
+     }
+    ]
+   }
+  ],
+  "series": {},
+  "gaps": {},
+  "scenarioShown": null,
+  "movedMarks": 0,
+  "edited": false,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "N04": {
+  "end": {
+   "outcome": "Done. All 3 criteria are met.",
+   "state": "Done \u00b7 3 of 3 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 64,
+   "byKind": {
+    "transition": 39,
+    "waapi": 25
+   },
+   "violations": []
+  },
+  "criteriaShown": 3,
+  "figures": {},
+  "recons": [],
+  "series": {
+   "capacity": [
+    {
+     "period": "Jan",
+     "baseline": "0",
+     "scenario": "0"
+    },
+    {
+     "period": "Feb",
+     "baseline": "25",
+     "scenario": "0"
+    },
+    {
+     "period": "Mar",
+     "baseline": "50",
+     "scenario": "25"
+    },
+    {
+     "period": "Apr",
+     "baseline": "100",
+     "scenario": "50"
+    },
+    {
+     "period": "May",
+     "baseline": "100",
+     "scenario": "100"
+    },
+    {
+     "period": "Jun",
+     "baseline": "100",
+     "scenario": "100"
+    }
+   ],
+   "quarters": [
+    {
+     "period": "Q1",
+     "baseline": "75",
+     "scenario": "25"
+    },
+    {
+     "period": "Q2",
+     "baseline": "300",
+     "scenario": "250"
+    }
+   ]
+  },
+  "gaps": {
+   "capacity": [
+    {
+     "period": "Jan",
+     "gap": "0",
+     "moved": "false"
+    },
+    {
+     "period": "Feb",
+     "gap": "-25",
+     "moved": "false"
+    },
+    {
+     "period": "Mar",
+     "gap": "-25",
+     "moved": "true"
+    },
+    {
+     "period": "Apr",
+     "gap": "-50",
+     "moved": "true"
+    },
+    {
+     "period": "May",
+     "gap": "0",
+     "moved": "true"
+    },
+    {
+     "period": "Jun",
+     "gap": "0",
+     "moved": "false"
+    }
+   ],
+   "quarters": [
+    {
+     "period": "Q1",
+     "gap": "-50",
+     "moved": "true"
+    },
+    {
+     "period": "Q2",
+     "gap": "-50",
+     "moved": "true"
+    }
+   ]
+  },
+  "scenarioShown": "2",
+  "movedMarks": 5,
+  "edited": true,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "N10": {
+  "end": {
+   "outcome": "Done. All 4 criteria are met.",
+   "state": "Done \u00b7 4 of 4 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "N10.s2",
+    "subject": "the rebuilt coverage model",
+    "by": "code",
+    "criterion": "N10.c2",
+    "values": [
+     {
+      "field": "uncovered capacity",
+      "value": "None.",
+      "receipts": [
+       "tenant\u2502\u2502\u2502"
+      ]
+     },
+     {
+      "field": "approved plan",
+      "value": "Approved plan, Jan: 150; Approved plan, Feb: 150; Approved plan, Mar: 150",
+      "receipts": [
+       "tenant\u2502\u2502\u2502"
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 44,
+   "byKind": {
+    "transition": 23,
+    "waapi": 21
+   },
+   "violations": []
+  },
+  "criteriaShown": 4,
+  "figures": {
+   "model": {
+    "value": "100",
+    "asOf": "as of 2026-11-02"
+   },
+   "approved": {
+    "value": "150",
+    "asOf": "as of 2026-11-02"
+   }
+  },
+  "recons": [
+   {
+    "id": "model-less-approved",
+    "gap": "-50",
+    "differences": [
+     {
+      "amount": "-50",
+      "kind": "movement",
+      "owner": "Neel Bhat, the sales leader"
+     }
+    ]
+   }
+  ],
+  "series": {
+   "gap": [
+    {
+     "period": "Jan",
+     "baseline": "-50",
+     "scenario": "-50"
+    },
+    {
+     "period": "Feb",
+     "baseline": "-50",
+     "scenario": "0"
+    },
+    {
+     "period": "Mar",
+     "baseline": "0",
+     "scenario": "0"
+    }
+   ]
+  },
+  "gaps": {
+   "gap": [
+    {
+     "period": "Jan",
+     "gap": "0",
+     "moved": "false"
+    },
+    {
+     "period": "Feb",
+     "gap": "50",
+     "moved": "true"
+    },
+    {
+     "period": "Mar",
+     "gap": "0",
+     "moved": "false"
+    }
+   ]
+  },
+  "scenarioShown": "1",
+  "movedMarks": 1,
+  "edited": true,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "M14": {
+  "end": {
+   "outcome": "Done. All 4 criteria are met.",
+   "state": "Done \u00b7 4 of 4 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "M14.s1",
+    "subject": "the coverage plan",
+    "by": "code",
+    "criterion": "M14.c3",
+    "values": [
+     {
+      "field": "uncovered work",
+      "value": "north-america gap: 0; emea gap: 0; Q1 total gap: 0",
+      "receipts": [
+       "tenant\u2502\u2502\u2502"
+      ]
+     },
+     {
+      "field": "assumptions",
+      "value": "Region capacity, north-america; Inbound demand (the overflow each region is asked to absorb), north-america; Region capacity, emea; Inbound demand (the overflow each region is asked to absorb), emea",
+      "receipts": [
+       "region-coverage\u2502rcov-00001\u2502capacity\u2502",
+       "region-coverage\u2502rcov-00001\u2502overflow\u2502",
+       "region-coverage\u2502rcov-00002\u2502capacity\u2502",
+       "region-coverage\u2502rcov-00002\u2502overflow\u2502"
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 59,
+   "byKind": {
+    "transition": 37,
+    "waapi": 22
+   },
+   "violations": []
+  },
+  "criteriaShown": 4,
+  "figures": {},
+  "recons": [],
+  "series": {
+   "coverage": [
+    {
+     "period": "Q1",
+     "baseline": "-60",
+     "scenario": "-30"
+    }
+   ]
+  },
+  "gaps": {
+   "coverage": [
+    {
+     "period": "Q1",
+     "gap": "30",
+     "moved": "true"
+    }
+   ]
+  },
+  "scenarioShown": "50",
+  "movedMarks": 1,
+  "edited": true,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "N04@reduced": {
+  "end": {
+   "outcome": "Done. All 3 criteria are met.",
+   "state": "Done \u00b7 3 of 3 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "done",
+  "motion": {
+   "reduced": true,
+   "total": 34,
+   "byKind": {
+    "transition": 30,
+    "waapi": 4
+   },
+   "violations": []
+  },
+  "criteriaShown": 3,
+  "figures": {},
+  "recons": [],
+  "series": {
+   "capacity": [
+    {
+     "period": "Jan",
+     "baseline": "0",
+     "scenario": "0"
+    },
+    {
+     "period": "Feb",
+     "baseline": "25",
+     "scenario": "0"
+    },
+    {
+     "period": "Mar",
+     "baseline": "50",
+     "scenario": "25"
+    },
+    {
+     "period": "Apr",
+     "baseline": "100",
+     "scenario": "50"
+    },
+    {
+     "period": "May",
+     "baseline": "100",
+     "scenario": "100"
+    },
+    {
+     "period": "Jun",
+     "baseline": "100",
+     "scenario": "100"
+    }
+   ],
+   "quarters": [
+    {
+     "period": "Q1",
+     "baseline": "75",
+     "scenario": "25"
+    },
+    {
+     "period": "Q2",
+     "baseline": "300",
+     "scenario": "250"
+    }
+   ]
+  },
+  "gaps": {
+   "capacity": [
+    {
+     "period": "Jan",
+     "gap": "0",
+     "moved": "false"
+    },
+    {
+     "period": "Feb",
+     "gap": "-25",
+     "moved": "false"
+    },
+    {
+     "period": "Mar",
+     "gap": "-25",
+     "moved": "true"
+    },
+    {
+     "period": "Apr",
+     "gap": "-50",
+     "moved": "true"
+    },
+    {
+     "period": "May",
+     "gap": "0",
+     "moved": "true"
+    },
+    {
+     "period": "Jun",
+     "gap": "0",
+     "moved": "false"
+    }
+   ],
+   "quarters": [
+    {
+     "period": "Q1",
+     "gap": "-50",
+     "moved": "true"
+    },
+    {
+     "period": "Q2",
+     "gap": "-50",
+     "moved": "true"
+    }
+   ]
+  },
+  "scenarioShown": "2",
+  "movedMarks": 5,
+  "edited": true,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "N05@phone": {
+  "end": {
+   "outcome": "Done. All 2 criteria are met.",
+   "state": "Done \u00b7 2 of 2 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 15,
+   "byKind": {
+    "transition": 4,
+    "waapi": 11
+   },
+   "violations": []
+  },
+  "criteriaShown": 2,
+  "figures": {
+   "operating-book": {
+    "value": "110,000",
+    "asOf": "as of 2026-11-02"
+   },
+   "finance-close": {
+    "value": "90,000",
+    "asOf": "as of 2026-11-02"
+   }
+  },
+  "recons": [
+   {
+    "id": "operating-book-less-finance-close",
+    "gap": "20000",
+    "differences": [
+     {
+      "amount": "5000",
+      "kind": "data-error",
+      "owner": "Priya Shah, the deal owner"
+     },
+     {
+      "amount": "20000",
+      "kind": "definition",
+      "owner": "Rina Kaur, the controller"
+     },
+     {
+      "amount": "-5000",
+      "kind": "definition",
+      "owner": "Rina Kaur, the controller"
+     }
+    ]
+   }
+  ],
+  "series": {},
+  "gaps": {},
+  "scenarioShown": null,
+  "movedMarks": 0,
+  "edited": false,
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ }
+}

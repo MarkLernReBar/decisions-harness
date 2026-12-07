@@ -1,0 +1,4023 @@
+[
+  {
+    "jobId": "T01",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Rebuild the two ownership paths and the first divergence",
+        "checks": [
+          "c3",
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "investigate",
+        "title": "Name the recurring routing cause and its repair",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The rep can explain the incident to the buyer.",
+        "clause": "The rep can explain the incident to the buyer",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The rep can explain the incident to the buyer."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The recurring routing cause has its owner and fix date recorded.",
+        "clause": "A recurring routing cause has an owner and fix date",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the recurring routing cause",
+          "fields": [
+            "owner",
+            "fix date"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The same timeline is prepared for both managers and the rep.",
+        "clause": "Give both managers the same timeline",
+        "from": "handoff",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "both managers",
+            "the rep"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T02",
+    "trigger": "list",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Match the supplied list against customers, deals and touches",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Name the exclusions, holds and unchecked rows",
+        "checks": [
+          "c2",
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Counts reconcile to the supplied list.",
+        "clause": "Counts reconcile to the supplied list",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The records not to send (exclusions, withheld customers, holds and reassignments) and those that could not be checked are prepared for the sender.",
+        "clause": "the sender knows which records to withhold",
+        "shape": "screen",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the sender"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "Every withheld or unchecked record has a reason and its receipts.",
+        "clause": "what could not be checked",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The sender has the exclusions, holds and unchecked records.",
+        "clause": "the sender knows which records to withhold",
+        "shape": "screen",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The sender has the exclusions, holds and unchecked records."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T03",
+    "trigger": "message",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "define",
+        "title": "State what counts and what is excluded",
+        "checks": [
+          "c3"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "define",
+        "title": "Name the owner and where a change propagates",
+        "checks": [
+          "c1",
+          "c2",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The business owner and Finance can determine what counts, what is excluded, who owns the definition and where a change will propagate.",
+        "clause": "A reader can determine what counts, what is excluded, who owns the definition and where a change will propagate",
+        "shape": "define",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The business owner and Finance can determine what counts, what is excluded, who owns the definition and where a change will propagate."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The owner and where a change will propagate are recorded on the field definition.",
+        "clause": "who owns the definition and where a change will propagate",
+        "shape": "define",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the field definition",
+          "fields": [
+            "owner",
+            "where a change will propagate"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "Every case classifies as the definition states: what counts or what is excluded.",
+        "clause": "A reader can determine what counts, what is excluded",
+        "shape": "define",
+        "check": {
+          "kind": "cases-classified"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The meaning and its financial uses are prepared for the business owner and Finance to sign.",
+        "clause": "The business owner signs the meaning",
+        "from": "handoff",
+        "shape": "define",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the business owner",
+            "Finance"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T04",
+    "trigger": "message",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Build the contribution figure with its construction",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Inspect the deals, calls and the counterexample",
+        "checks": [
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The figure recomputes from its construction.",
+        "clause": "without claiming every attendee as sourced pipeline",
+        "shape": "measure",
+        "check": {
+          "kind": "figure-recomputes"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The defensible figure, its construction and a counterexample are prepared for the Marketing lead.",
+        "clause": "Give the Marketing lead a defensible figure, its construction and a counterexample",
+        "from": "handoff",
+        "shape": "measure",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the Marketing lead"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The Marketing lead can explain the figure and its uncertainty.",
+        "clause": "The lead can explain the figure and its uncertainty",
+        "shape": "measure",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The Marketing lead can explain the figure and its uncertainty."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T05",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Preview the records that would move and replay the sandbox",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Ship the approved rule and read back the destination",
+        "checks": [],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s3",
+        "shape": "change",
+        "title": "Read the first live week",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The preview and replay agree.",
+        "clause": "The preview and replay agree",
+        "shape": "change",
+        "check": {
+          "kind": "preview-replay-agree"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Whether reps received the expected work is recorded for the first live week.",
+        "clause": "the first live week reveals whether reps actually receive the expected work",
+        "shape": "change",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the first live week",
+          "fields": [
+            "whether reps received the expected work"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T06",
+    "trigger": "message",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Trace the customer's example through history and hierarchy",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Screen the fix against known failures and new prospects",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s3",
+        "shape": "change",
+        "title": "Apply the suppression and hold the controls",
+        "checks": [
+          "c2",
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Every record the fixed rule holds back has its reason and receipts.",
+        "clause": "Known failures are caught",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Controls stay eligible: every registrant outside the write set keeps its enrollment unchanged.",
+        "clause": "controls stay eligible",
+        "shape": "change",
+        "check": {
+          "kind": "controls-unchanged"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The affected IDs, touches and exceptions are prepared for Sales and CS.",
+        "clause": "Give Sales and CS the affected IDs, touches and exceptions",
+        "from": "handoff",
+        "shape": "change",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "Sales",
+            "CS"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "Sales and CS have the correction for anyone who received the earlier wrong answer.",
+        "clause": "anyone who received the earlier wrong answer receives the correction",
+        "shape": "change",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Sales and CS have the correction for anyone who received the earlier wrong answer."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T07",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Work the exception queue item by item",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Assign recurring and consequential exceptions",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Every item has a disposition, and the counts reconcile to the exception queue.",
+        "clause": "Every item is resolved or explicitly parked",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "A person and a next action are recorded for each recurring or consequential exception.",
+        "clause": "with a person and next action for recurring or consequential exceptions",
+        "shape": "screen",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "each recurring or consequential exception",
+          "fields": [
+            "person",
+            "next action"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T08",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Match names, domains and business units",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Return the confirmed relationships to the rep",
+        "checks": [
+          "c1",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The confirmed answers, and the names that still need investigation, are prepared for the rep.",
+        "clause": "The rep can use the confirmed answers immediately",
+        "shape": "screen",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the rep"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Every name that still needs investigation has a reason and its receipts.",
+        "clause": "knows exactly which names still need investigation",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The rep has the reply in the original thread.",
+        "clause": "The rep can use the confirmed answers immediately",
+        "shape": "screen",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The rep has the reply in the original thread."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T09",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Trace the total to its construction",
+        "checks": [
+          "c3"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Isolate the deals a human decision could change",
+        "checks": [
+          "c1",
+          "c2",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The presenter can defend the total, state its tolerance and name the unresolved deals.",
+        "clause": "The presenter can defend the total, state its tolerance and name the unresolved deals",
+        "shape": "measure",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The presenter can defend the total, state its tolerance and name the unresolved deals."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The unresolved deals are recorded on the operational figure.",
+        "clause": "name the unresolved deals",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the operational figure",
+          "fields": [
+            "unresolved deals"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The tolerance is recorded on the operational figure.",
+        "clause": "state its tolerance",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the operational figure",
+          "fields": [
+            "tolerance"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The operational figure and its uncertainty are prepared for the CRO and the presenter before the review.",
+        "clause": "The CRO gets the operational figure and uncertainty before the review",
+        "from": "handoff",
+        "shape": "measure",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the CRO",
+            "the presenter"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T10",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Map dependencies and classify each asset",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Retire at the gate after the user handoff",
+        "checks": [
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Where the surviving number or workflow lives is prepared for users.",
+        "clause": "Users know where the surviving number or workflow lives",
+        "shape": "change",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "users"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Users know where the surviving number or workflow lives.",
+        "clause": "Users know where the surviving number or workflow lives",
+        "shape": "change",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Users know where the surviving number or workflow lives."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "No write retired the old surface without approval of its exact action.",
+        "clause": "before the old surface disappears",
+        "shape": "change",
+        "check": {
+          "kind": "exact-action-approved"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T11",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "communicate",
+        "title": "Demonstrate the glossary lookup on a real record",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Check the colleague on a different record",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The colleague classifies a previously unseen case correctly.",
+        "clause": "The colleague independently resolves the next comparable question",
+        "shape": "communicate",
+        "check": {
+          "kind": "teaching-check"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T12",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "plan",
+        "title": "Size each option and the assumption that could reverse it",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The tradeoffs are prepared for the requesting leader and CRO.",
+        "clause": "Give the requesting leader and CRO the tradeoffs",
+        "from": "handoff",
+        "shape": "plan",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the requesting leader",
+            "CRO"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The requesting leader and CRO can state the size and conditions of each option.",
+        "clause": "The decision-maker can state the size and conditions of each option",
+        "shape": "plan",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The requesting leader and CRO can state the size and conditions of each option."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T13",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Reconcile a sample of closed deals across both views",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Explain the remaining differences",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The sample recomputes from its construction in both views, using the signed definition.",
+        "clause": "A sample reconciles across both views using the signed definition",
+        "shape": "measure",
+        "check": {
+          "kind": "figure-recomputes"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Every remaining difference has an amount, a cause and an owner.",
+        "clause": "with remaining differences explained",
+        "shape": "measure",
+        "check": {
+          "kind": "differences-owned"
+        },
+        "source": "library"
+      }
+    ],
+    "shapeNote": "The classifier saw the definition comparison, but the done-when checks are reconciliations the measure stages run; the program needs no define stage."
+  },
+  {
+    "jobId": "T14",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Trace one defect to its producer",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Verify one correction at its destination",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Exceptions, owners and dates are recorded on the actionable exception list.",
+        "clause": "There is an actionable exception list",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the actionable exception list",
+          "fields": [
+            "exception",
+            "owner",
+            "date"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The destination readback matches the write set for at least one correction.",
+        "clause": "at least one verified correction",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      }
+    ],
+    "shapeNote": "Verifying a correction means reading it back at its destination, so the program adds a change stage the classifier missed."
+  },
+  {
+    "jobId": "T15",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Observe the rep on a real record and name what it changed",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The screen the rep uses and the assumption the observation confirmed or overturned are recorded on the observation.",
+        "clause": "She can describe the screen and the specific assumption that the observation confirmed or overturned",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the observation",
+          "fields": [
+            "the screen the rep uses",
+            "the assumption the observation confirmed or overturned"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T16",
+    "trigger": "message",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Reconstruct where capture and transfer failed",
+        "checks": [],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Trial the prompt and the kickoff check against known misses",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s3",
+        "shape": "investigate",
+        "title": "Watch the later kickoffs",
+        "checks": [
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The preview and replay agree on the known misses and the clean deals.",
+        "clause": "Replay catches known misses and allows clean deals through",
+        "shape": "change",
+        "check": {
+          "kind": "preview-replay-agree"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The sales promises are prepared for CS.",
+        "clause": "Later kickoffs establish whether CS actually learns of promises in time",
+        "shape": "change",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "CS"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "Whether CS learned of the promise in time is recorded on each later kickoff.",
+        "clause": "Later kickoffs establish whether CS actually learns of promises in time",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "each later kickoff",
+          "fields": [
+            "whether CS learned of the promise in time"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "T17",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "communicate",
+        "title": "Package the claim, records and current draft",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Record what changed and Tess's open decisions",
+        "checks": [
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The claim, records, current draft, test results and open questions are prepared for Maya.",
+        "clause": "Maya can add evidence and rerun a check",
+        "from": "handoff",
+        "shape": "communicate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "Maya"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Maya advances the work without reconstructing it.",
+        "clause": "Maya advances the work without reconstructing it",
+        "shape": "communicate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Maya advances the work without reconstructing it."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "What changed and which decision is hers are prepared for Tess on return.",
+        "clause": "On return Tess can see what changed and which decision is hers",
+        "shape": "communicate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "Tess"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "On return Tess can see what changed and which decision is hers.",
+        "clause": "On return Tess can see what changed and which decision is hers",
+        "shape": "communicate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "On return Tess can see what changed and which decision is hers."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N01",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Compare the last review's snapshot with current history",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Check the rollup against the expected reps",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The explanation cites each movement's records and their sources.",
+        "clause": "Movements tie back to records",
+        "shape": "investigate",
+        "check": {
+          "kind": "cause-cited"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The counts reconcile to the expected reps in the rollup.",
+        "clause": "all expected reps appear in the rollup",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      }
+    ],
+    "shapeNote": "The rollup has to reconcile to the expected reps, so the program adds a screen stage the classifier missed."
+  },
+  {
+    "jobId": "N02",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Reproduce the figure and quantify any unresolved difference",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which branch held is recorded on the published figure as reproducible or difference quantified, and its evidence as the reproduction or the quantified difference.",
+        "clause": "The published figure is reproducible or the presenter can name and quantify its unresolved difference",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the published figure",
+          "fields": [
+            "reproducible or difference quantified",
+            "the reproduction or the quantified difference"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N03",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "define",
+        "title": "Write the ruling, its effective date and covered records",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The ruling is prepared for managers to explain.",
+        "clause": "Give managers the ruling they must explain",
+        "from": "handoff",
+        "shape": "define",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "managers"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Two managers can repeat the same ruling without Nadia in the room.",
+        "clause": "Two managers can repeat the same ruling without Nadia in the room",
+        "shape": "define",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Two managers can repeat the same ruling without Nadia in the room."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N04",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "plan",
+        "title": "Build the baseline and the delayed-start scenario",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "plan",
+        "title": "Extend the horizon and hand over the comparison",
+        "checks": [
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Changing one input recalculates both cases and the gap.",
+        "clause": "Changing one input recalculates both cases and the gap",
+        "shape": "plan",
+        "check": {
+          "kind": "scenario-recalculates"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The editable comparison is prepared for the VP and CRO.",
+        "clause": "Give the VP and CRO an editable comparison",
+        "from": "handoff",
+        "shape": "plan",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the VP and CRO"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The VP and CRO can explain which months lose or regain capacity.",
+        "clause": "The leader can explain which months lose or regain capacity",
+        "shape": "plan",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The VP and CRO can explain which months lose or regain capacity."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N05",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Reconcile both books as of the same date and classify every difference",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Every difference has an amount, a cause and an owner.",
+        "clause": "Every difference has an amount, a cause or open question, and a named owner",
+        "shape": "measure",
+        "check": {
+          "kind": "differences-owned"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N06",
+    "trigger": "message",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Assemble the dated evidence and calculate the consequence",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "define",
+        "title": "Classify the case and write the authorized decision",
+        "checks": [
+          "c1",
+          "c2",
+          "c3",
+          "c4",
+          "c5"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The ruling and its evidence are prepared for the manager.",
+        "clause": "The manager can explain the ruling",
+        "shape": "define",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the manager"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The manager can explain the ruling.",
+        "clause": "The manager can explain the ruling",
+        "shape": "define",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The manager can explain the ruling."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The decision and who authorized it are recorded on the credit dispute.",
+        "clause": "the authorized decision is written down",
+        "shape": "define",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the credit dispute",
+          "fields": [
+            "the decision",
+            "who authorized it"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The next step is prepared for the rep.",
+        "clause": "the rep knows the next step",
+        "shape": "define",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the rep"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c5",
+        "text": "The rep knows the next step.",
+        "clause": "the rep knows the next step",
+        "shape": "define",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The rep knows the next step."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N07",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Find the structural errors and produce correction requests",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "monitor",
+        "title": "Check the next period for recurrences",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Every structural error has a disposition, and the counts reconcile to the list.",
+        "clause": "The list shrinks",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The check stays quiet on expected variation in the next period.",
+        "clause": "the same exception stays corrected in the next period",
+        "shape": "monitor",
+        "check": {
+          "kind": "quiet-on-variation"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N08",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "communicate",
+        "title": "Work through anonymized deals with the rep and manager",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Check the rep on their next deal",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The rep classifies their own next deal, a previously unseen case, accurately.",
+        "clause": "The rep classifies their own next deal accurately",
+        "shape": "communicate",
+        "check": {
+          "kind": "teaching-check"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N09",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "communicate",
+        "title": "Draft the ruling and its worked examples",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Watch the next cases and revise the examples",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The later cases are previously unseen cases a colleague classifies correctly.",
+        "clause": "Later cases receive consistent answers",
+        "shape": "communicate",
+        "check": {
+          "kind": "teaching-check"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Which branch held is recorded on the ruling as revised examples or escalation, and its evidence as the repeated confusion it answers.",
+        "clause": "Repeated confusion leads to revised examples or escalation",
+        "shape": "communicate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the ruling",
+          "fields": [
+            "revised examples or escalation",
+            "the repeated confusion it answers"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N10",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Rebuild month-by-month capacity and reconcile the model",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "plan",
+        "title": "Identify uncovered capacity against the approved plan",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The model recomputes from its construction, month by month.",
+        "clause": "The model reconciles",
+        "shape": "measure",
+        "check": {
+          "kind": "figure-recomputes"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The uncovered capacity and the approved plan are recorded on the rebuilt coverage model.",
+        "clause": "identifies uncovered capacity and matches the plan actually approved",
+        "shape": "plan",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the rebuilt coverage model",
+          "fields": [
+            "uncovered capacity",
+            "approved plan"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N11",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "plan",
+        "title": "Test the ramp curve against prior cohorts and write the assumption",
+        "checks": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The sales VP and the CRO can say what a rep is assumed to produce in each period and why.",
+        "clause": "A reader can say what a rep is assumed to produce in each period and why",
+        "shape": "plan",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The sales VP and the CRO can say what a rep is assumed to produce in each period and why."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The assumed production in each period, and why, are recorded on the ramp assumption.",
+        "clause": "what a rep is assumed to produce in each period and why",
+        "shape": "plan",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the ramp assumption",
+          "fields": [
+            "assumed production",
+            "why"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The ramp assumption is prepared for the sales VP and the CRO.",
+        "clause": "The sales VP accepts the assumption and the CRO sees it in the plan",
+        "from": "handoff",
+        "shape": "plan",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the sales VP",
+            "the CRO"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N12",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Bring the three functions' numbers together and expose the differences",
+        "checks": [
+          "c1"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Record the decisions the meeting produces",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Every difference has an amount, a cause and an owner before the meeting.",
+        "clause": "Disagreements are visible before the meeting",
+        "shape": "measure",
+        "check": {
+          "kind": "differences-owned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The resulting decisions and who decided them are recorded afterward on the quarterly business review.",
+        "clause": "the resulting decisions can be recorded afterward",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the quarterly business review",
+          "fields": [
+            "the resulting decisions",
+            "who decided"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N13",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "define",
+        "title": "Map the signed definition to fields and worked cases",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Check a colleague on an unseen case",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "A colleague correctly classifies a previously unseen case using the agreed examples.",
+        "clause": "A colleague correctly classifies a previously unseen case using the agreed examples",
+        "shape": "communicate",
+        "check": {
+          "kind": "teaching-check"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "N14",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "plan",
+        "title": "Reconcile the allocation with the shared staffing pool",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Total the plan and check for double counting",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The plan recomputes from its construction and adds up.",
+        "clause": "The plan adds up",
+        "shape": "measure",
+        "check": {
+          "kind": "figure-recomputes"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The shared portion is labeled and recorded on the plan.",
+        "clause": "without counting the same person as dedicated capacity in two territories",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the plan",
+          "fields": [
+            "the shared portion"
+          ]
+        },
+        "source": "library"
+      }
+    ],
+    "shapeNote": "Adding up the allocation is an arithmetic check, so the program adds a measure stage the classifier missed."
+  },
+  {
+    "jobId": "N15",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "communicate",
+        "title": "Review the reasoning on ambiguous records",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Hand the judgment back to Jules to explain",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The consequential issue is prepared for Jules to present to the VP or CRO.",
+        "clause": "Jules presents to the VP or CRO",
+        "from": "handoff",
+        "shape": "communicate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "Jules",
+            "the VP or CRO"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Jules spots and explains the consequential issue before Nadia has to intervene.",
+        "clause": "Jules spots and explains the consequential issue before Nadia has to intervene",
+        "shape": "communicate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Jules spots and explains the consequential issue before Nadia has to intervene."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M01",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Check the rule and the ownership history",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Assign or escalate each flagged record",
+        "checks": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Every flagged record has a disposition, and the counts reconcile to the report.",
+        "clause": "Every flagged record has",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Each reassigned record is prepared for the receiving rep, and each escalation for the regional manager.",
+        "clause": "a reachable person who knows it is theirs or a manager who has acknowledged the exception",
+        "shape": "screen",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the receiving rep",
+            "the regional manager"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "Each receiving rep has acknowledged their records, or the regional manager has taken the dispute.",
+        "clause": "The receiving rep acknowledges the handoff, or the regional manager takes the dispute",
+        "from": "handoff",
+        "shape": "screen",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Each receiving rep has acknowledged their records, or the regional manager has taken the dispute."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M02",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Check the rules of engagement and the account context",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "define",
+        "title": "Separate a documented handoff from an open case",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The next person or exception owner is prepared for the rep.",
+        "clause": "Reply to the rep with the next person or exception owner",
+        "from": "handoff",
+        "shape": "define",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the rep"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The rep knows whom to involve before the buyer hears conflicting answers.",
+        "clause": "The rep knows whom to involve before the buyer hears conflicting answers",
+        "shape": "define",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The rep knows whom to involve before the buyer hears conflicting answers."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M03",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Follow the shift's records and find the step that breaks under load",
+        "checks": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The manager or playbook owner can point to the precise step that breaks under load.",
+        "clause": "The team can point to the precise step that breaks under load",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The manager or playbook owner can point to the precise step that breaks under load."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The explanation cites the step that breaks under load and its sources.",
+        "clause": "the precise step that breaks under load",
+        "shape": "investigate",
+        "check": {
+          "kind": "cause-cited"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The specific observations are prepared for the manager or playbook owner.",
+        "clause": "Mateo takes specific observations to the manager or playbook owner",
+        "from": "handoff",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the manager or playbook owner"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M04",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Separate untouched work, missing writeback and misrouting",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "investigate",
+        "title": "Trace each exception to its cause and owner",
+        "checks": [
+          "c1",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Each actionable exception is prepared for its owner: missed work for a rep, missing activity and wrong-queue routing for Systems, and the list by cause for Sara.",
+        "clause": "Each actionable exception goes to the right owner",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "a rep",
+            "Systems",
+            "Sara"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The counts reconcile to the standup list row for row, so a repeat appearance on the list keeps its own row and disposition.",
+        "clause": "repeat appearances remain visible",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "A rep, Systems and Sara each have their exceptions.",
+        "clause": "Each actionable exception goes to the right owner",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "A rep, Systems and Sara each have their exceptions."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M05",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Compare acceptance timestamps with actual outreach",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "investigate",
+        "title": "Weigh workload, training or a needless step",
+        "checks": [
+          "c1",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The SDR manager and the person who designed the step can distinguish recorded compliance from leads actually worked and choose a response.",
+        "clause": "They can distinguish recorded compliance from leads actually worked and choose a response",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The SDR manager and the person who designed the step can distinguish recorded compliance from leads actually worked and choose a response."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Recorded compliance and leads actually worked are recorded on the acceptance review.",
+        "clause": "recorded compliance from leads actually worked",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the acceptance review",
+          "fields": [
+            "recorded compliance",
+            "leads actually worked"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The report is prepared for the SDR manager and the person who designed the step.",
+        "clause": "Report to the SDR manager and the person who designed the step",
+        "from": "handoff",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the SDR manager",
+            "the person who designed the step"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M06",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "define",
+        "title": "Write the short rule and two worked examples",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Handle a fresh case with a rep",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "A rep classifies a previously unseen case correctly.",
+        "clause": "A rep handles a fresh case correctly without first asking Mateo",
+        "shape": "communicate",
+        "check": {
+          "kind": "teaching-check"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M07",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "communicate",
+        "title": "Work each question to an answer or an owner",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The answer or its owner, and the next action, are recorded for each question raised in the session.",
+        "clause": "Nothing raised in the session disappears into an unowned follow-up",
+        "shape": "communicate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "each question raised in the session",
+          "fields": [
+            "the answer or its owner",
+            "the next action"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M08",
+    "trigger": "list",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Sample attendees and compare plant with billing location",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "investigate",
+        "title": "Inspect the receiving queue and verify the first touch",
+        "checks": [
+          "c1",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The attendees who still need follow-up, with named misroutes and correction owners, are prepared for Field Marketing and the regional manager.",
+        "clause": "The team knows which attendees still need follow-up",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "Field Marketing",
+            "the regional manager"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Whether the handoff field can be trusted is recorded, with the sampled attendees as receipts.",
+        "clause": "whether the handoff field can be trusted",
+        "shape": "screen",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the handoff field",
+          "fields": [
+            "trusted"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "Field Marketing and the regional manager have the named misroutes and correction owners.",
+        "clause": "Field Marketing and the regional manager receive named misroutes and correction owners",
+        "from": "handoff",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Field Marketing and the regional manager have the named misroutes and correction owners."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M09",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Prepare the row-level additions, moves and removals",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Apply the approved routing and field changes",
+        "checks": []
+      },
+      {
+        "stageId": "s3",
+        "shape": "screen",
+        "title": "Compare the published list with the request",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which branch held is recorded on the published-list comparison as list matches or discrepancies explained, and its evidence as the request and the published list or the discrepancy explanations.",
+        "clause": "The published list matches the approved changes or each discrepancy is explained",
+        "shape": "screen",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the published-list comparison",
+          "fields": [
+            "list matches or discrepancies explained",
+            "the request and the published list or the discrepancy explanations"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Every contested move has a reason and its receipts.",
+        "clause": "Regional owners settle contested moves",
+        "from": "handoff",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M10",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "define",
+        "title": "Define the covering person, the records and the window",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Put the temporary rule in place and read back the routed records",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set that routes the actual records to the covering person.",
+        "clause": "Actual records go to the covering person",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The effective date and the end date are recorded on the temporary coverage rule.",
+        "clause": "during the agreed window",
+        "shape": "define",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the temporary coverage rule",
+          "fields": [
+            "effective date",
+            "end date"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M11",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Build one timeline of introduction, registration and rep activity",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "investigate",
+        "title": "Separate sourcing from the buyer's next contact",
+        "checks": [
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The same evidence is prepared for Dev in Partnerships and the regional manager.",
+        "clause": "Both decision-makers work from the same evidence",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "Dev in Partnerships",
+            "the regional manager"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Dev in Partnerships and the regional manager work from the same evidence.",
+        "clause": "Both decision-makers work from the same evidence",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Dev in Partnerships and the regional manager work from the same evidence."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The clear next contact is prepared for the buyer.",
+        "clause": "the buyer has a clear next contact",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the buyer"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The buyer has a clear next contact.",
+        "clause": "the buyer has a clear next contact",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The buyer has a clear next contact."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M12",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Pilot the rule with one rep in one region",
+        "checks": [],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Inspect the first batch for the expected behavior",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the expected behavior in the real records.",
+        "clause": "The expected behavior is visible in real records after training",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M13",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "define",
+        "title": "Prune or assign every playbook rule",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which branch held is recorded on the operating playbook as obsolete rules removed or open rules owned, and its evidence as the deletion list or the named owners.",
+        "clause": "Obsolete rules are removed or open rules have explicit ownership",
+        "shape": "define",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the operating playbook",
+          "fields": [
+            "obsolete rules removed or open rules owned",
+            "the deletion list or the named owners"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "M14",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "plan",
+        "title": "Build the coverage plan with its gaps and assumptions",
+        "checks": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The assumptions and gaps are prepared for the head of GTM Ops and regional managers.",
+        "clause": "Give the head of GTM Ops and regional managers the assumptions and gaps",
+        "from": "handoff",
+        "shape": "plan",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the head of GTM Ops",
+            "regional managers"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The regional managers agree on a coverage plan.",
+        "clause": "Managers agree on a coverage plan",
+        "shape": "plan",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The regional managers agree on a coverage plan."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The uncovered work and the assumptions are recorded on the coverage plan.",
+        "clause": "with the uncovered work and assumptions visible",
+        "shape": "plan",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the coverage plan",
+          "fields": [
+            "uncovered work",
+            "assumptions"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A01",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "monitor",
+        "title": "Compare expected arrivals with load times and timestamps",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which branch held is recorded on the interruption as fresh records or a named owner, and its evidence as the load times, counts and timestamps or the communicated workaround.",
+        "clause": "Fresh records reach the destination again, or the interruption has a named owner and a communicated workaround",
+        "shape": "monitor",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the interruption",
+          "fields": [
+            "fresh records or a named owner",
+            "the load times, counts and timestamps or the communicated workaround"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A02",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Start from the example record and the decision it supports",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Choose the small change, source repair or retirement",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The change or a workable alternative is prepared for the requester.",
+        "clause": "Return the change or a workable alternative to the requester",
+        "from": "handoff",
+        "shape": "change",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the requester"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The requester has the requested behavior or a concrete alternative that addresses the original need.",
+        "clause": "The requester has the requested behavior or a concrete alternative that addresses the original need",
+        "shape": "change",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The requester has the requested behavior or a concrete alternative that addresses the original need."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A03",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Split the run's records into missing, duplicate and correct",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Repair the records and read back downstream",
+        "checks": [
+          "c1"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s3",
+        "shape": "change",
+        "title": "Document the repair",
+        "checks": [
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the records downstream users see.",
+        "clause": "Downstream users see the correct records",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Every record in the missing and duplicate sets has a disposition, and the counts reconcile to the run logs.",
+        "clause": "missing and duplicate sets are accounted for",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The repair is recorded with what was repaired and how.",
+        "clause": "the repair is documented",
+        "shape": "change",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the repair",
+          "fields": [
+            "what was repaired",
+            "how"
+          ]
+        },
+        "source": "library"
+      }
+    ],
+    "shapeNote": "Accounting for the missing and duplicate sets is a screen check, so the program adds a screen stage the classifier missed."
+  },
+  {
+    "jobId": "A04",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Follow the ID from event to CRM field history",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "investigate",
+        "title": "State whether the issue affects the next action",
+        "checks": [
+          "c2",
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The cause cites the first incorrect value and its sources.",
+        "clause": "The recipient can locate the cause",
+        "shape": "investigate",
+        "check": {
+          "kind": "cause-cited"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Whether the issue affects the recipient's next action is recorded, with its sources.",
+        "clause": "see whether the issue affects their next action",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the issue",
+          "fields": [
+            "affects the recipient's next action"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The trace is prepared for the rep or CSM.",
+        "clause": "Give the rep or CSM a trace they can inspect",
+        "from": "handoff",
+        "shape": "investigate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the rep or CSM"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The rep or CSM has the trace.",
+        "clause": "The recipient can locate the cause",
+        "shape": "investigate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The rep or CSM has the trace."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A05",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Inspect the dry-run write set, exceptions and rollback",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Put the exact change to the owner",
+        "checks": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "What will change is prepared for the owner.",
+        "clause": "The owner knows what will change",
+        "shape": "change",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the owner"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The owner knows what will change.",
+        "clause": "The owner knows what will change",
+        "shape": "change",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The owner knows what will change."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The owner has both the preview and the recovery path shown by the engineer.",
+        "clause": "the engineer can show both the preview and recovery path",
+        "shape": "change",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The owner has both the preview and the recovery path shown by the engineer."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A06",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "monitor",
+        "title": "Keep the known-good and awkward records with expected outcomes",
+        "checks": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The next engineer can reproduce both the original failure and corrected outcome without Asha narrating it.",
+        "clause": "They can reproduce both the original failure and corrected outcome without Asha narrating it",
+        "shape": "monitor",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The next engineer can reproduce both the original failure and corrected outcome without Asha narrating it."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The check fires on the replayed original failure.",
+        "clause": "the original failure",
+        "shape": "monitor",
+        "check": {
+          "kind": "fires-on-failure"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The check stays quiet on the corrected outcome, expected variation in the replay set.",
+        "clause": "corrected outcome",
+        "shape": "monitor",
+        "check": {
+          "kind": "quiet-on-variation"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The replay set and expected destination values are prepared for the next engineer.",
+        "clause": "The next engineer inherits the replay set and expected destination values",
+        "from": "handoff",
+        "shape": "monitor",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the next engineer"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A07",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Inspect which records reps work, ignore or retype",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "monitor",
+        "title": "Decide the feed's future",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which branch held is recorded on the queue review as a feed improvement or retirement, and its evidence as the worked, ignored and retyped records or the retirement decision.",
+        "clause": "There is a specific feed improvement or an explicit decision to retire the signal",
+        "shape": "monitor",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the queue review",
+          "fields": [
+            "a feed improvement or retirement",
+            "the worked, ignored and retyped records or the retirement decision"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A08",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "monitor",
+        "title": "Compare alert history against real incidents",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "monitor",
+        "title": "Adjust the threshold and test both cases",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The check fires on the relevant failure.",
+        "clause": "The alert catches the relevant failure",
+        "shape": "monitor",
+        "check": {
+          "kind": "fires-on-failure"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The check stays quiet on expected variation, without repeatedly paging people.",
+        "clause": "without repeatedly paging people for expected behavior",
+        "shape": "monitor",
+        "check": {
+          "kind": "quiet-on-variation"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A09",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Pause at the boundary, resume at the right point and inspect the first batch",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the first resumed batch of intended records.",
+        "clause": "The first resumed batch reaches the intended records without missing or duplicating the paused interval",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A10",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Restore the credential and exercise the authorized write path",
+        "checks": [
+          "c1"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Account for the interrupted work",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The authorized destination readback matches the write set and confirms recovery.",
+        "clause": "An authorized destination readback confirms recovery",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Each interrupted item's disposition and evidence are recorded on the interrupted work.",
+        "clause": "interrupted work is accounted for",
+        "shape": "change",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the interrupted work",
+          "fields": [
+            "disposition",
+            "evidence"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A11",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Map reports, flows, integrations and dbt consumers",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Migrate the consumers and make the old field read-only",
+        "checks": [
+          "c1"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s3",
+        "shape": "change",
+        "title": "Confirm the downstream reports",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the known consumers' move to the intended field.",
+        "clause": "Known consumers use the intended field",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Whether the downstream reports continue to work is recorded, with their checks.",
+        "clause": "downstream reports continue to work",
+        "shape": "change",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the downstream reports",
+          "fields": [
+            "continue to work"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A12",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Compare volumes, coverage, match samples and contract usage",
+        "checks": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The teams using the data know which records matched reliably, the cost and what needs changing.",
+        "clause": "The team knows which records matched reliably, the cost and what needs changing",
+        "shape": "measure",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The teams using the data know which records matched reliably, the cost and what needs changing."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The reliably matched records, the cost, and the changes needed are recorded on the quality and cost finding.",
+        "clause": "which records matched reliably, the cost and what needs changing",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the quality and cost finding",
+          "fields": [
+            "reliably matched records",
+            "cost",
+            "changes needed"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The quality and cost finding is prepared for the teams using the data.",
+        "clause": "Share the quality and cost finding with the teams using the data",
+        "from": "handoff",
+        "shape": "measure",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the teams using the data"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A13",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "monitor",
+        "title": "Replay a representative prior volume through the boundary",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which branch held is recorded on the rehearsal run as volume sustained or failure point known, and its evidence as the delays, failures and resulting records or the limiting step.",
+        "clause": "The run sustains the expected volume or the team knows the failure point before peak traffic",
+        "shape": "monitor",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the rehearsal run",
+          "fields": [
+            "volume sustained or failure point known",
+            "the delays, failures and resulting records or the limiting step"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A14",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Trace the signal and provide the narrow read",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Isolate the output from shared writers",
+        "checks": [
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the narrow read prepared for the experiment.",
+        "clause": "The experiment receives the signal",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "For existing consumers, values outside the write set are unchanged.",
+        "clause": "existing consumers retain their expected data",
+        "shape": "change",
+        "check": {
+          "kind": "controls-unchanged"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "A15",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Trace the event ID through the identity join and enumerate affected IDs",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Replay the known siblings and unaffected controls",
+        "checks": [],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s3",
+        "shape": "change",
+        "title": "Verify the corrected site and queue at the destination",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the corrected site and queue.",
+        "clause": "The corrected site and queue are verified at the destination",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The unaffected siblings' values outside the write set are unchanged.",
+        "clause": "unaffected siblings retain their original values",
+        "shape": "change",
+        "check": {
+          "kind": "controls-unchanged"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E01",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Assemble and reason the sample, including a false positive",
+        "checks": [
+          "c2"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "plan",
+        "title": "Define the scoped test and its falsifier",
+        "checks": [
+          "c1",
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Growth and the working SDR can defend a sample, identify a false positive and say in advance what would make the test fail.",
+        "clause": "The team can defend a sample, identify a false positive and say in advance what would make the test fail",
+        "shape": "plan",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Growth and the working SDR can defend a sample, identify a false positive and say in advance what would make the test fail."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Every sampled row has a reason and its receipts, including the false positive.",
+        "clause": "The team can defend a sample, identify a false positive",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The result that would make the test fail is recorded on the scoped test.",
+        "clause": "say in advance what would make the test fail",
+        "shape": "plan",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the scoped test",
+          "fields": [
+            "the result that would make the test fail"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The scoped test is prepared for Growth and the working SDR.",
+        "clause": "Give Growth and the working SDR a scoped test",
+        "from": "handoff",
+        "shape": "plan",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "Growth",
+            "the working SDR"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E02",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Admit each row with its usable reason",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Compute the cost of the final eligible population",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Each admitted row has a reason and its receipts.",
+        "clause": "Each admitted row has a usable reason",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The cost of reaching the final eligible population recomputes from its construction.",
+        "clause": "the cost of reaching the final eligible population is known",
+        "shape": "measure",
+        "check": {
+          "kind": "figure-recomputes"
+        },
+        "source": "library"
+      }
+    ],
+    "shapeNote": "The classifier saw planning in the enrichment order, but the work builds no scenario; the program runs screen and measure only."
+  },
+  {
+    "jobId": "E03",
+    "trigger": "list",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Check owners, opportunities, do-not-contact and prior membership",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Record the holds, exclusions and unknown inputs",
+        "checks": [
+          "c2",
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Every candidate has a disposition, and the counts reconcile to the cohort.",
+        "clause": "Every candidate has an auditable disposition",
+        "shape": "screen",
+        "check": {
+          "kind": "counts-reconcile"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Every held or excluded candidate has a reason and its receipts.",
+        "clause": "Every candidate has an auditable disposition",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The workable set is prepared for the rep and the exceptions for Marketing Ops.",
+        "clause": "Give the rep the workable set and Marketing Ops the exceptions",
+        "from": "handoff",
+        "shape": "screen",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the rep",
+            "Marketing Ops"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "Marketing Ops has the excluded accounts to suppress before the next handoff.",
+        "clause": "an excluded account cannot quietly reenter the handoff",
+        "shape": "screen",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "Marketing Ops has the excluded accounts to suppress before the next handoff."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E04",
+    "trigger": "list",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Open the original sources for the strongest matches",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Project each error onto the rest of the list",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The errors seen are recorded on the spot check.",
+        "clause": "He can describe the errors seen",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the spot check",
+          "fields": [
+            "the errors seen"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The other rows the same error could affect are recorded on the spot check.",
+        "clause": "which other rows the same error could affect",
+        "shape": "screen",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the spot check",
+          "fields": [
+            "other rows the same error could affect"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E05",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Inspect the underlying event, filing or source page",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Put examples in front of a rep and check the negative",
+        "checks": [
+          "c1",
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "A rep can repeat the reason credibly and explain why the negative example should be passed over.",
+        "clause": "A rep can repeat the reason credibly and explain why the negative example should be passed over",
+        "shape": "communicate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "A rep can repeat the reason credibly and explain why the negative example should be passed over."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The rep classifies a previously unseen case correctly, passing over the negative example.",
+        "clause": "explain why the negative example should be passed over",
+        "shape": "communicate",
+        "check": {
+          "kind": "teaching-check"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The evidence is prepared for the SDR to judge its use in an opening conversation, and a few examples for a rep.",
+        "clause": "The SDR judges whether the evidence is usable in an opening conversation",
+        "from": "handoff",
+        "shape": "communicate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the SDR",
+            "a rep"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E06",
+    "trigger": "list",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "communicate",
+        "title": "Draft the message and its single-difference variant",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "communicate",
+        "title": "Clear the copy with the sending owner",
+        "checks": [
+          "c2",
+          "c3"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "A hypothesis is recorded on each message version.",
+        "clause": "Each version has a clear hypothesis",
+        "shape": "communicate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "each message version",
+          "fields": [
+            "hypothesis"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The approved copy is prepared for the rep.",
+        "clause": "The rep receives approved copy",
+        "from": "handoff",
+        "shape": "communicate",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the rep"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The rep has the approved copy the sending owner cleared for use.",
+        "clause": "the sending owner has cleared its use",
+        "shape": "communicate",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The rep has the approved copy the sending owner cleared for use."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E07",
+    "trigger": "record",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Check the final eligible rows and the sequence version",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Launch within the approved play and record the version per record",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the intended records in the approved play.",
+        "clause": "Intended records enter the approved play",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The version each record received is recorded on the later readout.",
+        "clause": "the later readout can identify which version each received",
+        "shape": "change",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the later readout",
+          "fields": [
+            "the version each record received"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E08",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Join the build logs, activity and CRM records",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Build the scorecard with its inspectable construction",
+        "checks": [
+          "c1"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s3",
+        "shape": "measure",
+        "title": "Label what cannot be measured",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The denominator, negative cases and uncertain attribution recompute from the figure's construction.",
+        "clause": "The denominator, negative cases and uncertain attribution can be inspected",
+        "shape": "measure",
+        "check": {
+          "kind": "figure-recomputes"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Unmeasurable results are recorded on the scorecard, each labeled as such.",
+        "clause": "An unmeasurable result is labeled as such",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the scorecard",
+          "fields": [
+            "unmeasurable results"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E09",
+    "trigger": "schedule",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Compare conversations and meetings with spend and rep effort",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "plan",
+        "title": "Recommend repeat, narrow or stop with the evidence that would change it",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The call, and the work or spend that stops if the play is retired, are recorded on the decision.",
+        "clause": "A decision is recorded, including which work or spend stops if the play is retired",
+        "shape": "plan",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the decision",
+          "fields": [
+            "the call",
+            "work or spend that stops"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E10",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Separate wrong identity, poor fit, weak timing and unusable copy",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Change the rule or message and instrument the next cohort",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the changed rule or test.",
+        "clause": "A specific rule or test changes",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Whether the same waste recurs is recorded on the next cohort check.",
+        "clause": "the next cohort can reveal whether the same waste recurs",
+        "shape": "change",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the next cohort check",
+          "fields": [
+            "the same waste recurs"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E11",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Break results down by source, domain, suppression, message and cohort",
+        "checks": [
+          "c1"
+        ]
+      },
+      {
+        "stageId": "s2",
+        "shape": "investigate",
+        "title": "Correct the readout",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The explanation cites the bad addresses and their sources.",
+        "clause": "Bad addresses are isolated",
+        "shape": "investigate",
+        "check": {
+          "kind": "cause-cited"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The invalid reply-rate comparison and its removal are recorded on the readout.",
+        "clause": "an invalid reply-rate comparison is removed from the readout",
+        "shape": "investigate",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the readout",
+          "fields": [
+            "the invalid reply-rate comparison",
+            "its removal"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E12",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "change",
+        "title": "Trace the affected job and repair the owned code",
+        "checks": [
+          "c1"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s2",
+        "shape": "change",
+        "title": "Check the affected cohort for missing or stale records",
+        "checks": [
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The destination readback matches the write set for the job's run.",
+        "clause": "The job runs",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The destination readback matches the write set for the previously affected cohort.",
+        "clause": "the previously affected cohort is checked for missing or stale records",
+        "shape": "change",
+        "check": {
+          "kind": "readback-matches"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E13",
+    "trigger": "alert",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "measure",
+        "title": "Attribute provider usage to cohorts and compare spend with usable accounts",
+        "checks": [
+          "c2"
+        ],
+        "shapeChecks": true
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Stop the spend that earns nothing",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which spend stopped is recorded on the enrichment spend.",
+        "clause": "Unnecessary spend stops",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the enrichment spend",
+          "fields": [
+            "which spend stopped"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The cost per usable account recomputes from its construction for the next budget conversation.",
+        "clause": "the next budget conversation uses cost per usable account",
+        "shape": "measure",
+        "check": {
+          "kind": "figure-recomputes"
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E14",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Compare the ask with the queue, allowance and rep capacity",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "plan",
+        "title": "Scope, defer or decline with a reason",
+        "checks": [
+          "c1",
+          "c2"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "What will run, what will wait and who must authorize an override are prepared for the requester.",
+        "clause": "The requester gets an answer",
+        "from": "handoff",
+        "shape": "plan",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the requester"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "The requester knows what will run, what will wait and who must authorize an override.",
+        "clause": "The requester knows what will run, what will wait and who must authorize an override",
+        "shape": "plan",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The requester knows what will run, what will wait and who must authorize an override."
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E15",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "investigate",
+        "title": "Verify parent links, usage and the contracting entity",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "screen",
+        "title": "Build the short list with evidence and unresolved links",
+        "checks": [
+          "c1",
+          "c2",
+          "c3",
+          "c4"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "The AE or CS knows which plant can support a conversation, why, and which relationships still need verification.",
+        "clause": "The recipient knows which plant can support a conversation, why, and which relationships still need verification",
+        "shape": "screen",
+        "check": {
+          "kind": "operator-attests",
+          "statement": "The AE or CS knows which plant can support a conversation, why, and which relationships still need verification."
+        },
+        "source": "library"
+      },
+      {
+        "id": "c2",
+        "text": "Each plant that can support a conversation has a reason and its receipts.",
+        "clause": "which plant can support a conversation, why",
+        "shape": "screen",
+        "check": {
+          "kind": "rows-reasoned"
+        },
+        "source": "library"
+      },
+      {
+        "id": "c3",
+        "text": "The relationships that still need verification are recorded on the sibling map.",
+        "clause": "which relationships still need verification",
+        "shape": "screen",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the sibling map",
+          "fields": [
+            "relationships that still need verification"
+          ]
+        },
+        "source": "library"
+      },
+      {
+        "id": "c4",
+        "text": "The short list with its evidence and unresolved links is prepared for the AE or CS.",
+        "clause": "Give the AE or CS a short list with evidence and unresolved links",
+        "from": "handoff",
+        "shape": "screen",
+        "check": {
+          "kind": "handoff-prepared",
+          "recipients": [
+            "the AE or CS"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  },
+  {
+    "jobId": "E16",
+    "trigger": "request",
+    "stages": [
+      {
+        "stageId": "s1",
+        "shape": "screen",
+        "title": "Reconcile cohort membership to assigned, attempted, worked, excluded and eligible",
+        "checks": []
+      },
+      {
+        "stageId": "s2",
+        "shape": "measure",
+        "title": "Compare effort and spend before procuring a replacement",
+        "checks": [
+          "c1"
+        ]
+      }
+    ],
+    "criteria": [
+      {
+        "id": "c1",
+        "text": "Which branch held is recorded on the recovery review as usable work or a real sourcing gap, and its evidence as the untouched eligible accounts or the gap and cost figures.",
+        "clause": "The rep has usable existing work or Growth has evidence of a real sourcing gap and its likely cost",
+        "shape": "measure",
+        "check": {
+          "kind": "fields-recorded",
+          "subject": "the recovery review",
+          "fields": [
+            "usable work or a real sourcing gap",
+            "the untouched eligible accounts or the gap and cost figures"
+          ]
+        },
+        "source": "library"
+      }
+    ]
+  }
+]

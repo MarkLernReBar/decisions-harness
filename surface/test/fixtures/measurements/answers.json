@@ -1,0 +1,158 @@
+{
+  "model": "Qwen3-Reranker-0.6B",
+  "measuredAt": "2026-12-06T04:37:45.145Z",
+  "classes": [
+    {
+      "classId": "new-split",
+      "label": "New split: the deal closed on or after 2026-11-01, so the new commission split applies."
+    },
+    {
+      "classId": "kept",
+      "label": "Old split kept: the deal closed before November and the commission was already paid."
+    },
+    {
+      "classId": "recalculated",
+      "label": "Recalculated: the deal closed before November and was not yet paid, so it moves to the new split."
+    }
+  ],
+  "rows": [
+    {
+      "label": "names-new-split",
+      "expected": "new-split",
+      "text": "Bolt Freight closed on 2026-11-03, so it gets the new split.",
+      "topClassId": "new-split",
+      "topScore": 0.999687671661377,
+      "runnerUpScore": 0.9991267323493958,
+      "margin": 1.0287483662338772,
+      "ranking": [
+        {
+          "id": "new-split",
+          "score": 0.999687671661377
+        },
+        {
+          "id": "recalculated",
+          "score": 0.9991267323493958
+        },
+        {
+          "id": "kept",
+          "score": 0.9901629686355591
+        }
+      ]
+    },
+    {
+      "label": "names-kept",
+      "expected": "kept",
+      "text": "Acme closed in October and was already paid, so keep the old split.",
+      "topClassId": "kept",
+      "topScore": 0.9998912811279297,
+      "runnerUpScore": 0.998267650604248,
+      "margin": 2.7700935301325327,
+      "ranking": [
+        {
+          "id": "kept",
+          "score": 0.9998912811279297
+        },
+        {
+          "id": "recalculated",
+          "score": 0.998267650604248
+        },
+        {
+          "id": "new-split",
+          "score": 0.9784744381904602
+        }
+      ]
+    },
+    {
+      "label": "names-recalculated",
+      "expected": "recalculated",
+      "text": "Crane Supply closed 2026-10-20 and has not been paid yet, so recalculate it at the new split.",
+      "topClassId": "recalculated",
+      "topScore": 0.9994149208068848,
+      "runnerUpScore": 0.9989112615585327,
+      "margin": 0.6215317819898356,
+      "ranking": [
+        {
+          "id": "recalculated",
+          "score": 0.9994149208068848
+        },
+        {
+          "id": "new-split",
+          "score": 0.9989112615585327
+        },
+        {
+          "id": "kept",
+          "score": 0.9695090055465698
+        }
+      ]
+    },
+    {
+      "label": "reworded-new-split",
+      "expected": "new-split",
+      "text": "That one went through after November 1, so the new split applies.",
+      "topClassId": "new-split",
+      "topScore": 0.9996218681335449,
+      "runnerUpScore": 0.9991528987884521,
+      "margin": 0.8070464506544264,
+      "ranking": [
+        {
+          "id": "new-split",
+          "score": 0.9996218681335449
+        },
+        {
+          "id": "recalculated",
+          "score": 0.9991528987884521
+        },
+        {
+          "id": "kept",
+          "score": 0.9915137887001038
+        }
+      ]
+    },
+    {
+      "label": "no-answer",
+      "expected": null,
+      "text": "Good question — let me look at the deal and get back to you.",
+      "topClassId": "recalculated",
+      "topScore": 0.09135201573371887,
+      "runnerUpScore": 0.07942761480808258,
+      "margin": 0.1529121185501645,
+      "ranking": [
+        {
+          "id": "recalculated",
+          "score": 0.09135201573371887
+        },
+        {
+          "id": "kept",
+          "score": 0.07942761480808258
+        },
+        {
+          "id": "new-split",
+          "score": 0.009726098738610744
+        }
+      ]
+    },
+    {
+      "label": "no-answer-question",
+      "expected": null,
+      "text": "Does the paid date or the close date decide it?",
+      "topClassId": "recalculated",
+      "topScore": 0.026825258508324623,
+      "runnerUpScore": 0.0249833595007658,
+      "margin": 0.07302482357418905,
+      "ranking": [
+        {
+          "id": "recalculated",
+          "score": 0.026825258508324623
+        },
+        {
+          "id": "kept",
+          "score": 0.0249833595007658
+        },
+        {
+          "id": "new-split",
+          "score": 0.017745748162269592
+        }
+      ]
+    }
+  ]
+}

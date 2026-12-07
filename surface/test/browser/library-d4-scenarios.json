@@ -1,0 +1,135 @@
+[
+  {
+    "jobId": "M13",
+    "request": "Quarter-end review: the recurring exceptions show stale instructions in the operating playbook. Bring the rules people bypass, propose the deletions, and name an owner for the unresolved policy. The operating playbook review policy says which rules are obsolete and which need an owner.",
+    "material": [
+      {
+        "id": "M13-material-playbook",
+        "title": "operating-playbook-review.md",
+        "text": "Quarter-end operating playbook review, under the operating playbook review policy. Recurring exceptions and bypassed rules:\nRules reviewed: pb-00001; pb-00002; pb-00004; pb-00005; pb-00003.\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "define"
+  },
+  {
+    "jobId": "A13",
+    "request": "The quarter-end renewal push approaches. Rehearse a representative prior volume through the renewal push boundary and inspect the delays, failures and resulting records, so the team knows the failure point before peak traffic.",
+    "material": [
+      {
+        "id": "A13-material-rehearsal",
+        "title": "renewal-push-rehearsal.md",
+        "text": "Rehearsal of the prior quarter-end volume through the renewal push boundary. The boundary holds 1,200 renewals an hour; above it the CRM write times out. Hours replayed: 28, from 2026-10-26T20:00:00-04:00 to 2026-10-27T23:00:00-04:00.\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "monitor"
+  },
+  {
+    "jobId": "A06",
+    "request": "A near miss escaped the existing replay examples. Keep the known-good and awkward records with their expected outcomes, re-run them through the lead mapping replay, and prepare the replay set and the expected destination values for the next engineer.",
+    "material": [
+      {
+        "id": "A06-material-replay",
+        "title": "lead-mapping-replay-set.md",
+        "text": "Replay set for the lead mapping replay, re-run when the mapping, the schema or the timing changes. Cases: the dropped lead; the corrected lead; the empty-phone lead; the one-word-company lead; the known-good lead. Expected destination values: the account was created, except the cases whose mapping dropped a required field, which were dropped.\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "A06.c1"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "monitor"
+  },
+  {
+    "jobId": "M07",
+    "request": "The scheduled office hours brought live questions from the field. Work each question to an answer or a named owner, record the next action, and write the session note under the office-hours renewal credit rule.",
+    "material": [
+      {
+        "id": "M07-material-office-hours",
+        "title": "office-hours-2026-10-30.md",
+        "text": "Office hours session oh-2026-10-30, worked through the office-hours renewal credit rule. Questions raised: does the new renewal credit apply to this deal; does it apply to a deal that closed after the change but was already paid; and does this deal keep the credit it was paid.\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {
+        "M07.c1": {
+          "the next action": "Q1: re-issue the credit; Q2: Amara confirms the paid-after-change case by Friday; Q3: no action."
+        }
+      }
+    },
+    "change": null,
+    "shape": "communicate"
+  },
+  {
+    "jobId": "N08",
+    "request": "Onboard the new rep to quota and credit: work through the anonymized training deals, the transfer dates and the relevant quota, credit and coverage rules with the rep and their manager, then check the rep on their own next deal.",
+    "material": [
+      {
+        "id": "N08-material-deals",
+        "title": "onboarding-credit-deals.md",
+        "text": "Anonymized training deals worked through the onboarding credit rules, the rep's quota record and the region's coverage rule. These are anonymized training deals, not CRM opportunities. Worked deals: deal-00004; deal-00005; deal-00006. Yusuf Adeyemi's next deal is in his own queue.\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "classify": {
+        "N08.c1": "full-credit"
+      }
+    },
+    "change": null,
+    "shape": "communicate"
+  },
+  {
+    "jobId": "T11",
+    "request": "A new hire keeps asking which plants count as covered. Use the glossary entry and a real record to demonstrate the lookup, then let the colleague interpret a different record.",
+    "material": [
+      {
+        "id": "T11-material-glossary",
+        "title": "covered-plant-glossary.md",
+        "text": "Glossary: the covered-plant glossary entry. Demonstrated records: acct-03348; acct-03349; acct-03350. Maya Iyer's own record is in her queue.\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "classify": {
+        "T11.c1": "covered"
+      }
+    },
+    "change": null,
+    "shape": "communicate"
+  },
+  {
+    "jobId": "N15",
+    "request": "Jules has finished a first pass on the churn review and presents to the VP next week. Review the reasoning on the ambiguous records, ask for the supporting evidence, and hand the judgment back to Jules to explain.",
+    "material": [
+      {
+        "id": "N15-material-working",
+        "title": "churn-review-working-records.md",
+        "text": "Jules's first pass on the churn review:\nThe EMEA churn claim\nThe churn report\nWhether coverage or pricing\nRe-run the churn report by segment\nJules keeps this set private\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "N15.c2"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "communicate"
+  }
+]

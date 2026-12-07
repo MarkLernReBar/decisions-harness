@@ -1,0 +1,6 @@
+{"type":"status","message":"Reading the material you supplied…"}
+{"type":"status","message":"Choosing the parts that matter with Qwen3-Reranker-0.6B…"}
+{"type":"status","message":"Copying values from the sheet, not from the model…"}
+{"type":"status","message":"Laying out the object…"}
+{"type":"status","message":"The layout reply was incomplete. Choosing a simpler view…"}
+{"type":"answer","text":"A grouped view of the Pipeline board by Stage, showing Account, Stage, and Amount.","object":{"title":"Pipeline by Stage","kind":"table","fields":["Account","Stage","Amount"],"columns":[{"field":"Account","kind":"sourced","basis":"src-board-table"},{"field":"Stage","kind":"sourced","basis":"src-board-table"},{"field":"Amount","kind":"sourced","basis":"src-board-table"}],"rows":[{"cells":["Northwind","Renewal","48000"],"sources":["src-board-table"]},{"cells":["Vantage","Proposal","51000"],"sources":["src-board-table"]},{"cells":["Harborline","Pilot","22000"],"sources":["src-board-table"]},{"cells":["Cedar & Fir","Negotiation","33000"],"sources":["src-board-table"]}],"notes":[],"blocks":[{"view":"table","title":"Pipeline by Stage","fields":["Account","Stage","Amount"]}]},"citations":["src-board-table"],"sources":[]}

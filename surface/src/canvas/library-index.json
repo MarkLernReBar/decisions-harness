@@ -1,0 +1,798 @@
+[
+ {
+  "jobId": "A01",
+  "title": "Detect a feed that went quiet",
+  "persona": "Asha",
+  "shapes": [
+   "monitor"
+  ],
+  "triggerText": "Morning check or a freshness alert.",
+  "doneWhenText": "Fresh records reach the destination again, or the interruption has a named owner and a communicated workaround."
+ },
+ {
+  "jobId": "A02",
+  "title": "Triage requests for fields, views and reports",
+  "persona": "Asha",
+  "shapes": [
+   "change",
+   "screen"
+  ],
+  "triggerText": "A team asks for another field or report.",
+  "doneWhenText": "The requester has the requested behavior or a concrete alternative that addresses the original need."
+ },
+ {
+  "jobId": "A03",
+  "title": "Repair partial writes and duplicate tasks",
+  "persona": "Asha",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "A batch fails halfway or a rep sees two tasks.",
+  "doneWhenText": "Downstream users see the correct records, missing and duplicate sets are accounted for, and the repair is documented."
+ },
+ {
+  "jobId": "A04",
+  "title": "Explain a single surprising CRM value",
+  "persona": "Asha",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "A rep or CSM asks why an account shows the wrong signal.",
+  "doneWhenText": "The recipient can locate the cause and see whether the issue affects their next action."
+ },
+ {
+  "jobId": "A05",
+  "title": "Review the proposed CRM writes",
+  "persona": "Asha",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "A new integration, writer or definition is about to change records.",
+  "doneWhenText": "The owner knows what will change and the engineer can show both the preview and recovery path."
+ },
+ {
+  "jobId": "A06",
+  "title": "Maintain replay cases",
+  "persona": "Asha",
+  "shapes": [
+   "monitor"
+  ],
+  "triggerText": "A near miss or a new edge case escapes existing examples.",
+  "doneWhenText": "They can reproduce both the original failure and corrected outcome without Asha narrating it."
+ },
+ {
+  "jobId": "A07",
+  "title": "Verify that a queue earns its place",
+  "persona": "Asha",
+  "shapes": [
+   "investigate",
+   "monitor"
+  ],
+  "triggerText": "The weekly desk check shows signals accumulating.",
+  "doneWhenText": "There is a specific feed improvement or an explicit decision to retire the signal."
+ },
+ {
+  "jobId": "A08",
+  "title": "Make operational alerts actionable",
+  "persona": "Asha",
+  "shapes": [
+   "monitor"
+  ],
+  "triggerText": "A noisy week desensitizes responders or an outage goes unnoticed.",
+  "doneWhenText": "The alert catches the relevant failure without repeatedly paging people for expected behavior."
+ },
+ {
+  "jobId": "A09",
+  "title": "Pause and resume jobs across a freeze",
+  "persona": "Asha",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "A sandbox refresh, billing export or close freeze approaches.",
+  "doneWhenText": "The first resumed batch reaches the intended records without missing or duplicating the paused interval."
+ },
+ {
+  "jobId": "A10",
+  "title": "Maintain integration access",
+  "persona": "Asha",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "A credential nears expiry, a permission changes or a token fails mid-run.",
+  "doneWhenText": "An authorized destination readback confirms recovery and interrupted work is accounted for."
+ },
+ {
+  "jobId": "A11",
+  "title": "Retire redundant fields without breaking consumers",
+  "persona": "Asha",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "CS requests another implementation-status field or an old field appears unused.",
+  "doneWhenText": "Known consumers use the intended field and downstream reports continue to work."
+ },
+ {
+  "jobId": "A12",
+  "title": "Check enrichment match quality and cost",
+  "persona": "Asha",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "A monthly review or sudden match-rate change calls coverage into question.",
+  "doneWhenText": "The team knows which records matched reliably, the cost and what needs changing."
+ },
+ {
+  "jobId": "A13",
+  "title": "Rehearse peak renewal volume",
+  "persona": "Asha",
+  "shapes": [
+   "monitor"
+  ],
+  "triggerText": "The quarter-end renewal push approaches.",
+  "doneWhenText": "The run sustains the expected volume or the team knows the failure point before peak traffic."
+ },
+ {
+  "jobId": "A14",
+  "title": "Supply a signal to a growth experiment",
+  "persona": "Asha",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "Ellis needs a product or commercial signal for a time-bounded test.",
+  "doneWhenText": "The experiment receives the signal and existing consumers retain their expected data."
+ },
+ {
+  "jobId": "A15",
+  "title": "Correct a product signal attributed to the wrong plant",
+  "persona": "Asha",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "An event that occurred at one site appears against the parent account.",
+  "doneWhenText": "The corrected site and queue are verified at the destination and unaffected siblings retain their original values."
+ },
+ {
+  "jobId": "E01",
+  "title": "Translate a growth idea into a testable audience",
+  "persona": "Ellis",
+  "shapes": [
+   "plan",
+   "screen"
+  ],
+  "triggerText": "An AE, founder, marketer or partner proposes a set of plants to pursue.",
+  "doneWhenText": "The team can defend a sample, identify a false positive and say in advance what would make the test fail."
+ },
+ {
+  "jobId": "E02",
+  "title": "Build an economically usable cohort",
+  "persona": "Ellis",
+  "shapes": [
+   "measure",
+   "plan",
+   "screen"
+  ],
+  "triggerText": "The audience and allowance are approved.",
+  "doneWhenText": "Each admitted row has a usable reason, and the cost of reaching the final eligible population is known."
+ },
+ {
+  "jobId": "E03",
+  "title": "Apply eligibility and suppressions",
+  "persona": "Ellis",
+  "shapes": [
+   "screen"
+  ],
+  "triggerText": "Every new or refreshed cohort is about to reach a rep.",
+  "doneWhenText": "Every candidate has an auditable disposition and an excluded account cannot quietly reenter the handoff."
+ },
+ {
+  "jobId": "E04",
+  "title": "Audit high-confidence matches",
+  "persona": "Ellis",
+  "shapes": [
+   "investigate",
+   "screen"
+  ],
+  "triggerText": "The list looks ready to ship.",
+  "doneWhenText": "He can describe the errors seen and which other rows the same error could affect."
+ },
+ {
+  "jobId": "E05",
+  "title": "Prove a buying signal works on the phone",
+  "persona": "Ellis",
+  "shapes": [
+   "communicate",
+   "investigate"
+  ],
+  "triggerText": "A new trigger looks promising in the data.",
+  "doneWhenText": "A rep can repeat the reason credibly and explain why the negative example should be passed over."
+ },
+ {
+  "jobId": "E06",
+  "title": "Draft a message and a useful variant",
+  "persona": "Ellis",
+  "shapes": [
+   "communicate"
+  ],
+  "triggerText": "A defensible cohort is ready for a play.",
+  "doneWhenText": "Each version has a clear hypothesis and the sending owner has cleared its use."
+ },
+ {
+  "jobId": "E07",
+  "title": "Launch an approved cohort",
+  "persona": "Ellis",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "The audience, copy and channel have been approved.",
+  "doneWhenText": "Intended records enter the approved play and the later readout can identify which version each received."
+ },
+ {
+  "jobId": "E08",
+  "title": "Measure the cohort honestly",
+  "persona": "Ellis",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "Enough time has passed for replies and meetings to appear.",
+  "doneWhenText": "The denominator, negative cases and uncertain attribution can be inspected. An unmeasurable result is labeled as such."
+ },
+ {
+  "jobId": "E09",
+  "title": "Decide whether the play deserves another cohort",
+  "persona": "Ellis",
+  "shapes": [
+   "plan",
+   "measure"
+  ],
+  "triggerText": "Weekly Growth review or an experiment reaches its stop point.",
+  "doneWhenText": "A decision is recorded, including which work or spend stops if the play is retired."
+ },
+ {
+  "jobId": "E10",
+  "title": "Learn from the accounts reps discard",
+  "persona": "Ellis",
+  "shapes": [
+   "investigate",
+   "change"
+  ],
+  "triggerText": "SDRs ignore, delete or work around rows.",
+  "doneWhenText": "A specific rule or test changes and the next cohort can reveal whether the same waste recurs."
+ },
+ {
+  "jobId": "E11",
+  "title": "Diagnose a bounce spike or reply collapse",
+  "persona": "Ellis",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "An active play suddenly produces more bounces or fewer replies.",
+  "doneWhenText": "Bad addresses are isolated and an invalid reply-rate comparison is removed from the readout."
+ },
+ {
+  "jobId": "E12",
+  "title": "Restore a broken growth workflow",
+  "persona": "Ellis",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "A refresh fails, a source field changes meaning or a shared model shifts.",
+  "doneWhenText": "The job runs and the previously affected cohort is checked for missing or stale records."
+ },
+ {
+  "jobId": "E13",
+  "title": "Stop paying for enrichment that earns nothing",
+  "persona": "Ellis",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "A bill spikes or monthly cleanup uncovers stale tables.",
+  "doneWhenText": "Unnecessary spend stops and the next budget conversation uses cost per usable account."
+ },
+ {
+  "jobId": "E14",
+  "title": "Triage competing requests for more accounts",
+  "persona": "Ellis",
+  "shapes": [
+   "screen",
+   "plan"
+  ],
+  "triggerText": "A stakeholder asks for a new audience or a larger list, often near quarter end.",
+  "doneWhenText": "The requester knows what will run, what will wait and who must authorize an override."
+ },
+ {
+  "jobId": "E15",
+  "title": "Map sibling plants for an expansion conversation",
+  "persona": "Ellis",
+  "shapes": [
+   "screen",
+   "investigate"
+  ],
+  "triggerText": "An AE or CSM wants other sites under an account with a trial or renewal.",
+  "doneWhenText": "The recipient knows which plant can support a conversation, why, and which relationships still need verification."
+ },
+ {
+  "jobId": "E16",
+  "title": "Recover unworked accounts before buying another list",
+  "persona": "Ellis",
+  "shapes": [
+   "screen",
+   "measure"
+  ],
+  "triggerText": "An SDR asks for hundreds more accounts because the current list looks exhausted.",
+  "doneWhenText": "The rep has usable existing work or Growth has evidence of a real sourcing gap and its likely cost."
+ },
+ {
+  "jobId": "M01",
+  "title": "Find records that have no workable owner",
+  "persona": "Mateo",
+  "shapes": [
+   "screen"
+  ],
+  "triggerText": "The morning Salesforce report shows missing, departed, duplicate or wrong-region owners.",
+  "doneWhenText": "Every flagged record has a reachable person who knows it is theirs or a manager who has acknowledged the exception."
+ },
+ {
+  "jobId": "M02",
+  "title": "Answer an ownership question in the moment",
+  "persona": "Mateo",
+  "shapes": [
+   "screen",
+   "define"
+  ],
+  "triggerText": "A rep asks who should handle a buyer before the next conversation.",
+  "doneWhenText": "The rep knows whom to involve before the buyer hears conflicting answers."
+ },
+ {
+  "jobId": "M03",
+  "title": "Work a shift in the overflow queue",
+  "persona": "Mateo",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "A backlog appears or a rep reports one.",
+  "doneWhenText": "The team can point to the precise step that breaks under load."
+ },
+ {
+  "jobId": "M04",
+  "title": "Investigate missed first-touch targets",
+  "persona": "Mateo",
+  "shapes": [
+   "investigate",
+   "screen"
+  ],
+  "triggerText": "Sara's standup shows apparently stale inbound leads.",
+  "doneWhenText": "Each actionable exception goes to the right owner and repeat appearances remain visible."
+ },
+ {
+  "jobId": "M05",
+  "title": "Check whether acceptance led to real work",
+  "persona": "Mateo",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "A new motion requires reps to click Accept.",
+  "doneWhenText": "They can distinguish recorded compliance from leads actually worked and choose a response."
+ },
+ {
+  "jobId": "M06",
+  "title": "Keep a handoff rule usable",
+  "persona": "Mateo",
+  "shapes": [
+   "define",
+   "communicate"
+  ],
+  "triggerText": "The same exception happens twice.",
+  "doneWhenText": "A rep handles a fresh case correctly without first asking Mateo."
+ },
+ {
+  "jobId": "M07",
+  "title": "Clear questions in office hours",
+  "persona": "Mateo",
+  "shapes": [
+   "communicate"
+  ],
+  "triggerText": "The scheduled session brings live questions from the field.",
+  "doneWhenText": "Nothing raised in the session disappears into an unowned follow-up."
+ },
+ {
+  "jobId": "M08",
+  "title": "Check the first follow-up after an event",
+  "persona": "Mateo",
+  "shapes": [
+   "investigate",
+   "screen"
+  ],
+  "triggerText": "Field Marketing has passed an attendee list to regional teams.",
+  "doneWhenText": "The team knows which attendees still need follow-up and whether the handoff field can be trusted."
+ },
+ {
+  "jobId": "M09",
+  "title": "Refresh territory lists",
+  "persona": "Mateo",
+  "shapes": [
+   "screen",
+   "change"
+  ],
+  "triggerText": "The monthly refresh or an account addition changes the books.",
+  "doneWhenText": "The published list matches the approved changes or each discrepancy is explained."
+ },
+ {
+  "jobId": "M10",
+  "title": "Arrange temporary coverage",
+  "persona": "Mateo",
+  "shapes": [
+   "change",
+   "define"
+  ],
+  "triggerText": "Leave, a holiday or thin regional staffing opens a gap.",
+  "doneWhenText": "Actual records go to the covering person during the agreed window."
+ },
+ {
+  "jobId": "M11",
+  "title": "Resolve a partner-registration collision",
+  "persona": "Mateo",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "A partner registration overlaps a rep's active relationship.",
+  "doneWhenText": "Both decision-makers work from the same evidence and the buyer has a clear next contact."
+ },
+ {
+  "jobId": "M12",
+  "title": "Pilot a new commercial motion",
+  "persona": "Mateo",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "Leadership approves a new inbound, acceptance or partner process.",
+  "doneWhenText": "The expected behavior is visible in real records after training."
+ },
+ {
+  "jobId": "M13",
+  "title": "Prune the operating playbook",
+  "persona": "Mateo",
+  "shapes": [
+   "define"
+  ],
+  "triggerText": "Quarter-end review or repeated exceptions expose stale instructions.",
+  "doneWhenText": "Obsolete rules are removed or open rules have explicit ownership."
+ },
+ {
+  "jobId": "M14",
+  "title": "Plan next quarter's frontline coverage",
+  "persona": "Mateo",
+  "shapes": [
+   "plan"
+  ],
+  "triggerText": "Event season or headcount planning changes inbound demand.",
+  "doneWhenText": "Managers agree on a coverage plan with the uncovered work and assumptions visible."
+ },
+ {
+  "jobId": "N01",
+  "title": "Explain pipeline movement before the review",
+  "persona": "Nadia",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "The CRO and sales VP are about to review pipeline.",
+  "doneWhenText": "Movements tie back to records and all expected reps appear in the rollup."
+ },
+ {
+  "jobId": "N02",
+  "title": "Check the number on a leadership slide",
+  "persona": "Nadia",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "A deck is leaving with a coverage or pipeline figure.",
+  "doneWhenText": "The published figure is reproducible or the presenter can name and quantify its unresolved difference."
+ },
+ {
+  "jobId": "N03",
+  "title": "Record a decision and its effective date",
+  "persona": "Nadia",
+  "shapes": [
+   "define"
+  ],
+  "triggerText": "A review or dispute ends in a ruling.",
+  "doneWhenText": "Two managers can repeat the same ruling without Nadia in the room."
+ },
+ {
+  "jobId": "N04",
+  "title": "Model a delayed hire in the meeting",
+  "persona": "Nadia",
+  "shapes": [
+   "plan"
+  ],
+  "triggerText": "A sales leader changes an expected start date.",
+  "doneWhenText": "Changing one input recalculates both cases and the gap. The leader can explain which months lose or regain capacity."
+ },
+ {
+  "jobId": "N05",
+  "title": "Reconcile the operating book to Finance close",
+  "persona": "Nadia",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "The controller's closed number differs from a leadership number.",
+  "doneWhenText": "Every difference has an amount, a cause or open question, and a named owner."
+ },
+ {
+  "jobId": "N06",
+  "title": "Resolve the evidence in a credit dispute",
+  "persona": "Nadia",
+  "shapes": [
+   "investigate",
+   "define"
+  ],
+  "triggerText": "A rep disputes credit, classification or a transfer date, often close to payroll cutoff.",
+  "doneWhenText": "The manager can explain the ruling, the authorized decision is written down, and the rep knows the next step."
+ },
+ {
+  "jobId": "N07",
+  "title": "Find structural errors in the commercial model",
+  "persona": "Nadia",
+  "shapes": [
+   "screen",
+   "monitor"
+  ],
+  "triggerText": "Monthly reconciliation surfaces suspicious totals or missing rows.",
+  "doneWhenText": "The list shrinks and the same exception stays corrected in the next period."
+ },
+ {
+  "jobId": "N08",
+  "title": "Onboard a rep to quota and credit",
+  "persona": "Nadia",
+  "shapes": [
+   "communicate"
+  ],
+  "triggerText": "A new rep joins or the same compensation question keeps recurring.",
+  "doneWhenText": "The rep classifies their own next deal accurately."
+ },
+ {
+  "jobId": "N09",
+  "title": "Publish a ruling where reps work",
+  "persona": "Nadia",
+  "shapes": [
+   "communicate"
+  ],
+  "triggerText": "Sales or Finance settles a dispute that will recur.",
+  "doneWhenText": "Later cases receive consistent answers. Repeated confusion leads to revised examples or escalation."
+ },
+ {
+  "jobId": "N10",
+  "title": "Rebuild coverage after a reorg",
+  "persona": "Nadia",
+  "shapes": [
+   "plan",
+   "measure"
+  ],
+  "triggerText": "Quarter start, transfers or a new hiring plan change who covers what.",
+  "doneWhenText": "The model reconciles, identifies uncovered capacity and matches the plan actually approved."
+ },
+ {
+  "jobId": "N11",
+  "title": "Set out the evidence for a ramp assumption",
+  "persona": "Nadia",
+  "shapes": [
+   "plan"
+  ],
+  "triggerText": "Planning starts or observed new-hire attainment diverges from plan.",
+  "doneWhenText": "A reader can say what a rep is assumed to produce in each period and why."
+ },
+ {
+  "jobId": "N12",
+  "title": "Prepare the quarterly business review",
+  "persona": "Nadia",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "The quarterly review requires a common pre-read.",
+  "doneWhenText": "Disagreements are visible before the meeting and the resulting decisions can be recorded afterward."
+ },
+ {
+  "jobId": "N13",
+  "title": "Turn a definition into implementable cases",
+  "persona": "Nadia",
+  "shapes": [
+   "define",
+   "communicate"
+  ],
+  "triggerText": "A measure changes or the same ambiguity recurs.",
+  "doneWhenText": "A colleague correctly classifies a previously unseen case using the agreed examples."
+ },
+ {
+  "jobId": "N14",
+  "title": "Coordinate shared European coverage",
+  "persona": "Nadia",
+  "shapes": [
+   "plan"
+  ],
+  "triggerText": "Regional planning or a cross-country deal draws on shared headcount.",
+  "doneWhenText": "The plan adds up without counting the same person as dedicated capacity in two territories."
+ },
+ {
+  "jobId": "N15",
+  "title": "Coach the analyst to run the review",
+  "persona": "Nadia",
+  "shapes": [
+   "communicate"
+  ],
+  "triggerText": "Jules completes a first pass or must present while Nadia is away.",
+  "doneWhenText": "Jules spots and explains the consequential issue before Nadia has to intervene."
+ },
+ {
+  "jobId": "T01",
+  "title": "Explain a collision between account owners",
+  "persona": "Tess",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "Two reps contact the same company and one asks why.",
+  "doneWhenText": "The rep can explain the incident to the buyer. A recurring routing cause has an owner and fix date."
+ },
+ {
+  "jobId": "T02",
+  "title": "Screen a list before outreach",
+  "persona": "Tess",
+  "shapes": [
+   "screen"
+  ],
+  "triggerText": "A sender plans to load a sequence or campaign.",
+  "doneWhenText": "Counts reconcile to the supplied list and the sender knows which records to withhold and what could not be checked."
+ },
+ {
+  "jobId": "T03",
+  "title": "Give a CRM field a business definition",
+  "persona": "Tess",
+  "shapes": [
+   "define"
+  ],
+  "triggerText": "Two teams use the same word for different populations.",
+  "doneWhenText": "A reader can determine what counts, what is excluded, who owns the definition and where a change will propagate."
+ },
+ {
+  "jobId": "T04",
+  "title": "Establish what a campaign contributed",
+  "persona": "Tess",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "Marketing questions spend or Sales disputes its contribution.",
+  "doneWhenText": "The lead can explain the figure and its uncertainty without claiming every attendee as sourced pipeline."
+ },
+ {
+  "jobId": "T05",
+  "title": "Change routing without disturbing existing books",
+  "persona": "Tess",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "A segment changes, territories shift or a complaint repeats.",
+  "doneWhenText": "The preview and replay agree, and the first live week reveals whether reps actually receive the expected work."
+ },
+ {
+  "jobId": "T06",
+  "title": "Contain outreach to an existing customer",
+  "persona": "Tess",
+  "shapes": [
+   "investigate",
+   "change",
+   "screen"
+  ],
+  "triggerText": "A buyer tells a rep that another part of the company already uses the product.",
+  "doneWhenText": "Known failures are caught, controls stay eligible, and anyone who received the earlier wrong answer receives the correction."
+ },
+ {
+  "jobId": "T07",
+  "title": "Clear the operations exception queue",
+  "persona": "Tess",
+  "shapes": [
+   "screen"
+  ],
+  "triggerText": "Standing checks surface orphaned records, unowned accounts, sync errors or fields that stopped filling.",
+  "doneWhenText": "Every item is resolved or explicitly parked, with a person and next action for recurring or consequential exceptions."
+ },
+ {
+  "jobId": "T08",
+  "title": "Answer a rep during a live call",
+  "persona": "Tess",
+  "shapes": [
+   "screen"
+  ],
+  "triggerText": "A rep asks whether several names are customers already.",
+  "doneWhenText": "The rep can use the confirmed answers immediately and knows exactly which names still need investigation."
+ },
+ {
+  "jobId": "T09",
+  "title": "Defend a number before close",
+  "persona": "Tess",
+  "shapes": [
+   "measure"
+  ],
+  "triggerText": "A pipeline or attribution figure is about to be repeated to leadership.",
+  "doneWhenText": "The presenter can defend the total, state its tolerance and name the unresolved deals."
+ },
+ {
+  "jobId": "T10",
+  "title": "Retire a dashboard or report safely",
+  "persona": "Tess",
+  "shapes": [
+   "change"
+  ],
+  "triggerText": "An owner leaves or maintenance of a legacy report comes up for review.",
+  "doneWhenText": "Users know where the surviving number or workflow lives before the old surface disappears."
+ },
+ {
+  "jobId": "T11",
+  "title": "Teach someone to answer the next question",
+  "persona": "Tess",
+  "shapes": [
+   "communicate"
+  ],
+  "triggerText": "A new hire arrives or the same misunderstanding recurs.",
+  "doneWhenText": "The colleague independently resolves the next comparable question."
+ },
+ {
+  "jobId": "T12",
+  "title": "Size a strategic coverage or segment decision",
+  "persona": "Tess",
+  "shapes": [
+   "plan"
+  ],
+  "triggerText": "A leader asks whether to split a segment or cover a region.",
+  "doneWhenText": "The decision-maker can state the size and conditions of each option."
+ },
+ {
+  "jobId": "T13",
+  "title": "Align operational and financial definitions",
+  "persona": "Tess",
+  "shapes": [
+   "measure",
+   "define"
+  ],
+  "triggerText": "A quarter boundary or reporting change produces competing measures.",
+  "doneWhenText": "A sample reconciles across both views using the signed definition, with remaining differences explained."
+ },
+ {
+  "jobId": "T14",
+  "title": "Repair one deteriorating source",
+  "persona": "Tess",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "A monthly pass or cluster of complaints points to one source.",
+  "doneWhenText": "There is an actionable exception list and at least one verified correction."
+ },
+ {
+  "jobId": "T15",
+  "title": "Observe how a rep actually works",
+  "persona": "Tess",
+  "shapes": [
+   "investigate"
+  ],
+  "triggerText": "Two explanations fit the data or a workflow change is about to ship.",
+  "doneWhenText": "She can describe the screen and the specific assumption that the observation confirmed or overturned."
+ },
+ {
+  "jobId": "T16",
+  "title": "Carry a sales promise into implementation",
+  "persona": "Tess",
+  "shapes": [
+   "investigate",
+   "change"
+  ],
+  "triggerText": "CS discovers a commitment for the first time at kickoff.",
+  "doneWhenText": "Replay catches known misses and allows clean deals through. Later kickoffs establish whether CS actually learns of promises in time."
+ },
+ {
+  "jobId": "T17",
+  "title": "Hand an investigation to another operator",
+  "persona": "Tess",
+  "shapes": [
+   "communicate"
+  ],
+  "triggerText": "Tess gets interrupted, goes on leave or invites Maya to help.",
+  "doneWhenText": "Maya advances the work without reconstructing it. On return Tess can see what changed and which decision is hers."
+ }
+]

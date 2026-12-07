@@ -1,0 +1,141 @@
+[
+  {
+    "jobId": "M03",
+    "request": "I covered the overflow shift yesterday. Follow the shift's records on Halbrook Fabrication with the covering rep and show me where they repeated work or left the normal workflow, so I can tell whether the constraint is a rule or staffing. Give the manager the precise step that breaks under load.",
+    "material": [
+      {
+        "id": "M03-material-shift",
+        "title": "Overflow shift note",
+        "text": "Overflow shift, Owen Brennan. Halbrook Fabrication appeared on the overflow sheet twice before I got to it. I emailed them at 11:00 and logged a note; I could not find an owner on the record, so I picked it up myself rather than wait."
+      },
+      {
+        "id": "M03-material-sheet",
+        "title": "overflow-sheet.csv",
+        "text": "lead,queue,refresh\nHalbrook Fabrication,overflow,2026-10-25 09:00\nHalbrook Fabrication,overflow,2026-10-26 09:00\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "M03.c1"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "investigate"
+  },
+  {
+    "jobId": "T15",
+    "request": "I sat beside Marcus on Pellham Instruments while he worked it. Compare what he actually saw, clicked and bypassed with what the proposed process assumes, and record the screen he uses and the assumption the observation confirmed or overturned.",
+    "material": [
+      {
+        "id": "T15-material-process",
+        "title": "Proposed call workflow",
+        "text": "Proposed process: the rep opens the account, logs the discovery call in Salesforce, then updates the stage. The change assumes the note is written in Salesforce while the call is fresh."
+      },
+      {
+        "id": "T15-material-observation",
+        "title": "Observation notes — Pellham Instruments",
+        "text": "09:00 opened Pellham Instruments from the call list. 10:00 sent the pricing follow-up from the sequencer — Marcus said he does not log a call until he has something to log. 11:00 wrote the note in Salesforce. 12:00 moved the stage to qualified."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "investigate"
+  },
+  {
+    "jobId": "E11",
+    "request": "Ravensmere Tooling bounced out of the October play and the reply rate fell with it. Break the results down by address source, domain, suppression status, message and cohort, and check for stale addresses and nonhuman replies before I read anything into the reply rate. Show me the bad addresses and their sources, then correct the readout.",
+    "material": [
+      {
+        "id": "E11-material-bounces",
+        "title": "October play — bounce report",
+        "text": "Play: October manufacturing play. Sent 3,100. Delivered 2,688. Bounced 412. Replies 4. Hard bounces cluster on addresses imported from the 2024 trade-show list, including dana@ravensmeretooling.example."
+      },
+      {
+        "id": "E11-material-readout",
+        "title": "October play — readout",
+        "text": "sent: 3100\ndelivered: 2688\nbounced: 412\nreplies: 4\ncomparison: 4 / 3100 = 0.13%, against 1.1% for the September play\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "investigate"
+  },
+  {
+    "jobId": "M05",
+    "request": "We rolled out the Accept step on the new motion last week and Tarnbrook Fabrication shows a click with no real work behind it. Compare the acceptance timestamp with the actual outreach and conversations, check for end-of-day batch clicks, and tell the SDR manager and the person who designed the step whether the gap is workload, training or a needless step — recorded compliance against leads actually worked.",
+    "material": [
+      {
+        "id": "M05-material-acceptance",
+        "title": "Accept-step acceptance report",
+        "text": "Accept step, week of 27 October. Leads accepted: 63. Acceptances between 18:30 and 19:00: 61. Leads with a call, email or meeting within two days of acceptance: 5."
+      },
+      {
+        "id": "M05-material-note",
+        "title": "Rep note — Tarnbrook Fabrication",
+        "text": "I clear the Accept queue at the end of the day so it stops showing red. Tarnbrook looked like the others; there was no real outreach after I clicked."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "M05.c1"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "investigate"
+  },
+  {
+    "jobId": "M11",
+    "request": "A partner just registered Cobbleworth Instruments, and Elena has been working them for weeks. Put the dated introduction, the partner registration and Elena's rep activity on one timeline, so Dev in Partnerships and the regional manager decide sourced status from the same evidence and the buyer gets a clear next contact.",
+    "material": [
+      {
+        "id": "M11-material-packet",
+        "title": "Partner registration packet",
+        "text": "Partner: Nordwerk Automation. Registration: Cobbleworth Instruments, submitted through the partner portal. Introduction: Dusseldorf show stand. Claimed sourcing: partner-introduced."
+      },
+      {
+        "id": "M11-material-thread",
+        "title": "Thread with Elena and the partner desk",
+        "text": "Elena: I have been on Cobbleworth since the Dusseldorf introduction and sent the proposal three weeks ago. Partner desk: the registration came in only this week; the sourced status is disputed."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "M11.c2",
+        "M11.c4"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "investigate"
+  },
+  {
+    "jobId": "T07",
+    "request": "The standing check has surfaced this morning's operations exception queue. Work it item by item: fix the documented cases, park the unresolved ones with a reason, and assign a person and a next action for the recurring or consequential exception so every item is resolved or explicitly parked.",
+    "material": [
+      {
+        "id": "T07-material-queue",
+        "title": "operations-exception-queue.csv",
+        "text": "account,domain\nCedarline Works,cedarlineworks.example\nGrayling Precision,graylingprecision.example\nThornbury Castings,thornburycastings.example\nWhitlock Bearings,\nBarrowfield Castings,barrowfieldcastings.example\n"
+      },
+      {
+        "id": "T07-material-note",
+        "title": "Standing check note",
+        "text": "The 06:00 standing check flagged five items: unowned accounts, a departed owner, an owner outside the region, and one record with no domain at all. The unowned ones come back every morning."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "screen"
+  }
+]

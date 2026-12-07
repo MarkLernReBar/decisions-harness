@@ -1,0 +1,3 @@
+rule,field,value
+rule-00012,parentId,acct-03273
+rule-00012,region,emea

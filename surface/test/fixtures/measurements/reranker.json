@@ -1,0 +1,2519 @@
+{
+  "model": "Qwen3-Reranker-0.6B",
+  "measuredAt": "2026-12-06T13:40:14.702Z",
+  "document": "title + triggerText + workText, joined by newlines",
+  "libraryBars": {
+    "tau": 0.5,
+    "delta": 1,
+    "kappa": 0.43
+  },
+  "identityBars": {
+    "lower": 0.5
+  },
+  "margin": "log-odds, logit(p) = ln(p / (1 - p)) with p clamped to [1e-6, 1 - 1e-6]",
+  "kappaRule": "the midpoint of the highest negative top probability and the lowest positive top probability, rounded down to two decimals",
+  "kappa": 0.43,
+  "highestNegative": 0.3960539996623993,
+  "lowestPositive": 0.4673847258090973,
+  "overlap": false,
+  "identityPairs": [
+    {
+      "class": "same-by-code",
+      "a": "Cedarline Fabrication",
+      "b": "Cedarline Fabrication",
+      "note": "T02-01 vs the customer",
+      "probability": 0.9998815059661865,
+      "logOdds": 9.040529445167381
+    },
+    {
+      "class": "same-by-code",
+      "a": "Bellhaven Plant",
+      "b": "Bellhaven Plant",
+      "note": "T08-02 vs the plant",
+      "probability": 0.9995837807655334,
+      "logOdds": 7.783882124714918
+    },
+    {
+      "class": "shared-word",
+      "a": "Meridianvale Works",
+      "b": "Meridianvale Group",
+      "note": "T02-02, same city",
+      "probability": 0.9943411946296692,
+      "logOdds": 5.168867597287845
+    },
+    {
+      "class": "shared-word",
+      "a": "Ironbrook Works",
+      "b": "Ironbrook Holdings",
+      "note": "T02-14, different city",
+      "probability": 0.9955839514732361,
+      "logOdds": 5.418084153146221
+    },
+    {
+      "class": "shared-word",
+      "a": "Tollbrook Works",
+      "b": "Tollbrook Fabrication",
+      "note": "T08-07",
+      "probability": 0.9973729848861694,
+      "logOdds": 5.9392765432558265
+    },
+    {
+      "class": "shared-word",
+      "a": "Ravenswood Group",
+      "b": "Ravenswood Fabrication",
+      "note": "T08-16",
+      "probability": 0.976332426071167,
+      "logOdds": 3.719697206245118
+    },
+    {
+      "class": "unrelated",
+      "a": "Quartzridge Instruments",
+      "b": "Quarrystone Mining",
+      "note": "T08-17 vs another account",
+      "probability": 0.0028335503302514553,
+      "logOdds": -5.863387247505376
+    },
+    {
+      "class": "unrelated",
+      "a": "Netherford Systems",
+      "b": "Northgrove Machine",
+      "note": "T02-16 vs another account",
+      "probability": 0.0008483300916850567,
+      "logOdds": -7.071392048724167
+    }
+  ],
+  "positives": [
+    {
+      "jobId": "T02",
+      "request": "Priya is loading her Q3 plant-maintenance webinar follow-up into the inbound sequence tomorrow morning. Screen the attached list before she loads it: match every company against customers, open implementations, open opportunities, do-not-contact flags and touches in the last 30 days. Tell me which rows to withhold, which to hold, which to reassign, and which you could not check. Leave a reason and the records for each one.",
+      "top": {
+        "jobId": "T02",
+        "title": "Screen a list before outreach",
+        "score": 0.999512791633606,
+        "logOdds": 7.62633134222351
+      },
+      "own": {
+        "jobId": "T02",
+        "rank": 0,
+        "probability": 0.999512791633606,
+        "logOdds": 7.62633134222351,
+        "margin": 2.383295465064437,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E04",
+          "score": 0.9947435855865479,
+          "logOdds": 5.243035877159073
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T02",
+          "score": 0.999512791633606
+        }
+      ]
+    },
+    {
+      "jobId": "T08",
+      "request": "Owen is on a live call with Dana at Ravenswood Fabrication. She says the group also runs the plants on the list he pasted. Tell him which of these are already customers, which are not, and which we cannot resolve from the records. He needs it before the call ends.",
+      "top": {
+        "jobId": "T08",
+        "title": "Answer a rep during a live call",
+        "score": 0.9956680536270142,
+        "logOdds": 5.43739697275539
+      },
+      "own": {
+        "jobId": "T08",
+        "rank": 0,
+        "probability": 0.9956680536270142,
+        "logOdds": 5.43739697275539,
+        "margin": 2.968271606806529,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T02",
+          "score": 0.9219488501548767,
+          "logOdds": 2.4691253659488606
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T08",
+          "score": 0.9956680536270142
+        }
+      ]
+    },
+    {
+      "jobId": "M01",
+      "request": "The morning report flagged these accounts for a missing, departed, duplicate or wrong-region owner. Screen the list against the routing rules and the ownership history, and tell me which ones I can hand over under the documented rule and which ones need a manager to acknowledge. Every flagged record needs a named person.",
+      "top": {
+        "jobId": "M01",
+        "title": "Find records that have no workable owner",
+        "score": 0.9993112087249756,
+        "logOdds": 7.279883243251842
+      },
+      "own": {
+        "jobId": "M01",
+        "rank": 0,
+        "probability": 0.9993112087249756,
+        "logOdds": 7.279883243251842,
+        "margin": 5.935157958998121,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M12",
+          "score": 0.7932659387588501,
+          "logOdds": 1.3447252842537207
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M01",
+          "score": 0.9993112087249756
+        }
+      ]
+    },
+    {
+      "jobId": "E03",
+      "request": "Cohort CL-114 goes out to the SDRs this afternoon. Apply the eligibility and suppression rules to the attached candidate list and give me the workable set and the exceptions for Marketing Ops. Keep a reason for every hold and exclusion, and flag anything you cannot check. An account we already excluded must not come back in under a second contact.",
+      "top": {
+        "jobId": "E03",
+        "title": "Apply eligibility and suppressions",
+        "score": 0.9998929500579834,
+        "logOdds": 9.142108028904271
+      },
+      "own": {
+        "jobId": "E03",
+        "rank": 0,
+        "probability": 0.9998929500579834,
+        "logOdds": 9.142108028904271,
+        "margin": 2.7655485423979016,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E16",
+          "score": 0.9983019232749939,
+          "logOdds": 6.37655948650637
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E03",
+          "score": 0.9998929500579834
+        }
+      ]
+    },
+    {
+      "jobId": "T01",
+      "request": "Two reps are both working Aldermere Fabrication and one of them asked why. Build the same timeline for both managers: where the account came from, who owned it, every touch and the parent-child link. Find the first point where the two paths diverged and name who owns the fix.",
+      "top": {
+        "jobId": "T01",
+        "title": "Explain a collision between account owners",
+        "score": 0.9998311996459961,
+        "logOdds": 8.68662506402269
+      },
+      "own": {
+        "jobId": "T01",
+        "rank": 0,
+        "probability": 0.9998311996459961,
+        "logOdds": 8.68662506402269,
+        "margin": 6.627533493922543,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M02",
+          "score": 0.8868630528450012,
+          "logOdds": 2.0590915701001467
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T01",
+          "score": 0.9998311996459961
+        }
+      ]
+    },
+    {
+      "jobId": "A04",
+      "request": "A rep says Calderbrook Precision shows lifecycle \"customer\" and it is not one. Follow the event that put that value there through identity mapping and the transformation log to the field history, and find the first incorrect value. Give me a trace I can inspect.",
+      "top": {
+        "jobId": "A04",
+        "title": "Explain a single surprising CRM value",
+        "score": 0.9984391331672668,
+        "logOdds": 6.4609518637807914
+      },
+      "own": {
+        "jobId": "A04",
+        "rank": 0,
+        "probability": 0.9984391331672668,
+        "logOdds": 6.4609518637807914,
+        "margin": 3.3085633391387805,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A15",
+          "score": 0.9590027332305908,
+          "logOdds": 3.152388524642011
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A04",
+          "score": 0.9984391331672668
+        }
+      ]
+    },
+    {
+      "jobId": "M04",
+      "request": "Sara's standup shows apparently stale inbound leads. Compare the Salesforce creation and activity times, the Outreach activity and the overflow sheet, and tell me which are genuinely untouched, which have activity that never wrote back, and which were routed to the wrong queue. Give each exception to its owner and keep repeat appearances visible.",
+      "top": {
+        "jobId": "M04",
+        "title": "Investigate missed first-touch targets",
+        "score": 0.999901294708252,
+        "logOdds": 9.223273288330047
+      },
+      "own": {
+        "jobId": "M04",
+        "rank": 0,
+        "probability": 0.999901294708252,
+        "logOdds": 9.223273288330047,
+        "margin": 3.0768391353034312,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M01",
+          "score": 0.9978634715080261,
+          "logOdds": 6.1464341530266156
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M04",
+          "score": 0.999901294708252
+        }
+      ]
+    },
+    {
+      "jobId": "M08",
+      "request": "Field Marketing handed the Automech Expo attendee list to the regional teams. Sample the attendees, compare plant location with billing location, inspect the receiving queue and verify the first real touch. Tell me which attendees still need follow-up and whether the handoff field can be trusted.",
+      "top": {
+        "jobId": "M08",
+        "title": "Check the first follow-up after an event",
+        "score": 0.999907374382019,
+        "logOdds": 9.286852172603096
+      },
+      "own": {
+        "jobId": "M08",
+        "rank": 0,
+        "probability": 0.999907374382019,
+        "logOdds": 9.286852172603096,
+        "margin": 10.42358222442169,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M04",
+          "score": 0.24292123317718506,
+          "logOdds": -1.1367300518185943
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M08",
+          "score": 0.999907374382019
+        }
+      ]
+    },
+    {
+      "jobId": "T05",
+      "request": "Fix the routing rule \"Plant routing by billing location\": the plants under Ravenswood Holdings must route on their own region, not the parent's billing location. Preview which accounts would move and replay them before shipping it.",
+      "top": {
+        "jobId": "T05",
+        "title": "Change routing without disturbing existing books",
+        "score": 0.9802329540252686,
+        "logOdds": 3.9037740451759433
+      },
+      "own": {
+        "jobId": "T05",
+        "rank": 0,
+        "probability": 0.9802329540252686,
+        "logOdds": 3.9037740451759433,
+        "margin": 0.9449309177301921,
+        "cleared": false,
+        "runnerUp": {
+          "jobId": "M08",
+          "score": 0.9506797790527344,
+          "logOdds": 2.958843127445751
+        }
+      },
+      "outcome": "ask",
+      "candidates": [
+        {
+          "jobId": "T05",
+          "score": 0.9802329540252686
+        },
+        {
+          "jobId": "M08",
+          "score": 0.9506797790527344
+        }
+      ]
+    },
+    {
+      "jobId": "A05",
+      "request": "Review the proposed CRM writes in the attached dry run before it runs: the record IDs, old and new values, the exceptions, the dependent users and the rollback. Check for a second process writing the same field.",
+      "top": {
+        "jobId": "A05",
+        "title": "Review the proposed CRM writes",
+        "score": 0.999976634979248,
+        "logOdds": 10.664247128354507
+      },
+      "own": {
+        "jobId": "A05",
+        "rank": 0,
+        "probability": 0.999976634979248,
+        "logOdds": 10.664247128354507,
+        "margin": 6.271873033404037,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T03",
+          "score": 0.9877798557281494,
+          "logOdds": 4.39237409495047
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A05",
+          "score": 0.999976634979248
+        }
+      ]
+    },
+    {
+      "jobId": "A15",
+      "request": "An event that occurred at one site appears against the parent account. Trace the event ID through the identity join, correct the attribution, the site and the queue, and replay the known siblings and unaffected controls.",
+      "top": {
+        "jobId": "A15",
+        "title": "Correct a product signal attributed to the wrong plant",
+        "score": 0.9982357025146484,
+        "logOdds": 6.338236837435347
+      },
+      "own": {
+        "jobId": "A15",
+        "rank": 0,
+        "probability": 0.9982357025146484,
+        "logOdds": 6.338236837435347,
+        "margin": 3.2252742639118654,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E15",
+          "score": 0.9574242830276489,
+          "logOdds": 3.1129625735234816
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A15",
+          "score": 0.9982357025146484
+        }
+      ]
+    },
+    {
+      "jobId": "A11",
+      "request": "Retire the redundant field account.status: map the reports, flows, integrations and dbt consumers, move them to the intended field, and make it read-only before retirement.",
+      "top": {
+        "jobId": "A11",
+        "title": "Retire redundant fields without breaking consumers",
+        "score": 0.9999196529388428,
+        "logOdds": 9.429074691677279
+      },
+      "own": {
+        "jobId": "A11",
+        "rank": 0,
+        "probability": 0.9999196529388428,
+        "logOdds": 9.429074691677279,
+        "margin": 5.109878271858978,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T10",
+          "score": 0.9868642687797546,
+          "logOdds": 4.319196419818301
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A11",
+          "score": 0.9999196529388428
+        }
+      ]
+    },
+    {
+      "jobId": "T09",
+      "request": "The pipeline total of 150,000 is about to be repeated to leadership. Trace stage dates, field completeness and known exceptions to the total, and isolate the few deals on which a human decision could still change it.",
+      "top": {
+        "jobId": "T09",
+        "title": "Defend a number before close",
+        "score": 0.9990769624710083,
+        "logOdds": 6.986917200701563
+      },
+      "own": {
+        "jobId": "T09",
+        "rank": 0,
+        "probability": 0.9990769624710083,
+        "logOdds": 6.986917200701563,
+        "margin": 2.0841066050764745,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N02",
+          "score": 0.9926290512084961,
+          "logOdds": 4.9028105956250885
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T09",
+          "score": 0.9990769624710083
+        }
+      ]
+    },
+    {
+      "jobId": "N02",
+      "request": "A coverage figure of 120,000 is about to go to leadership. Reproduce it through its source query, compare its reporting date and definition with the signed measure and Finance close, and give the presenter the discrepancy and its cause.",
+      "top": {
+        "jobId": "N02",
+        "title": "Check the number on a leadership slide",
+        "score": 0.9993566870689392,
+        "logOdds": 7.3482357586677285
+      },
+      "own": {
+        "jobId": "N02",
+        "rank": 0,
+        "probability": 0.9993566870689392,
+        "logOdds": 7.3482357586677285,
+        "margin": 1.2217046165482675,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N05",
+          "score": 0.9978206157684326,
+          "logOdds": 6.126531142119461
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N02",
+          "score": 0.9993566870689392
+        }
+      ]
+    },
+    {
+      "jobId": "N05",
+      "request": "Reconcile November's operating book to Finance close before the board pack. The controller's closed number differs from the leadership number, so reconcile as of the same date and classify every difference as a data error, a definition disagreement or real movement, with an owner.",
+      "top": {
+        "jobId": "N05",
+        "title": "Reconcile the operating book to Finance close",
+        "score": 0.999634861946106,
+        "logOdds": 7.9148698413129415
+      },
+      "own": {
+        "jobId": "N05",
+        "rank": 0,
+        "probability": 0.999634861946106,
+        "logOdds": 7.9148698413129415,
+        "margin": 4.394212740948236,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N02",
+          "score": 0.9712698459625244,
+          "logOdds": 3.520657100364706
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N05",
+          "score": 0.999634861946106
+        }
+      ]
+    },
+    {
+      "jobId": "E08",
+      "request": "Enough time has passed for replies and meetings to appear. Join the build logs, Outreach activity and CRM records, distinguish human from automatic replies, booked from held meetings, and new activity from an opportunity already in play, and retain wasted rep effort.",
+      "top": {
+        "jobId": "E08",
+        "title": "Measure the cohort honestly",
+        "score": 0.9997485280036926,
+        "logOdds": 8.287927417693657
+      },
+      "own": {
+        "jobId": "E08",
+        "rank": 0,
+        "probability": 0.9997485280036926,
+        "logOdds": 8.287927417693657,
+        "margin": 4.1634110087412415,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E09",
+          "score": 0.9840860366821289,
+          "logOdds": 4.124516408952416
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E08",
+          "score": 0.9997485280036926
+        }
+      ]
+    },
+    {
+      "jobId": "N04",
+      "request": "Dana Ortiz now starts in March, not January. Keep the submitted plan fixed, move the start in the scenario, apply the named ramp curve, calculate monthly and quarter totals, and extend the horizon so the VP and CRO can tell deferred capacity from lost capacity.",
+      "top": {
+        "jobId": "N04",
+        "title": "Model a delayed hire in the meeting",
+        "score": 0.9998171329498291,
+        "logOdds": 8.606568287179153
+      },
+      "own": {
+        "jobId": "N04",
+        "rank": 0,
+        "probability": 0.9998171329498291,
+        "logOdds": 8.606568287179153,
+        "margin": 5.889990242493388,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N11",
+          "score": 0.9379978179931641,
+          "logOdds": 2.716578044685765
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N04",
+          "score": 0.9998171329498291
+        }
+      ]
+    },
+    {
+      "jobId": "N10",
+      "request": "Quarter start with a transfer and a new hiring plan. Rebuild month-by-month capacity from the dated seat ledger, quotas, start dates, vacancies and requisition status, check that an assigned seat is actually occupied, and show the uncovered capacity against the plan actually approved.",
+      "top": {
+        "jobId": "N10",
+        "title": "Rebuild coverage after a reorg",
+        "score": 0.9998880624771118,
+        "logOdds": 9.09745772988212
+      },
+      "own": {
+        "jobId": "N10",
+        "rank": 0,
+        "probability": 0.9998880624771118,
+        "logOdds": 9.09745772988212,
+        "margin": 5.5322027366462025,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N04",
+          "score": 0.972488522529602,
+          "logOdds": 3.565254993235917
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N10",
+          "score": 0.9998880624771118
+        }
+      ]
+    },
+    {
+      "jobId": "M14",
+      "request": "Event season is changing inbound demand. Review response times, misroutes, overflow and work the regions stopped covering, identify what each region can realistically absorb, and plan next quarter's frontline coverage with the uncovered work and assumptions visible.",
+      "top": {
+        "jobId": "M14",
+        "title": "Plan next quarter's frontline coverage",
+        "score": 0.9998898506164551,
+        "logOdds": 9.113562925786624
+      },
+      "own": {
+        "jobId": "M14",
+        "rank": 0,
+        "probability": 0.9998898506164551,
+        "logOdds": 9.113562925786624,
+        "margin": 4.344564964689993,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M04",
+          "score": 0.9915825724601746,
+          "logOdds": 4.768997961096631
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M14",
+          "score": 0.9998898506164551
+        }
+      ]
+    },
+    {
+      "jobId": "N13",
+      "request": "Turn the signed booking-type definition into cases Data and Salesforce can implement: parent versus plant, renewal versus expansion, and a mid-month transfer.",
+      "top": {
+        "jobId": "N13",
+        "title": "Turn a definition into implementable cases",
+        "score": 0.9999415874481201,
+        "logOdds": 9.74792134751611
+      },
+      "own": {
+        "jobId": "N13",
+        "rank": 0,
+        "probability": 0.9999415874481201,
+        "logOdds": 9.74792134751611,
+        "margin": 8.825186312305071,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E15",
+          "score": 0.7155990600585938,
+          "logOdds": 0.9227350352110382
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N13",
+          "score": 0.9999415874481201
+        }
+      ]
+    },
+    {
+      "jobId": "A08",
+      "request": "The lead feed alert paged on-call twice over the holiday and once for the real outage. Make it fire on outages only.",
+      "top": {
+        "jobId": "A08",
+        "title": "Make operational alerts actionable",
+        "score": 0.9658904671669006,
+        "logOdds": 3.343473539313581
+      },
+      "own": {
+        "jobId": "A08",
+        "rank": 0,
+        "probability": 0.9658904671669006,
+        "logOdds": 3.343473539313581,
+        "margin": 7.0067882983363665,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A01",
+          "score": 0.025006018579006195,
+          "logOdds": -3.6633147590227857
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A08",
+          "score": 0.9658904671669006
+        }
+      ]
+    },
+    {
+      "jobId": "A01",
+      "request": "The SDR queue feed has loaded nothing since last night. Compare expected arrivals with load times and counts, and say whether this is a quiet period or a missing upstream feed.",
+      "top": {
+        "jobId": "A01",
+        "title": "Detect a feed that went quiet",
+        "score": 0.999951958656311,
+        "logOdds": 9.943400548434347
+      },
+      "own": {
+        "jobId": "A01",
+        "rank": 0,
+        "probability": 0.999951958656311,
+        "logOdds": 9.943400548434347,
+        "margin": 13.697718563355131,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E16",
+          "score": 0.022880632430315018,
+          "logOdds": -3.754318014920785
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A01",
+          "score": 0.999951958656311
+        }
+      ]
+    },
+    {
+      "jobId": "T03",
+      "request": "Two teams read the Account domain field differently. Give the Account domain field a business definition: trace how it is populated, who writes it, which reports read it, and show a record on either side of the proposed definition.",
+      "top": {
+        "jobId": "T03",
+        "title": "Give a CRM field a business definition",
+        "score": 0.9994639754295349,
+        "logOdds": 7.530794389241179
+      },
+      "own": {
+        "jobId": "T03",
+        "rank": 0,
+        "probability": 0.9994639754295349,
+        "logOdds": 7.530794389241179,
+        "margin": 2.601532596402034,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A02",
+          "score": 0.9928200840950012,
+          "logOdds": 4.929261792839145
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T03",
+          "score": 0.9994639754295349
+        }
+      ]
+    },
+    {
+      "jobId": "N03",
+      "request": "A review has ended in a ruling on the disputed onboarding credit. Record the decision and its effective date: who decided, what changes, which dates and records are covered, and how already-credited cases are treated, so managers can repeat it.",
+      "top": {
+        "jobId": "N03",
+        "title": "Record a decision and its effective date",
+        "score": 0.9997008442878723,
+        "logOdds": 8.11424714331563
+      },
+      "own": {
+        "jobId": "N03",
+        "rank": 0,
+        "probability": 0.9997008442878723,
+        "logOdds": 8.11424714331563,
+        "margin": 10.178959596833703,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N06",
+          "score": 0.11257418990135193,
+          "logOdds": -2.064712453518074
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N03",
+          "score": 0.9997008442878723
+        }
+      ]
+    },
+    {
+      "jobId": "E06",
+      "request": "Draft Priya's follow-up to Harborline Fabrication from the renewal-risk build, and one variant worth testing.",
+      "top": {
+        "jobId": "E06",
+        "title": "Draft a message and a useful variant",
+        "score": 0.4673847258090973,
+        "logOdds": -0.13064660899503566
+      },
+      "own": {
+        "jobId": "E06",
+        "rank": 0,
+        "probability": 0.4673847258090973,
+        "logOdds": -0.13064660899503566,
+        "margin": 8.376074745515028,
+        "cleared": false,
+        "runnerUp": {
+          "jobId": "A13",
+          "score": 0.00020206453336868435,
+          "logOdds": -8.506721354510065
+        }
+      },
+      "outcome": "ask",
+      "candidates": [
+        {
+          "jobId": "E06",
+          "score": 0.4673847258090973
+        }
+      ]
+    },
+    {
+      "jobId": "T17",
+      "request": "Package the lead-feed investigation for Maya, with the current draft and the test results, then record what changed and Tess's open decisions.",
+      "top": {
+        "jobId": "T17",
+        "title": "Hand an investigation to another operator",
+        "score": 0.9997761845588684,
+        "logOdds": 8.404464928748906
+      },
+      "own": {
+        "jobId": "T17",
+        "rank": 0,
+        "probability": 0.9997761845588684,
+        "logOdds": 8.404464928748906,
+        "margin": 11.736347466574305,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N03",
+          "score": 0.03449347987771034,
+          "logOdds": -3.3318825378253996
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T17",
+          "score": 0.9997761845588684
+        }
+      ]
+    },
+    {
+      "jobId": "N09",
+      "request": "Publish the November commission split ruling where reps work, with examples, and watch the next questions.",
+      "top": {
+        "jobId": "N09",
+        "title": "Publish a ruling where reps work",
+        "score": 0.9999719858169556,
+        "logOdds": 10.482771624159135
+      },
+      "own": {
+        "jobId": "N09",
+        "rank": 0,
+        "probability": 0.9999719858169556,
+        "logOdds": 10.482771624159135,
+        "margin": 7.827389073791453,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A07",
+          "score": 0.9343419671058655,
+          "logOdds": 2.6553825503676816
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N09",
+          "score": 0.9999719858169556
+        }
+      ]
+    },
+    {
+      "jobId": "M03",
+      "request": "I covered the overflow shift yesterday. Follow the shift's records on Halbrook Fabrication with the covering rep and show me where they repeated work or left the normal workflow, so I can tell whether the constraint is a rule or staffing. Give the manager the precise step that breaks under load.",
+      "top": {
+        "jobId": "M03",
+        "title": "Work a shift in the overflow queue",
+        "score": 0.9997784495353699,
+        "logOdds": 8.414638588130876
+      },
+      "own": {
+        "jobId": "M03",
+        "rank": 0,
+        "probability": 0.9997784495353699,
+        "logOdds": 8.414638588130876,
+        "margin": 2.409897424225157,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T05",
+          "score": 0.9975390434265137,
+          "logOdds": 6.004741163905718
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M03",
+          "score": 0.9997784495353699
+        }
+      ]
+    },
+    {
+      "jobId": "T15",
+      "request": "I sat beside Marcus on Pellham Instruments while he worked it. Compare what he actually saw, clicked and bypassed with what the proposed process assumes, and record the screen he uses and the assumption the observation confirmed or overturned.",
+      "top": {
+        "jobId": "T15",
+        "title": "Observe how a rep actually works",
+        "score": 0.9998890161514282,
+        "logOdds": 9.10601488559394
+      },
+      "own": {
+        "jobId": "T15",
+        "rank": 0,
+        "probability": 0.9998890161514282,
+        "logOdds": 9.10601488559394,
+        "margin": 8.373654861196007,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N11",
+          "score": 0.675322949886322,
+          "logOdds": 0.7323600243979325
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T15",
+          "score": 0.9998890161514282
+        }
+      ]
+    },
+    {
+      "jobId": "E11",
+      "request": "Ravensmere Tooling bounced out of the October play and the reply rate fell with it. Break the results down by address source, domain, suppression status, message and cohort, and check for stale addresses and nonhuman replies before I read anything into the reply rate. Show me the bad addresses and their sources, then correct the readout.",
+      "top": {
+        "jobId": "E11",
+        "title": "Diagnose a bounce spike or reply collapse",
+        "score": 0.9996830224990845,
+        "logOdds": 8.05636273388682
+      },
+      "own": {
+        "jobId": "E11",
+        "rank": 0,
+        "probability": 0.9996830224990845,
+        "logOdds": 8.05636273388682,
+        "margin": 10.495148260949705,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E08",
+          "score": 0.08026251941919327,
+          "logOdds": -2.438785527062886
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E11",
+          "score": 0.9996830224990845
+        }
+      ]
+    },
+    {
+      "jobId": "M05",
+      "request": "We rolled out the Accept step on the new motion last week and Tarnbrook Fabrication shows a click with no real work behind it. Compare the acceptance timestamp with the actual outreach and conversations, check for end-of-day batch clicks, and tell the SDR manager and the person who designed the step whether the gap is workload, training or a needless step — recorded compliance against leads actually worked.",
+      "top": {
+        "jobId": "M05",
+        "title": "Check whether acceptance led to real work",
+        "score": 0.9998953342437744,
+        "logOdds": 9.164633888009558
+      },
+      "own": {
+        "jobId": "M05",
+        "rank": 0,
+        "probability": 0.9998953342437744,
+        "logOdds": 9.164633888009558,
+        "margin": 3.9103414080799492,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M12",
+          "score": 0.9948021173477173,
+          "logOdds": 5.2542924799296085
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M05",
+          "score": 0.9998953342437744
+        }
+      ]
+    },
+    {
+      "jobId": "M11",
+      "request": "A partner just registered Cobbleworth Instruments, and Elena has been working them for weeks. Put the dated introduction, the partner registration and Elena's rep activity on one timeline, so Dev in Partnerships and the regional manager decide sourced status from the same evidence and the buyer gets a clear next contact.",
+      "top": {
+        "jobId": "M11",
+        "title": "Resolve a partner-registration collision",
+        "score": 0.999775230884552,
+        "logOdds": 8.400212041800518
+      },
+      "own": {
+        "jobId": "M11",
+        "rank": 0,
+        "probability": 0.999775230884552,
+        "logOdds": 8.400212041800518,
+        "margin": 5.038733672485577,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M12",
+          "score": 0.966478705406189,
+          "logOdds": 3.3614783693149413
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M11",
+          "score": 0.999775230884552
+        }
+      ]
+    },
+    {
+      "jobId": "T07",
+      "request": "The standing check has surfaced this morning's operations exception queue. Work it item by item: fix the documented cases, park the unresolved ones with a reason, and assign a person and a next action for the recurring or consequential exception so every item is resolved or explicitly parked.",
+      "top": {
+        "jobId": "T07",
+        "title": "Clear the operations exception queue",
+        "score": 0.9998551607131958,
+        "logOdds": 8.839740947327067
+      },
+      "own": {
+        "jobId": "T07",
+        "rank": 0,
+        "probability": 0.9998551607131958,
+        "logOdds": 8.839740947327067,
+        "margin": 4.9472412997109405,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M13",
+          "score": 0.9800133109092712,
+          "logOdds": 3.8924996476161264
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T07",
+          "score": 0.9998551607131958
+        }
+      ]
+    },
+    {
+      "jobId": "A12",
+      "request": "The monthly enrichment review is due and the match rate dropped. Compare the volumes, the source coverage, the match samples and the contract usage, and inspect the false matches such as two units sharing one domain.",
+      "top": {
+        "jobId": "A12",
+        "title": "Check enrichment match quality and cost",
+        "score": 0.999954342842102,
+        "logOdds": 9.994304505497878
+      },
+      "own": {
+        "jobId": "A12",
+        "rank": 0,
+        "probability": 0.999954342842102,
+        "logOdds": 9.994304505497878,
+        "margin": 8.499776665950872,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T02",
+          "score": 0.8167569041252136,
+          "logOdds": 1.494527839547006
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A12",
+          "score": 0.999954342842102
+        }
+      ]
+    },
+    {
+      "jobId": "N11",
+      "request": "Planning starts and last year's new hires did not reach plan. Compare the prior cohorts by tenure and segment mix, test the ramp curve against the actuals, and write the assumption where a leader can challenge it.",
+      "top": {
+        "jobId": "N11",
+        "title": "Set out the evidence for a ramp assumption",
+        "score": 0.999970555305481,
+        "logOdds": 10.432967371122743
+      },
+      "own": {
+        "jobId": "N11",
+        "rank": 0,
+        "probability": 0.999970555305481,
+        "logOdds": 10.432967371122743,
+        "margin": 3.8193353114443918,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N04",
+          "score": 0.9986598491668701,
+          "logOdds": 6.613632059678351
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N11",
+          "score": 0.999970555305481
+        }
+      ]
+    },
+    {
+      "jobId": "T12",
+      "request": "A leader asks whether to split the enterprise segment or put coverage into APAC. Compare the pipeline, cycle time, coverage, usage and win rates, size each option, and identify which assumption could reverse the choice.",
+      "top": {
+        "jobId": "T12",
+        "title": "Size a strategic coverage or segment decision",
+        "score": 0.9998431205749512,
+        "logOdds": 8.759876149261567
+      },
+      "own": {
+        "jobId": "T12",
+        "rank": 0,
+        "probability": 0.9998431205749512,
+        "logOdds": 8.759876149261567,
+        "margin": 7.794868498673364,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N11",
+          "score": 0.7241232991218567,
+          "logOdds": 0.9650076505882026
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T12",
+          "score": 0.9998431205749512
+        }
+      ]
+    },
+    {
+      "jobId": "E13",
+      "request": "An enrichment bill spiked and the monthly cleanup uncovered stale tables. Attribute each provider's usage, compare the spend with the accounts that can still use it after exclusions, identify the refreshes nothing has read and the providers adding little coverage, and stop paying for enrichment that earns nothing so the next budget conversation uses the cost per usable account.",
+      "top": {
+        "jobId": "E13",
+        "title": "Stop paying for enrichment that earns nothing",
+        "score": 0.9999270439147949,
+        "logOdds": 9.525579911619786
+      },
+      "own": {
+        "jobId": "E13",
+        "rank": 0,
+        "probability": 0.9999270439147949,
+        "logOdds": 9.525579911619786,
+        "margin": 2.2956093627287926,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E02",
+          "score": 0.9992759823799133,
+          "logOdds": 7.229970548890994
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E13",
+          "score": 0.9999270439147949
+        }
+      ]
+    },
+    {
+      "jobId": "T04",
+      "request": "Marketing questions the campaign spend and Sales disputes the contribution. Join the campaign membership to the actual opportunities, inspect the deals and calls for prior relationships, customer registrations and missing or defaulted source fields, and give the lead a figure they can defend.",
+      "top": {
+        "jobId": "T04",
+        "title": "Establish what a campaign contributed",
+        "score": 0.9996110200881958,
+        "logOdds": 7.851593800701307
+      },
+      "own": {
+        "jobId": "T04",
+        "rank": 0,
+        "probability": 0.9996110200881958,
+        "logOdds": 7.851593800701307,
+        "margin": 2.7015745694043405,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T09",
+          "score": 0.9942341446876526,
+          "logOdds": 5.150019231296967
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T04",
+          "score": 0.9996110200881958
+        }
+      ]
+    },
+    {
+      "jobId": "T13",
+      "request": "The quarter boundary produced two competing coverage measures. Compare both definitions with a sample of closed deals and the mapping into financial reporting, and identify exactly where the populations diverge.",
+      "top": {
+        "jobId": "T13",
+        "title": "Align operational and financial definitions",
+        "score": 0.9999363422393799,
+        "logOdds": 9.661925654131686
+      },
+      "own": {
+        "jobId": "T13",
+        "rank": 0,
+        "probability": 0.9999363422393799,
+        "logOdds": 9.661925654131686,
+        "margin": 5.447650108681085,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N02",
+          "score": 0.9854323267936707,
+          "logOdds": 4.214275545450601
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T13",
+          "score": 0.9999363422393799
+        }
+      ]
+    },
+    {
+      "jobId": "N12",
+      "request": "The quarterly review needs a common pre-read. Bring together the Sales commitments, the CS implementation status and Finance's revenue view, expose the differences and separate the pending decisions from the settled figures.",
+      "top": {
+        "jobId": "N12",
+        "title": "Prepare the quarterly business review",
+        "score": 0.9999321699142456,
+        "logOdds": 9.598436886366093
+      },
+      "own": {
+        "jobId": "N12",
+        "rank": 0,
+        "probability": 0.9999321699142456,
+        "logOdds": 9.598436886366093,
+        "margin": 8.363333852237169,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T16",
+          "score": 0.774710476398468,
+          "logOdds": 1.2351030341289246
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N12",
+          "score": 0.9999321699142456
+        }
+      ]
+    },
+    {
+      "jobId": "M13",
+      "request": "Quarter-end review: the recurring exceptions show stale instructions in the operating playbook. Bring the rules people bypass, propose the deletions, and name an owner for the unresolved policy. The operating playbook review policy says which rules are obsolete and which need an owner.",
+      "top": {
+        "jobId": "M13",
+        "title": "Prune the operating playbook",
+        "score": 0.9996521472930908,
+        "logOdds": 7.963383510574316
+      },
+      "own": {
+        "jobId": "M13",
+        "rank": 0,
+        "probability": 0.9996521472930908,
+        "logOdds": 7.963383510574316,
+        "margin": 6.301003611219702,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M06",
+          "score": 0.8405572175979614,
+          "logOdds": 1.662379899354614
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M13",
+          "score": 0.9996521472930908
+        }
+      ]
+    },
+    {
+      "jobId": "A13",
+      "request": "The quarter-end renewal push approaches. Rehearse a representative prior volume through the renewal push boundary and inspect the delays, failures and resulting records, so the team knows the failure point before peak traffic.",
+      "top": {
+        "jobId": "A13",
+        "title": "Rehearse peak renewal volume",
+        "score": 0.9998856782913208,
+        "logOdds": 9.0763797497514
+      },
+      "own": {
+        "jobId": "A13",
+        "rank": 0,
+        "probability": 0.9998856782913208,
+        "logOdds": 9.0763797497514,
+        "margin": 6.487355038904979,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A09",
+          "score": 0.9301518797874451,
+          "logOdds": 2.589024710846421
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A13",
+          "score": 0.9998856782913208
+        }
+      ]
+    },
+    {
+      "jobId": "A06",
+      "request": "A near miss escaped the existing replay examples. Keep the known-good and awkward records with their expected outcomes, re-run them through the lead mapping replay, and prepare the replay set and the expected destination values for the next engineer.",
+      "top": {
+        "jobId": "A06",
+        "title": "Maintain replay cases",
+        "score": 0.999824047088623,
+        "logOdds": 8.645118179325419
+      },
+      "own": {
+        "jobId": "A06",
+        "rank": 0,
+        "probability": 0.999824047088623,
+        "logOdds": 8.645118179325419,
+        "margin": 3.0217374333086475,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T05",
+          "score": 0.9964005947113037,
+          "logOdds": 5.623380746016771
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A06",
+          "score": 0.999824047088623
+        }
+      ]
+    },
+    {
+      "jobId": "M07",
+      "request": "The scheduled office hours brought live questions from the field. Work each question to an answer or a named owner, record the next action, and write the session note under the office-hours renewal credit rule.",
+      "top": {
+        "jobId": "M07",
+        "title": "Clear questions in office hours",
+        "score": 0.999357283115387,
+        "logOdds": 7.3491633110409635
+      },
+      "own": {
+        "jobId": "M07",
+        "rank": 0,
+        "probability": 0.999357283115387,
+        "logOdds": 7.3491633110409635,
+        "margin": 6.770233584415418,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T17",
+          "score": 0.640821099281311,
+          "logOdds": 0.5789297266255461
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M07",
+          "score": 0.999357283115387
+        }
+      ]
+    },
+    {
+      "jobId": "N08",
+      "request": "Onboard the new rep to quota and credit: work through the anonymized training deals, the transfer dates and the relevant quota, credit and coverage rules with the rep and their manager, then check the rep on their own next deal.",
+      "top": {
+        "jobId": "N08",
+        "title": "Onboard a rep to quota and credit",
+        "score": 0.9999508857727051,
+        "logOdds": 9.921312688095778
+      },
+      "own": {
+        "jobId": "N08",
+        "rank": 0,
+        "probability": 0.9999508857727051,
+        "logOdds": 9.921312688095778,
+        "margin": 7.202134648804412,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N06",
+          "score": 0.9381488561630249,
+          "logOdds": 2.719178039291366
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N08",
+          "score": 0.9999508857727051
+        }
+      ]
+    },
+    {
+      "jobId": "T11",
+      "request": "A new hire keeps asking which plants count as covered. Use the glossary entry and a real record to demonstrate the lookup, then let the colleague interpret a different record.",
+      "top": {
+        "jobId": "T11",
+        "title": "Teach someone to answer the next question",
+        "score": 0.9897322058677673,
+        "logOdds": 4.568422194057216
+      },
+      "own": {
+        "jobId": "T11",
+        "rank": 0,
+        "probability": 0.9897322058677673,
+        "logOdds": 4.568422194057216,
+        "margin": 6.2077538674729915,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M10",
+          "score": 0.1625560224056244,
+          "logOdds": -1.6393316734157763
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T11",
+          "score": 0.9897322058677673
+        }
+      ]
+    },
+    {
+      "jobId": "N15",
+      "request": "Jules has finished a first pass on the churn review and presents to the VP next week. Review the reasoning on the ambiguous records, ask for the supporting evidence, and hand the judgment back to Jules to explain.",
+      "top": {
+        "jobId": "N15",
+        "title": "Coach the analyst to run the review",
+        "score": 0.9997987151145935,
+        "logOdds": 8.510588007907192
+      },
+      "own": {
+        "jobId": "N15",
+        "rank": 0,
+        "probability": 0.9997987151145935,
+        "logOdds": 8.510588007907192,
+        "margin": 9.916811326111755,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N01",
+          "score": 0.19683042168617249,
+          "logOdds": -1.406223318204563
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N15",
+          "score": 0.9997987151145935
+        }
+      ]
+    },
+    {
+      "jobId": "A09",
+      "request": "The close freeze has lifted. Resume the scheduled writers that were paused at the agreed boundary, at the point the freeze ended, so the first post-resume batch reaches the intended records without missing or duplicating the paused interval.",
+      "top": {
+        "jobId": "A09",
+        "title": "Pause and resume jobs across a freeze",
+        "score": 0.9998961687088013,
+        "logOdds": 9.1726393393442
+      },
+      "own": {
+        "jobId": "A09",
+        "rank": 0,
+        "probability": 0.9998961687088013,
+        "logOdds": 9.1726393393442,
+        "margin": 6.1465799194271575,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A13",
+          "score": 0.9537376165390015,
+          "logOdds": 3.0260594199170416
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A09",
+          "score": 0.9998961687088013
+        }
+      ]
+    },
+    {
+      "jobId": "T10",
+      "request": "The owner of the legacy \"Pipeline by implementation (legacy)\" report has left. Map its dependencies, check who still reads it, and retire it now that the replacement dashboard is live. Tell the users where the surviving number lives before the old surface disappears.",
+      "top": {
+        "jobId": "T10",
+        "title": "Retire a dashboard or report safely",
+        "score": 0.9998395442962646,
+        "logOdds": 8.73733217409594
+      },
+      "own": {
+        "jobId": "T10",
+        "rank": 0,
+        "probability": 0.9998395442962646,
+        "logOdds": 8.73733217409594,
+        "margin": 5.595429384045188,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "N02",
+          "score": 0.9585884809494019,
+          "logOdds": 3.1419027900507523
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T10",
+          "score": 0.9998395442962646
+        }
+      ]
+    },
+    {
+      "jobId": "A10",
+      "request": "The service credential for the lead writeback failed partway through the run. Restore the credential within its approved scope, exercise the authorized write path on an interrupted record, and account for the work the failure interrupted.",
+      "top": {
+        "jobId": "A10",
+        "title": "Maintain integration access",
+        "score": 0.9993736743927002,
+        "logOdds": 7.375013660802137
+      },
+      "own": {
+        "jobId": "A10",
+        "rank": 0,
+        "probability": 0.9993736743927002,
+        "logOdds": 7.375013660802137,
+        "margin": 5.0046577541651365,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A03",
+          "score": 0.9145386815071106,
+          "logOdds": 2.370355906637
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A10",
+          "score": 0.9993736743927002
+        }
+      ]
+    },
+    {
+      "jobId": "E12",
+      "request": "The overnight growth refresh failed after the source field changed meaning, so part of the trial cohort is missing from the CRM. Repair the owned refresh, raise its version, and point it back at the first record of the affected cohort so the missing rows are rebuilt.",
+      "top": {
+        "jobId": "E12",
+        "title": "Restore a broken growth workflow",
+        "score": 0.9998326301574707,
+        "logOdds": 8.695137184442562
+      },
+      "own": {
+        "jobId": "E12",
+        "rank": 0,
+        "probability": 0.9998326301574707,
+        "logOdds": 8.695137184442562,
+        "margin": 3.9728466092655896,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T14",
+          "score": 0.9911836385726929,
+          "logOdds": 4.722290575176972
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E12",
+          "score": 0.9998326301574707
+        }
+      ]
+    },
+    {
+      "jobId": "E07",
+      "request": "The maintenance-signal audience and its copy are approved. Check the final eligible rows and the sequence version, then launch the approved play so the intended records enter it and the later readout can identify which version each record received.",
+      "top": {
+        "jobId": "E07",
+        "title": "Launch an approved cohort",
+        "score": 0.9980480670928955,
+        "logOdds": 6.23698132253159
+      },
+      "own": {
+        "jobId": "E07",
+        "rank": 0,
+        "probability": 0.9980480670928955,
+        "logOdds": 6.23698132253159,
+        "margin": 6.793226023555804,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E02",
+          "score": 0.36441680788993835,
+          "logOdds": -0.5562447010242141
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E07",
+          "score": 0.9980480670928955
+        }
+      ]
+    },
+    {
+      "jobId": "A14",
+      "request": "Ellis needs the product usage signal for a time-bounded experiment. Trace the signal to its source and give the experiment a narrow isolated output, so it does not become a competing writer to the shared CS lifecycle field the existing consumers read.",
+      "top": {
+        "jobId": "A14",
+        "title": "Supply a signal to a growth experiment",
+        "score": 0.9996874332427979,
+        "logOdds": 8.070379872938725
+      },
+      "own": {
+        "jobId": "A14",
+        "rank": 0,
+        "probability": 0.9996874332427979,
+        "logOdds": 8.070379872938725,
+        "margin": 10.121502357309819,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A11",
+          "score": 0.11393900960683823,
+          "logOdds": -2.0511224843710947
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A14",
+          "score": 0.9996874332427979
+        }
+      ]
+    },
+    {
+      "jobId": "M12",
+      "request": "Leadership approved the new inbound acceptance rule. Pilot it in one region: brief its manager, activate the pilot rule there, and inspect the first batch so the expected behavior is visible in real records after training.",
+      "top": {
+        "jobId": "M12",
+        "title": "Pilot a new commercial motion",
+        "score": 0.9992361068725586,
+        "logOdds": 7.17631847908808
+      },
+      "own": {
+        "jobId": "M12",
+        "rank": 0,
+        "probability": 0.9992361068725586,
+        "logOdds": 7.17631847908808,
+        "margin": 8.874049524842,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T15",
+          "score": 0.15476183593273163,
+          "logOdds": -1.6977310457539216
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M12",
+          "score": 0.9992361068725586
+        }
+      ]
+    },
+    {
+      "jobId": "T06",
+      "request": "Priya just heard from a buyer at Wrenfield Industrial: another part of the company already uses our product, and the Sandusky plant is still getting the plant-maintenance follow-up. Trace the example through CRM history, the implementation, sequence membership, the hierarchy and the partner referrals to find where the outreach slipped through. Then screen the follow-up list against the known failures and the genuinely new prospects before we suppress anything — a new prospect that only looks like the customer must stay eligible. Suppress the outreach to whoever the screen holds back, and leave the registrants it clears exactly as they are.",
+      "top": {
+        "jobId": "T06",
+        "title": "Contain outreach to an existing customer",
+        "score": 0.9994390606880188,
+        "logOdds": 7.485336739882604
+      },
+      "own": {
+        "jobId": "T06",
+        "rank": 0,
+        "probability": 0.9994390606880188,
+        "logOdds": 7.485336739882604,
+        "margin": 1.226300000606928,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T02",
+          "score": 0.9980905652046204,
+          "logOdds": 6.259036739275676
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T06",
+          "score": 0.9994390606880188
+        }
+      ]
+    },
+    {
+      "jobId": "E04",
+      "request": "The list looks ready to ship, so audit the highest-confidence matches first. Open the original sources for a sample, including the matches the system scored strongest, and check identity, the plant, the source age and whether the contact actually buys. Then project the same error onto the rest of the list, so we know which other rows it could affect before we correct the build.",
+      "top": {
+        "jobId": "E04",
+        "title": "Audit high-confidence matches",
+        "score": 0.9998492002487183,
+        "logOdds": 8.799406940594414
+      },
+      "own": {
+        "jobId": "E04",
+        "rank": 0,
+        "probability": 0.9998492002487183,
+        "logOdds": 8.799406940594414,
+        "margin": 9.417168522538821,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T02",
+          "score": 0.3502907156944275,
+          "logOdds": -0.6177615819444073
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E04",
+          "score": 0.9998492002487183
+        }
+      ]
+    },
+    {
+      "jobId": "E15",
+      "request": "An AE wants other sites under Corliss Foods before the renewal conversation. Inspect the site-level usage, the known parent links, the open opportunities and the contracting entity. Give me a short list of the plants that can support the conversation, why, and which relationships still need verification. Sales decides how each account is treated.",
+      "top": {
+        "jobId": "E15",
+        "title": "Map sibling plants for an expansion conversation",
+        "score": 0.9979605674743652,
+        "logOdds": 6.193042168531936
+      },
+      "own": {
+        "jobId": "E15",
+        "rank": 0,
+        "probability": 0.9979605674743652,
+        "logOdds": 6.193042168531936,
+        "margin": 3.0357671737724634,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E01",
+          "score": 0.9591944217681885,
+          "logOdds": 3.1572749947594727
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E15",
+          "score": 0.9979605674743652
+        }
+      ]
+    },
+    {
+      "jobId": "N01",
+      "request": "The CRO and sales VP are about to review pipeline. Start with the largest move, Meridian Freight, and compare the snapshot from the last review with current opportunity history, the stage definitions and the call evidence, so the pre-read explains the movements that could affect a decision. Then check the rollup against the reps who should appear in it.",
+      "top": {
+        "jobId": "N01",
+        "title": "Explain pipeline movement before the review",
+        "score": 0.999624490737915,
+        "logOdds": 7.88685184127572
+      },
+      "own": {
+        "jobId": "N01",
+        "rank": 0,
+        "probability": 0.999624490737915,
+        "logOdds": 7.88685184127572,
+        "margin": 5.684647917934456,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T09",
+          "score": 0.9004472494125366,
+          "logOdds": 2.2022039233412647
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N01",
+          "score": 0.999624490737915
+        }
+      ]
+    },
+    {
+      "jobId": "M02",
+      "request": "A rep asks who should handle Kestrel Ridge Supply before the next conversation with the buyer. Look up the rules of engagement for account ownership and the account context, and tell the rep the next person, or the exception owner when the rule leaves the case open.",
+      "top": {
+        "jobId": "M02",
+        "title": "Answer an ownership question in the moment",
+        "score": 0.9891202449798584,
+        "logOdds": 4.509912181975086
+      },
+      "own": {
+        "jobId": "M02",
+        "rank": 0,
+        "probability": 0.9891202449798584,
+        "logOdds": 4.509912181975086,
+        "margin": 1.824139187651507,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M06",
+          "score": 0.936181902885437,
+          "logOdds": 2.6857729943235786
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M02",
+          "score": 0.9891202449798584
+        }
+      ]
+    },
+    {
+      "jobId": "N06",
+      "request": "A rep disputes the credit on the Corvus Foods Q4 renewal. Compare the dated territory agreement, the opportunity history, the applicable definition — the credit-transfer rule for disputed deals — and the evidence from the input owner, and calculate the consequence for the rep and the books. Then write the decision and who authorized it, and tell the manager the ruling and the rep the next step. Sales decides credit exceptions; Finance authorizes payment.",
+      "top": {
+        "jobId": "N06",
+        "title": "Resolve the evidence in a credit dispute",
+        "score": 0.9998990297317505,
+        "logOdds": 9.200583482860598
+      },
+      "own": {
+        "jobId": "N06",
+        "rank": 0,
+        "probability": 0.9998990297317505,
+        "logOdds": 9.200583482860598,
+        "margin": 5.409049299785476,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T16",
+          "score": 0.9779368042945862,
+          "logOdds": 3.7915341830751212
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N06",
+          "score": 0.9998990297317505
+        }
+      ]
+    },
+    {
+      "jobId": "T14",
+      "request": "The monthly pass flags Westbrook Milling: its region reads emea but the plant is in Ohio, and the owner's book no longer matches the record. Inspect the nulls and the changed value distributions, trace the defect to its producer, and tell a CRM change from a shared warehouse change. Give me the exception list with owners and dates, and verify one correction at its destination.",
+      "top": {
+        "jobId": "T14",
+        "title": "Repair one deteriorating source",
+        "score": 0.9995177984237671,
+        "logOdds": 7.63666600551335
+      },
+      "own": {
+        "jobId": "T14",
+        "rank": 0,
+        "probability": 0.9995177984237671,
+        "logOdds": 7.63666600551335,
+        "margin": 3.537511024511997,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M01",
+          "score": 0.9836839437484741,
+          "logOdds": 4.099154981001353
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T14",
+          "score": 0.9995177984237671
+        }
+      ]
+    },
+    {
+      "jobId": "M10",
+      "request": "Ingrid Lindqvist is on leave and the EMEA book is uncovered. Work out who covers her records, which of them fall in the agreed window and which do not, and put the temporary rule where reps route work so the records inside the window reach the covering person. The records outside it keep their owner.",
+      "top": {
+        "jobId": "M10",
+        "title": "Arrange temporary coverage",
+        "score": 0.9996039271354675,
+        "logOdds": 7.833516210969235
+      },
+      "own": {
+        "jobId": "M10",
+        "rank": 0,
+        "probability": 0.9996039271354675,
+        "logOdds": 7.833516210969235,
+        "margin": 9.2469987983079,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E03",
+          "score": 0.19568534195423126,
+          "logOdds": -1.4134825873386643
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M10",
+          "score": 0.9996039271354675
+        }
+      ]
+    },
+    {
+      "jobId": "A03",
+      "request": "The owner backfill failed halfway and a rep saw two tasks for the same account. Compare the run log, the target records and the key used to identify repeated writes, and split the records into missing, duplicate and correct. Repair the missing value and close the later duplicate task, then document what was repaired and how. Nothing is deleted.",
+      "top": {
+        "jobId": "A03",
+        "title": "Repair partial writes and duplicate tasks",
+        "score": 0.9999301433563232,
+        "logOdds": 9.568995504217964
+      },
+      "own": {
+        "jobId": "A03",
+        "rank": 0,
+        "probability": 0.9999301433563232,
+        "logOdds": 9.568995504217964,
+        "margin": 4.8342837640486005,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T07",
+          "score": 0.9912915229797363,
+          "logOdds": 4.734711740169364
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A03",
+          "score": 0.9999301433563232
+        }
+      ]
+    },
+    {
+      "jobId": "A02",
+      "request": "The team keeps asking for another field or report. Start from the example record and the decision each request should support, check the existing fields, their writers and their consumers, and choose a small change, a source repair or the retirement of a duplicate. Return the change or a workable alternative to the requester. A change of meaning goes to the business owner.",
+      "top": {
+        "jobId": "A02",
+        "title": "Triage requests for fields, views and reports",
+        "score": 0.9997738003730774,
+        "logOdds": 8.39386641839504
+      },
+      "own": {
+        "jobId": "A02",
+        "rank": 0,
+        "probability": 0.9997738003730774,
+        "logOdds": 8.39386641839504,
+        "margin": 0.328813446208331,
+        "cleared": false,
+        "runnerUp": {
+          "jobId": "A11",
+          "score": 0.9996857643127441,
+          "logOdds": 8.06505297218671
+        }
+      },
+      "outcome": "ask",
+      "candidates": [
+        {
+          "jobId": "A02",
+          "score": 0.9997738003730774
+        },
+        {
+          "jobId": "A11",
+          "score": 0.9996857643127441
+        },
+        {
+          "jobId": "E12",
+          "score": 0.9994314312934875
+        }
+      ]
+    },
+    {
+      "jobId": "M09",
+      "request": "The monthly refresh changes the books. Prepare the row-level additions and moves with their reasons, apply the approved routing and CRM field changes, then compare the next published list with the request. Regional owners settle contested moves; each discrepancy is explained or it is not.",
+      "top": {
+        "jobId": "M09",
+        "title": "Refresh territory lists",
+        "score": 0.9992558360099792,
+        "logOdds": 7.202504689707327
+      },
+      "own": {
+        "jobId": "M09",
+        "rank": 0,
+        "probability": 0.9992558360099792,
+        "logOdds": 7.202504689707327,
+        "margin": 2.7132089470645946,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T05",
+          "score": 0.9888961315155029,
+          "logOdds": 4.4892957426427325
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M09",
+          "score": 0.9992558360099792
+        }
+      ]
+    },
+    {
+      "jobId": "T16",
+      "request": "CS found out about a commitment for the first time at kickoff. Reconstruct where capture and transfer failed from the opportunity history and the calls, then trial the prompt at close and the required check at kickoff scheduling so the rule catches the promises we missed and lets the clean deals through. Record on each later kickoff whether CS learned of the promise in time.",
+      "top": {
+        "jobId": "T16",
+        "title": "Carry a sales promise into implementation",
+        "score": 0.9995080232620239,
+        "logOdds": 7.616587025327921
+      },
+      "own": {
+        "jobId": "T16",
+        "rank": 0,
+        "probability": 0.9995080232620239,
+        "logOdds": 7.616587025327921,
+        "margin": 5.498957671312472,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T04",
+          "score": 0.8926048874855042,
+          "logOdds": 2.117629354015449
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "T16",
+          "score": 0.9995080232620239
+        }
+      ]
+    },
+    {
+      "jobId": "E10",
+      "request": "The reps keep ignoring or deleting rows. Review the discarded accounts with the reasons they recorded, separate wrong identity, poor fit and weak timing, and find the rule that made the waste with the discards that show it. Change that rule and give the next cohort check something to read.",
+      "top": {
+        "jobId": "E10",
+        "title": "Learn from the accounts reps discard",
+        "score": 0.999809741973877,
+        "logOdds": 8.56693909874151
+      },
+      "own": {
+        "jobId": "E10",
+        "rank": 0,
+        "probability": 0.999809741973877,
+        "logOdds": 8.56693909874151,
+        "margin": 1.8513388231164427,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E03",
+          "score": 0.9987896084785461,
+          "logOdds": 6.715600275625068
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E10",
+          "score": 0.999809741973877
+        }
+      ]
+    },
+    {
+      "jobId": "E01",
+      "request": "Priya's AE thinks we should go after food and beverage plants that opened a second packaging line this quarter. Before anyone builds a list, turn the idea into a testable audience: reason the plants he proposed against our CRM history, the product events and the rep feedback, admit the ones that fit and say why each of the others does not — including the ones that only look like they fit. Then give Growth and the working SDR a scoped test, and say in advance what result would make the test fail.",
+      "top": {
+        "jobId": "E01",
+        "title": "Translate a growth idea into a testable audience",
+        "score": 0.9997268319129944,
+        "logOdds": 8.205150043525359
+      },
+      "own": {
+        "jobId": "E01",
+        "rank": 0,
+        "probability": 0.9997268319129944,
+        "logOdds": 8.205150043525359,
+        "margin": 3.3236693379686493,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T06",
+          "score": 0.9924713373184204,
+          "logOdds": 4.88148070555671
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E01",
+          "score": 0.9997268319129944
+        }
+      ]
+    },
+    {
+      "jobId": "E14",
+      "request": "Three teams are asking for more accounts before quarter end and we cannot run them all at once. Compare each ask with the queue we already have, the allowance we are working within and the rep capacity that is actually there, then scope, defer or decline each one with a reason. Tell the requester what will run, what will wait, and who has to authorize an override.",
+      "top": {
+        "jobId": "E14",
+        "title": "Triage competing requests for more accounts",
+        "score": 0.9999191761016846,
+        "logOdds": 9.423157037773604
+      },
+      "own": {
+        "jobId": "E14",
+        "rank": 0,
+        "probability": 0.9999191761016846,
+        "logOdds": 9.423157037773604,
+        "margin": 6.098575786437694,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "A07",
+          "score": 0.9652625322341919,
+          "logOdds": 3.324581251335911
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E14",
+          "score": 0.9999191761016846
+        }
+      ]
+    },
+    {
+      "jobId": "E09",
+      "request": "The plant play reached its stop point. Before we book another cohort, compare what it actually produced — the target-fit conversations and the meetings we held — with the spend and the rep effort behind it, and say what is not measurable as well as what is. Then recommend repeating, narrowing or stopping the play, say which work or spend stops if we retire it, and state the evidence that would change the call.",
+      "top": {
+        "jobId": "E09",
+        "title": "Decide whether the play deserves another cohort",
+        "score": 0.9998155832290649,
+        "logOdds": 8.598127868527877
+      },
+      "own": {
+        "jobId": "E09",
+        "rank": 0,
+        "probability": 0.9998155832290649,
+        "logOdds": 8.598127868527877,
+        "margin": 1.774396751578072,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E08",
+          "score": 0.9989135265350342,
+          "logOdds": 6.823731116949805
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E09",
+          "score": 0.9998155832290649
+        }
+      ]
+    },
+    {
+      "jobId": "E02",
+      "request": "The audience and the allowance are approved. Build the cohort economically: choose a source for each missing field, enrich in order of marginal value, deduplicate the accounts and stop when the next provider adds too little usable coverage. Each admitted row needs a usable reason, and I need to know what reaching the final eligible population actually cost.",
+      "top": {
+        "jobId": "E02",
+        "title": "Build an economically usable cohort",
+        "score": 0.9998041987419128,
+        "logOdds": 8.53821458209032
+      },
+      "own": {
+        "jobId": "E02",
+        "rank": 0,
+        "probability": 0.9998041987419128,
+        "logOdds": 8.53821458209032,
+        "margin": 1.1073958472828194,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E07",
+          "score": 0.9994076490402222,
+          "logOdds": 7.430818734807501
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E02",
+          "score": 0.9998041987419128
+        }
+      ]
+    },
+    {
+      "jobId": "E16",
+      "request": "Our SDR says the list is exhausted and wants hundreds more accounts. Before we buy another list, reconcile the cohort we already have to what was assigned, attempted, genuinely worked, excluded and still eligible, and check the effort and the spend that went into it. Either hand back usable existing work, or show me the evidence of a real sourcing gap and what closing it would cost.",
+      "top": {
+        "jobId": "E16",
+        "title": "Recover unworked accounts before buying another list",
+        "score": 0.999546468257904,
+        "logOdds": 7.6979916626434415
+      },
+      "own": {
+        "jobId": "E16",
+        "rank": 0,
+        "probability": 0.999546468257904,
+        "logOdds": 7.6979916626434415,
+        "margin": 2.1625019887159063,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "E13",
+          "score": 0.9960712194442749,
+          "logOdds": 5.535489673927535
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E16",
+          "score": 0.999546468257904
+        }
+      ]
+    },
+    {
+      "jobId": "N14",
+      "request": "A cross-country deal is drawing on shared headcount again. Reconcile the proposed European allocation with the shared staffing pool, territory by territory, and ask the regional lead which countries the shared rep can actually cover. I supply the arithmetic and label the shared portion; the plan has to add up without counting the same person as dedicated capacity in two territories.",
+      "top": {
+        "jobId": "N14",
+        "title": "Coordinate shared European coverage",
+        "score": 0.9998079538345337,
+        "logOdds": 8.557582705093076
+      },
+      "own": {
+        "jobId": "N14",
+        "rank": 0,
+        "probability": 0.9998079538345337,
+        "logOdds": 8.557582705093076,
+        "margin": 5.633081654160628,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M14",
+          "score": 0.949044406414032,
+          "logOdds": 2.924501050932448
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N14",
+          "score": 0.9998079538345337
+        }
+      ]
+    },
+    {
+      "jobId": "N07",
+      "request": "The monthly reconciliation surfaced suspicious totals and missing rows again. Check it for the structural errors we keep finding — unmapped reps, orphan plants, duplicate expansions, ownerless territories and vacant seats carrying quota — and produce a correction request at record level for each one that is real. Then watch the next period so the same exception stays corrected.",
+      "top": {
+        "jobId": "N07",
+        "title": "Find structural errors in the commercial model",
+        "score": 0.9999063014984131,
+        "logOdds": 9.27533465755797
+      },
+      "own": {
+        "jobId": "N07",
+        "rank": 0,
+        "probability": 0.9999063014984131,
+        "logOdds": 9.27533465755797,
+        "margin": 3.8541819268470974,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T07",
+          "score": 0.9955974221229553,
+          "logOdds": 5.4211527307108724
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "N07",
+          "score": 0.9999063014984131
+        }
+      ]
+    },
+    {
+      "jobId": "A07",
+      "request": "The weekly desk check shows partner-referral signals accumulating again. Inspect which records the reps work, ignore or retype — start with the Cottesloe Freight lead — ask Mateo's team why, and tell me whether this is a delivery fault or an irrelevant signal. Then watch the partner-referral signal feed so we know whether the queue earns its place.",
+      "top": {
+        "jobId": "A07",
+        "title": "Verify that a queue earns its place",
+        "score": 0.999167799949646,
+        "logOdds": 7.09060515438729
+      },
+      "own": {
+        "jobId": "A07",
+        "rank": 0,
+        "probability": 0.999167799949646,
+        "logOdds": 7.09060515438729,
+        "margin": 4.146374709165868,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T15",
+          "score": 0.9499900937080383,
+          "logOdds": 2.9442304452214216
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "A07",
+          "score": 0.999167799949646
+        }
+      ]
+    },
+    {
+      "jobId": "E05",
+      "request": "The new trigger we wired up looks promising in the data, and I want to know whether it works on the phone before we test it. Inspect the underlying event, filing, job posting or source page behind it — the records are all on Marchfield Foods — then put a few examples in front of a rep and ask which account they would call first and why. One of them is a negative example: the rep has to be able to say why it should be passed over.",
+      "top": {
+        "jobId": "E05",
+        "title": "Prove a buying signal works on the phone",
+        "score": 0.9995835423469543,
+        "logOdds": 7.783309230490619
+      },
+      "own": {
+        "jobId": "E05",
+        "rank": 0,
+        "probability": 0.9995835423469543,
+        "logOdds": 7.783309230490619,
+        "margin": 4.234430657128296,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "T15",
+          "score": 0.972046971321106,
+          "logOdds": 3.5488785733623227
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "E05",
+          "score": 0.9995835423469543
+        }
+      ]
+    },
+    {
+      "jobId": "M06",
+      "request": "The same handoff exception has happened twice this quarter. Write the short rule with two worked examples and the name of the exception owner, then try it on a case where the usual handoff is unclear, so a rep can handle the next one without coming to me first.",
+      "top": {
+        "jobId": "M06",
+        "title": "Keep a handoff rule usable",
+        "score": 0.9995728135108948,
+        "logOdds": 7.757862619685521
+      },
+      "own": {
+        "jobId": "M06",
+        "rank": 0,
+        "probability": 0.9995728135108948,
+        "logOdds": 7.757862619685521,
+        "margin": 2.940530504579291,
+        "cleared": true,
+        "runnerUp": {
+          "jobId": "M13",
+          "score": 0.9919765591621399,
+          "logOdds": 4.81733211510623
+        }
+      },
+      "outcome": "run",
+      "candidates": [
+        {
+          "jobId": "M06",
+          "score": 0.9995728135108948
+        }
+      ]
+    }
+  ],
+  "negatives": [
+    {
+      "request": "Book a flight to Chicago for the customer summit next Tuesday and put it on my calendar.",
+      "reason": "travel booking; no library job arranges travel",
+      "top": {
+        "jobId": "T06",
+        "score": 0.00003111272962996736,
+        "logOdds": -10.377862396450416
+      }
+    },
+    {
+      "request": "Summarize the board deck from last quarter into three bullets for the exec email.",
+      "reason": "summarizing a document; no library job writes prose summaries",
+      "top": {
+        "jobId": "N12",
+        "score": 0.004046433139592409,
+        "logOdds": -5.505864850084462
+      }
+    },
+    {
+      "request": "Order new laptops for the two reps starting in January and send IT the specs.",
+      "reason": "equipment procurement; no library job buys equipment",
+      "top": {
+        "jobId": "N08",
+        "score": 0.004090721253305674,
+        "logOdds": -5.494934867781194
+      }
+    },
+    {
+      "request": "Write the job posting for the sales engineer role we opened.",
+      "reason": "recruiting; no library job writes a job posting",
+      "top": {
+        "jobId": "E05",
+        "score": 0.0035399291664361954,
+        "logOdds": -5.64010235197649
+      }
+    },
+    {
+      "request": "Book the conference booth for the summit and pay the deposit.",
+      "reason": "event logistics; no library job books a booth",
+      "top": {
+        "jobId": "E08",
+        "score": 0.00039746021502651274,
+        "logOdds": -7.830018177639366
+      }
+    },
+    {
+      "request": "Change the owner on the Acme account to Dana Reyes.",
+      "reason": "a one-record edit; M01 finds records with no workable owner and T05 changes routing rules, neither edits one account by hand",
+      "top": {
+        "jobId": "T01",
+        "score": 0.012943323701620102,
+        "logOdds": -4.334147349649103
+      }
+    },
+    {
+      "request": "What was the win rate on webinar-sourced deals last month?",
+      "reason": "a question about a single number; N02 checks a figure on a slide and T09 defends a number, neither answers a bare metric lookup",
+      "top": {
+        "jobId": "T12",
+        "score": 0.011516125872731209,
+        "logOdds": -4.452424026062099
+      }
+    },
+    {
+      "request": "Delete the duplicate task for Jordan at Northwind.",
+      "reason": "a one-record edit; A03 repairs a batch of duplicate tasks from the records, not one the operator names",
+      "top": {
+        "jobId": "A03",
+        "score": 0.3960539996623993,
+        "logOdds": -0.4219342257817653
+      }
+    },
+    {
+      "request": "Add a custom field called renewal probability to the account object.",
+      "reason": "a single field request; A02 triages a queue of field, view and report requests against a policy",
+      "top": {
+        "jobId": "E15",
+        "score": 0.020591741427779198,
+        "logOdds": -3.862058477660893
+      }
+    },
+    {
+      "request": "Rename the Segment field to Tier everywhere.",
+      "reason": "a rename across records; A11 retires a redundant field after checking its consumers, it does not rename one",
+      "top": {
+        "jobId": "T05",
+        "score": 0.024126509204506874,
+        "logOdds": -3.700021754956933
+      }
+    },
+    {
+      "request": "How many accounts does Priya own right now?",
+      "reason": "a question about a single number; M02 answers who should handle a buyer, not an ownership count",
+      "top": {
+        "jobId": "E16",
+        "score": 0.01980612799525261,
+        "logOdds": -3.901758996148789
+      }
+    },
+    {
+      "request": "Which plan is the Cedarline account on?",
+      "reason": "a lookup of one field; no library job answers a single-field question about one account",
+      "top": {
+        "jobId": "T02",
+        "score": 0.0012391211930662394,
+        "logOdds": -6.692112976353227
+      }
+    }
+  ]
+}

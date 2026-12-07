@@ -1,0 +1,2 @@
+Coverage pipeline as of 2026-10-31: 120,000.
+Definition: open pipeline plus closed-won this quarter.

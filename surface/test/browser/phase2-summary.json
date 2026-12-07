@@ -1,0 +1,575 @@
+{
+ "T05": {
+  "end": {
+   "outcome": "Done. All 5 criteria are met.",
+   "state": "Done \u00b7 5 of 5 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "T05.s3",
+    "subject": "the first live week",
+    "by": "operator",
+    "criterion": "T05.c2",
+    "values": [
+     {
+      "field": "whether reps received the expected work",
+      "value": "Yes \u2014 the first live week shows reps receiving the expected work.",
+      "receipts": []
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 80,
+   "byKind": {
+    "transition": 57,
+    "waapi": 23
+   },
+   "violations": []
+  },
+  "criteriaShown": 5,
+  "gate": {
+   "writes": [
+    {
+     "place": "account acct-03274 ownerUserId",
+     "text": "acct-03274 account.ownerUserId: user-00049 \u2192 null"
+    },
+    {
+     "place": "account acct-03275 ownerUserId",
+     "text": "acct-03275 account.ownerUserId: user-00042 \u2192 user-00049"
+    },
+    {
+     "place": "routing-rule rule-00012 condition",
+     "text": "rule-00012 routing-rule.condition: A plant account under Thornwick Holdings is routed by the parent's billing location. \u2192 parentId is acct-03273 and region is emea"
+    }
+   ],
+   "controls": {
+    "count": "2",
+    "rows": [
+     "account acct-03277 ownerUserId",
+     "account acct-03276 ownerUserId"
+    ]
+   },
+   "replay": "Replayed 3 records on the copy. Every write reads its new value (3 of 3); every control keeps its value (2 of 2); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Move 2 account(s) under \"Plant routing by billing location\" and set its condition to \"parentId is acct-03273 and region is emea\"..  The way back \u2014 each place returns to the value it held:  acct-03274 account.ownerUserId: null \u2190 user-00049 acct-03275 account.ownerUserId: user-00049 \u2190 user-00042 rule-00012 routing-rule.condition: parentId is acct-03273 and region is emea \u2190 A plant account under Thornwick Holdings is routed by the parent's billing location.  The way back is the inverse write set: every write undone at its own place.  exact action gate-T05.s1 \u00b7 sha256:7f839bdf6d832b2f\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "3",
+    "text": "The way back \u2014 each place returns to the value it held:  acct-03274 account.ownerUserId: null \u2190 user-00049 acct-03275 account.ownerUserId: user-00049 \u2190 user-00042 rule-00012 routing-rule.condition: parentId is acct-03273 and region is emea \u2190 A plant account under Thornwick Holdings is routed by the parent's billing location."
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A05": {
+  "end": {
+   "outcome": "Done. All 7 criteria are met.",
+   "state": "Done \u00b7 7 of 7 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 91,
+   "byKind": {
+    "transition": 63,
+    "waapi": 28
+   },
+   "violations": []
+  },
+  "criteriaShown": 7,
+  "gate": {
+   "writes": [
+    {
+     "place": "account acct-03278 implementation",
+     "text": "acct-03278 account.implementation: not-started \u2192 in-progress"
+    }
+   ],
+   "controls": {
+    "count": "1",
+    "rows": [
+     "account acct-03278 ownerUserId"
+    ]
+   },
+   "replay": "Replayed 1 records on the copy. Every write reads its new value (1 of 1); every control keeps its value (1 of 1); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Apply 1 of the dry run's 3 write(s); 2 exception(s); dependent users: CS, Data Engineering..  The way back \u2014 each place returns to the value it held:  acct-03278 account.implementation: in-progress \u2190 not-started  The way back is the inverse write set: every write undone at its own place.  exact action gate-A05.s1 \u00b7 sha256:0805b0097d8371a6\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "1",
+    "text": "The way back \u2014 each place returns to the value it held:  acct-03278 account.implementation: in-progress \u2190 not-started"
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A15": {
+  "end": {
+   "outcome": "Done. All 4 criteria are met.",
+   "state": "Done \u00b7 4 of 4 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 54,
+   "byKind": {
+    "transition": 36,
+    "waapi": 18
+   },
+   "violations": []
+  },
+  "criteriaShown": 4,
+  "gate": {
+   "writes": [
+    {
+     "place": "product-event pe-00001 attributedAccountId",
+     "text": "pe-00001 product-event.attributedAccountId: acct-03281 \u2192 acct-03282"
+    },
+    {
+     "place": "product-event pe-00001 site",
+     "text": "pe-00001 product-event.site: Toledo \u2192 Grenoble"
+    },
+    {
+     "place": "product-event pe-00001 queue",
+     "text": "pe-00001 product-event.queue: north-america-inbound \u2192 emea-inbound"
+    }
+   ],
+   "controls": {
+    "count": "2",
+    "rows": [
+     "product-event pe-00002 site",
+     "product-event pe-00001 occurredAt"
+    ]
+   },
+   "replay": "Replayed 1 records on the copy. Every write reads its new value (3 of 3); every control keeps its value (2 of 2); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Attribute evt-90001 to Brackenhill Grenoble Plant (Grenoble, emea-inbound) instead of Brackenhill Precision..  The way back \u2014 each place returns to the value it held:  pe-00001 product-event.attributedAccountId: acct-03282 \u2190 acct-03281 pe-00001 product-event.site: Grenoble \u2190 Toledo pe-00001 product-event.queue: emea-inbound \u2190 north-america-inbound  The way back is the inverse write set: every write undone at its own place.  exact action gate-A15.s2 \u00b7 sha256:4fc7406b81c42538\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "3",
+    "text": "The way back \u2014 each place returns to the value it held:  pe-00001 product-event.attributedAccountId: acct-03282 \u2190 acct-03281 pe-00001 product-event.site: Grenoble \u2190 Toledo pe-00001 product-event.queue: emea-inbound \u2190 north-america-inbound"
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A11": {
+  "end": {
+   "outcome": "Done. All 5 criteria are met.",
+   "state": "Done \u00b7 5 of 5 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "A11.s3",
+    "subject": "the downstream reports",
+    "by": "code",
+    "criterion": "A11.c2",
+    "values": [
+     {
+      "field": "continue to work",
+      "value": "Yes \u2014 all 2 consumer(s) now read lifecycleStatus, and the retired field is read-only.",
+      "receipts": [
+       "crm-sandbox\u2502fc-00002\u2502field\u2502",
+       "crm-sandbox\u2502fc-00003\u2502field\u2502",
+       "crm-sandbox\u2502fmd-00001\u2502readOnly\u2502"
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 61,
+   "byKind": {
+    "transition": 41,
+    "waapi": 20
+   },
+   "violations": []
+  },
+  "criteriaShown": 5,
+  "gate": {
+   "writes": [
+    {
+     "place": "field-consumer fc-00002 field",
+     "text": "fc-00002 field-consumer.field: status \u2192 lifecycleStatus"
+    },
+    {
+     "place": "field-consumer fc-00003 field",
+     "text": "fc-00003 field-consumer.field: status \u2192 lifecycleStatus"
+    },
+    {
+     "place": "field-metadata fmd-00001 readOnly",
+     "text": "fmd-00001 field-metadata.readOnly: false \u2192 true"
+    }
+   ],
+   "controls": {
+    "count": "2",
+    "rows": [
+     "field-consumer fc-00004 field",
+     "field-metadata fmd-00002 readOnly"
+    ]
+   },
+   "replay": "Replayed 3 records on the copy. Every write reads its new value (3 of 3); every control keeps its value (2 of 2); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Move 2 consumer(s) from account.status to lifecycleStatus, and make status read-only..  The way back \u2014 each place returns to the value it held:  fc-00002 field-consumer.field: lifecycleStatus \u2190 status fc-00003 field-consumer.field: lifecycleStatus \u2190 status fmd-00001 field-metadata.readOnly: true \u2190 false  The way back is the inverse write set: every write undone at its own place.  exact action gate-A11.s2 \u00b7 sha256:d48f79e2ccdf6da5\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "3",
+    "text": "The way back \u2014 each place returns to the value it held:  fc-00002 field-consumer.field: lifecycleStatus \u2190 status fc-00003 field-consumer.field: lifecycleStatus \u2190 status fmd-00001 field-metadata.readOnly: true \u2190 false"
+   }
+  },
+  "readback": {
+   "text": "Read back from crm-sandbox/tenant-a: 3 of 3 writes hold their new value; 2 of 2 controls keep their value; the change log shows nothing outside the write set.",
+   "places": "",
+   "attr": "clean",
+   "writes": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "T05-declined": {
+  "end": {
+   "outcome": "The operator declined; nothing was written.",
+   "state": "The operator declined; nothing was written",
+   "stateTone": "stopped",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "stopped",
+  "motion": {
+   "reduced": false,
+   "total": 46,
+   "byKind": {
+    "transition": 27,
+    "waapi": 19
+   },
+   "violations": []
+  },
+  "criteriaShown": 0,
+  "gate": {
+   "writes": [
+    {
+     "place": "account acct-03274 ownerUserId",
+     "text": "acct-03274 account.ownerUserId: user-00049 \u2192 null"
+    },
+    {
+     "place": "account acct-03275 ownerUserId",
+     "text": "acct-03275 account.ownerUserId: user-00042 \u2192 user-00049"
+    },
+    {
+     "place": "routing-rule rule-00012 condition",
+     "text": "rule-00012 routing-rule.condition: A plant account under Thornwick Holdings is routed by the parent's billing location. \u2192 parentId is acct-03273 and region is emea"
+    }
+   ],
+   "controls": {
+    "count": "2",
+    "rows": [
+     "account acct-03277 ownerUserId",
+     "account acct-03276 ownerUserId"
+    ]
+   },
+   "replay": "Replayed 3 records on the copy. Every write reads its new value (3 of 3); every control keeps its value (2 of 2); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Move 2 account(s) under \"Plant routing by billing location\" and set its condition to \"parentId is acct-03273 and region is emea\"..  The way back \u2014 each place returns to the value it held:  acct-03274 account.ownerUserId: null \u2190 user-00049 acct-03275 account.ownerUserId: user-00049 \u2190 user-00042 rule-00012 routing-rule.condition: parentId is acct-03273 and region is emea \u2190 A plant account under Thornwick Holdings is routed by the parent's billing location.  The way back is the inverse write set: every write undone at its own place.  exact action gate-T05.s1 \u00b7 sha256:7f839bdf6d832b2f\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "3",
+    "text": "The way back \u2014 each place returns to the value it held:  acct-03274 account.ownerUserId: null \u2190 user-00049 acct-03275 account.ownerUserId: user-00049 \u2190 user-00042 rule-00012 routing-rule.condition: parentId is acct-03273 and region is emea \u2190 A plant account under Thornwick Holdings is routed by the parent's billing location."
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A05-declined": {
+  "end": {
+   "outcome": "The operator declined; nothing was written.",
+   "state": "The operator declined; nothing was written",
+   "stateTone": "stopped",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "stopped",
+  "motion": {
+   "reduced": false,
+   "total": 43,
+   "byKind": {
+    "transition": 22,
+    "waapi": 21
+   },
+   "violations": []
+  },
+  "criteriaShown": 0,
+  "gate": {
+   "writes": [
+    {
+     "place": "account acct-03278 implementation",
+     "text": "acct-03278 account.implementation: not-started \u2192 in-progress"
+    }
+   ],
+   "controls": {
+    "count": "1",
+    "rows": [
+     "account acct-03278 ownerUserId"
+    ]
+   },
+   "replay": "Replayed 1 records on the copy. Every write reads its new value (1 of 1); every control keeps its value (1 of 1); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Apply 1 of the dry run's 3 write(s); 2 exception(s); dependent users: CS, Data Engineering..  The way back \u2014 each place returns to the value it held:  acct-03278 account.implementation: in-progress \u2190 not-started  The way back is the inverse write set: every write undone at its own place.  exact action gate-A05.s1 \u00b7 sha256:0805b0097d8371a6\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "1",
+    "text": "The way back \u2014 each place returns to the value it held:  acct-03278 account.implementation: in-progress \u2190 not-started"
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A15-declined": {
+  "end": {
+   "outcome": "The operator declined; nothing was written.",
+   "state": "The operator declined; nothing was written",
+   "stateTone": "stopped",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "stopped",
+  "motion": {
+   "reduced": false,
+   "total": 40,
+   "byKind": {
+    "transition": 22,
+    "waapi": 18
+   },
+   "violations": []
+  },
+  "criteriaShown": 0,
+  "gate": {
+   "writes": [
+    {
+     "place": "product-event pe-00001 attributedAccountId",
+     "text": "pe-00001 product-event.attributedAccountId: acct-03281 \u2192 acct-03282"
+    },
+    {
+     "place": "product-event pe-00001 site",
+     "text": "pe-00001 product-event.site: Toledo \u2192 Grenoble"
+    },
+    {
+     "place": "product-event pe-00001 queue",
+     "text": "pe-00001 product-event.queue: north-america-inbound \u2192 emea-inbound"
+    }
+   ],
+   "controls": {
+    "count": "2",
+    "rows": [
+     "product-event pe-00002 site",
+     "product-event pe-00001 occurredAt"
+    ]
+   },
+   "replay": "Replayed 1 records on the copy. Every write reads its new value (3 of 3); every control keeps its value (2 of 2); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Attribute evt-90001 to Brackenhill Grenoble Plant (Grenoble, emea-inbound) instead of Brackenhill Precision..  The way back \u2014 each place returns to the value it held:  pe-00001 product-event.attributedAccountId: acct-03282 \u2190 acct-03281 pe-00001 product-event.site: Grenoble \u2190 Toledo pe-00001 product-event.queue: emea-inbound \u2190 north-america-inbound  The way back is the inverse write set: every write undone at its own place.  exact action gate-A15.s2 \u00b7 sha256:4fc7406b81c42538\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "3",
+    "text": "The way back \u2014 each place returns to the value it held:  pe-00001 product-event.attributedAccountId: acct-03282 \u2190 acct-03281 pe-00001 product-event.site: Grenoble \u2190 Toledo pe-00001 product-event.queue: emea-inbound \u2190 north-america-inbound"
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A11-declined": {
+  "end": {
+   "outcome": "The operator declined; nothing was written.",
+   "state": "The operator declined; nothing was written",
+   "stateTone": "stopped",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "stopped",
+  "motion": {
+   "reduced": false,
+   "total": 40,
+   "byKind": {
+    "transition": 22,
+    "waapi": 18
+   },
+   "violations": []
+  },
+  "criteriaShown": 0,
+  "gate": {
+   "writes": [
+    {
+     "place": "field-consumer fc-00002 field",
+     "text": "fc-00002 field-consumer.field: status \u2192 lifecycleStatus"
+    },
+    {
+     "place": "field-consumer fc-00003 field",
+     "text": "fc-00003 field-consumer.field: status \u2192 lifecycleStatus"
+    },
+    {
+     "place": "field-metadata fmd-00001 readOnly",
+     "text": "fmd-00001 field-metadata.readOnly: false \u2192 true"
+    }
+   ],
+   "controls": {
+    "count": "2",
+    "rows": [
+     "field-consumer fc-00004 field",
+     "field-metadata fmd-00002 readOnly"
+    ]
+   },
+   "replay": "Replayed 3 records on the copy. Every write reads its new value (3 of 3); every control keeps its value (2 of 2); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Move 2 consumer(s) from account.status to lifecycleStatus, and make status read-only..  The way back \u2014 each place returns to the value it held:  fc-00002 field-consumer.field: lifecycleStatus \u2190 status fc-00003 field-consumer.field: lifecycleStatus \u2190 status fmd-00001 field-metadata.readOnly: true \u2190 false  The way back is the inverse write set: every write undone at its own place.  exact action gate-A11.s2 \u00b7 sha256:d48f79e2ccdf6da5\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "3",
+    "text": "The way back \u2014 each place returns to the value it held:  fc-00002 field-consumer.field: lifecycleStatus \u2190 status fc-00003 field-consumer.field: lifecycleStatus \u2190 status fmd-00001 field-metadata.readOnly: true \u2190 false"
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A05@reduced": {
+  "end": {
+   "outcome": "Done. All 7 criteria are met.",
+   "state": "Done \u00b7 7 of 7 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [],
+  "expect": "done",
+  "motion": {
+   "reduced": true,
+   "total": 52,
+   "byKind": {
+    "transition": 48,
+    "waapi": 4
+   },
+   "violations": []
+  },
+  "criteriaShown": 7,
+  "gate": {
+   "writes": [
+    {
+     "place": "account acct-03278 implementation",
+     "text": "acct-03278 account.implementation: not-started \u2192 in-progress"
+    }
+   ],
+   "controls": {
+    "count": "1",
+    "rows": [
+     "account acct-03278 ownerUserId"
+    ]
+   },
+   "replay": "Replayed 1 records on the copy. Every write reads its new value (1 of 1); every control keeps its value (1 of 1); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Apply 1 of the dry run's 3 write(s); 2 exception(s); dependent users: CS, Data Engineering..  The way back \u2014 each place returns to the value it held:  acct-03278 account.implementation: in-progress \u2190 not-started  The way back is the inverse write set: every write undone at its own place.  exact action gate-A05.s1 \u00b7 sha256:0805b0097d8371a6\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "1",
+    "text": "The way back \u2014 each place returns to the value it held:  acct-03278 account.implementation: in-progress \u2190 not-started"
+   }
+  },
+  "readback": {},
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ },
+ "A11@phone": {
+  "end": {
+   "outcome": "Done. All 5 criteria are met.",
+   "state": "Done \u00b7 5 of 5 criteria met",
+   "stateTone": "done",
+   "errorCards": []
+  },
+  "recorded": [
+   {
+    "stage": "A11.s3",
+    "subject": "the downstream reports",
+    "by": "code",
+    "criterion": "A11.c2",
+    "values": [
+     {
+      "field": "continue to work",
+      "value": "Yes \u2014 all 2 consumer(s) now read lifecycleStatus, and the retired field is read-only.",
+      "receipts": [
+       "crm-sandbox\u2502fc-00002\u2502field\u2502",
+       "crm-sandbox\u2502fc-00003\u2502field\u2502",
+       "crm-sandbox\u2502fmd-00001\u2502readOnly\u2502"
+      ]
+     }
+    ]
+   }
+  ],
+  "expect": "done",
+  "motion": {
+   "reduced": false,
+   "total": 61,
+   "byKind": {
+    "transition": 41,
+    "waapi": 20
+   },
+   "violations": []
+  },
+  "criteriaShown": 5,
+  "gate": {
+   "writes": [
+    {
+     "place": "field-consumer fc-00002 field",
+     "text": "fc-00002 field-consumer.field: status \u2192 lifecycleStatus"
+    },
+    {
+     "place": "field-consumer fc-00003 field",
+     "text": "fc-00003 field-consumer.field: status \u2192 lifecycleStatus"
+    },
+    {
+     "place": "field-metadata fmd-00001 readOnly",
+     "text": "fmd-00001 field-metadata.readOnly: false \u2192 true"
+    }
+   ],
+   "controls": {
+    "count": "2",
+    "rows": [
+     "field-consumer fc-00004 field",
+     "field-metadata fmd-00002 readOnly"
+    ]
+   },
+   "replay": "Replayed 3 records on the copy. Every write reads its new value (3 of 3); every control keeps its value (2 of 2); nothing outside the write set changed.",
+   "gate": "Apply this in crm-sandbox/tenant-a? Move 2 consumer(s) from account.status to lifecycleStatus, and make status read-only..  The way back \u2014 each place returns to the value it held:  fc-00002 field-consumer.field: lifecycleStatus \u2190 status fc-00003 field-consumer.field: lifecycleStatus \u2190 status fmd-00001 field-metadata.readOnly: true \u2190 false  The way back is the inverse write set: every write undone at its own place.  exact action gate-A11.s2 \u00b7 sha256:d48f79e2ccdf6da5\u2026  Approve in sandbox Not now",
+   "wayback": {
+    "places": "3",
+    "text": "The way back \u2014 each place returns to the value it held:  fc-00002 field-consumer.field: lifecycleStatus \u2190 status fc-00003 field-consumer.field: lifecycleStatus \u2190 status fmd-00001 field-metadata.readOnly: true \u2190 false"
+   }
+  },
+  "readback": {
+   "text": "Read back from crm-sandbox/tenant-a: 3 of 3 writes hold their new value; 2 of 2 controls keep their value; the change log shows nothing outside the write set.",
+   "places": "",
+   "attr": "clean",
+   "writes": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "foreignRequests": [],
+  "overflow": 0
+ }
+}

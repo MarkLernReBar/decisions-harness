@@ -1,0 +1,153 @@
+[
+  {
+    "jobId": "A12",
+    "request": "The monthly enrichment review is due and the match rate dropped. Compare the volumes, the source coverage, the match samples and the contract usage, and inspect the false matches such as two units sharing one domain.",
+    "material": [
+      {
+        "id": "A12-material-usage",
+        "title": "enrichment-usage-q4.csv",
+        "text": "cohort,provider,period\nq4-inbound,clearbit,Oct\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "A12.c1"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "N11",
+    "request": "Planning starts and last year's new hires did not reach plan. Compare the prior cohorts by tenure and segment mix, test the ramp curve against the actuals, and write the assumption where a leader can challenge it.",
+    "material": [
+      {
+        "id": "N11-material-plan",
+        "title": "ramp-assumption-plan.csv",
+        "text": "cohort,segment,quota\n2025 H2 mid-market cohort,mid-market,100\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "N11.c1"
+      ],
+      "fields": {},
+      "scenario": {
+        "stepId": "quota",
+        "scenario": 80
+      }
+    },
+    "change": {
+      "stepId": "quota",
+      "scenario": 80
+    },
+    "shape": "plan"
+  },
+  {
+    "jobId": "T12",
+    "request": "A leader asks whether to split the enterprise segment or put coverage into APAC. Compare the pipeline, cycle time, coverage, usage and win rates, size each option, and identify which assumption could reverse the choice.",
+    "material": [
+      {
+        "id": "T12-material-options",
+        "title": "option-sizing-q1.csv",
+        "text": "option,pipeline,demand,cycleDays,coverage,usage,winRate\nenterprise-split,80,120,95,6,0.72,0.25\napac-coverage,40,40,60,4,0.83,0.5\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "T12.c2"
+      ],
+      "fields": {},
+      "scenario": {
+        "stepId": "demand-enterprise-split-q1",
+        "scenario": 100
+      }
+    },
+    "change": {
+      "stepId": "demand-enterprise-split-q1",
+      "scenario": 100
+    },
+    "shape": "plan"
+  },
+  {
+    "jobId": "E13",
+    "request": "An enrichment bill spiked and the monthly cleanup uncovered stale tables. Attribute each provider's usage, compare the spend with the accounts that can still use it after exclusions, identify the refreshes nothing has read and the providers adding little coverage, and stop paying for enrichment that earns nothing so the next budget conversation uses the cost per usable account.",
+    "material": [
+      {
+        "id": "E13-material-usage",
+        "title": "enrichment-spend-q3.csv",
+        "text": "cohort,provider,period\nq3-growth,apollo,Sep\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "T04",
+    "request": "Marketing questions the campaign spend and Sales disputes the contribution. Join the campaign membership to the actual opportunities, inspect the deals and calls for prior relationships, customer registrations and missing or defaulted source fields, and give the lead a figure they can defend.",
+    "material": [
+      {
+        "id": "T04-material-members",
+        "title": "campaign-members.csv",
+        "text": "campaign,account,reason\nspring-webinar,acct-03333,Registered for the spring webinar\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "T04.c3"
+      ],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "T13",
+    "request": "The quarter boundary produced two competing coverage measures. Compare both definitions with a sample of closed deals and the mapping into financial reporting, and identify exactly where the populations diverge.",
+    "material": [
+      {
+        "id": "T13-material-definition",
+        "title": "signed-coverage-definition.md",
+        "text": "Signed coverage definition (Finance, 2026-10-31): a closed-won deal amount is counted in the period Finance recognises the invoice.\n"
+      },
+      {
+        "id": "T13-material-sample",
+        "title": "closed-deals-sample.csv",
+        "text": "deal,period\nLarkspur Press renewal,Oct\nOchre Foundry expansion,Oct\nWexford Controls upgrade,Oct\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "change": null,
+    "shape": "measure"
+  },
+  {
+    "jobId": "N12",
+    "request": "The quarterly review needs a common pre-read. Bring together the Sales commitments, the CS implementation status and Finance's revenue view, expose the differences and separate the pending decisions from the settled figures.",
+    "material": [
+      {
+        "id": "N12-material-pre-read",
+        "title": "qbr-pre-read.csv",
+        "text": "deal,period\nHarborline press rebuild,Q4\nIronvale line two,Q4\nKestrel controls retrofit,Q4\nMillbrook conveyor upgrade,Q4\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {
+        "N12.c2": {
+          "the resulting decisions": "Approved the coverage change and deferred the enterprise split.",
+          "who decided": "The CRO, with the head of GTM Operations."
+        }
+      }
+    },
+    "change": null,
+    "shape": "measure"
+  }
+]

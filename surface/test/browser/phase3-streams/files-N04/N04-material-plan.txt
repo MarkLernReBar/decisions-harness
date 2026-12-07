@@ -1,0 +1,2 @@
+seat,rep,quota,startsAt
+seat-00001,Dana Ortiz,100,2026-01-01

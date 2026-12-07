@@ -1,0 +1,3 @@
+region,capacity,demand
+north-america,60,80
+emea,30,70

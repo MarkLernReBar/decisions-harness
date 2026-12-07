@@ -1,0 +1,1471 @@
+{
+ "scenarios": [
+  {
+   "jobId": "T02",
+   "persona": "Tess",
+   "request": "Priya is loading her Q3 plant-maintenance webinar follow-up into the inbound sequence tomorrow morning. Screen the attached list before she loads it: match every company against customers, open implementations, open opportunities, do-not-contact flags and touches in the last 30 days. Tell me which rows to withhold, which to hold, which to reassign, and which you could not check. Leave a reason and the records for each one.",
+   "material": [
+    {
+     "id": "T02-material-list",
+     "title": "Q3 webinar follow-up list (20 rows)",
+     "kind": "file",
+     "text": "company,domain,city\nCedarline Fabrication,cedarlinefab.com,Toledo\nMeridianvale Works,meridianvaleworks.com,Toledo\nIronbrook Holdings,ironbrookholdings.com,Green Bay\nVantagepoint Precision,vantagepointprecision.com,Wichita\nSablerock Components,sablerockcomponents.com,Hamilton\nKestrelton Tooling,kestreltontooling.com,Monterrey\nNorthgrove Machine,northgrovemachine.com,Toledo\nGraniteridge Systems,,Wichita\nPioneerfield Metals,pioneerfieldmetals.com,Green Bay\nStonebrook Fabrication,stonebrookfabrication.com,Toledo\nHarborline Works,harborlineworks.com,Hamilton\nAnvilcrest Industries,anvilcrestindustries.com,Monterrey\nBellcrest Tooling,bellcresttooling.com,Wichita\nIronbrook Works,ironbrookworks.example,Wichita\nCloverfield Alloys,,Green Bay\nNetherford Systems,netherfordsystems.com,Toledo\nAshvale Precision,ashvaleprecision.com,Hamilton\nMosswick Robotics,mosswickrobotics.com,Monterrey\nZenobrook Works,zenobrookworks.com,Wichita\nIngramvale Fabrication,,Green Bay\n"
+    },
+    {
+     "id": "T02-material-message",
+     "title": "Message from Priya Nandakumar",
+     "kind": "message",
+     "text": "Can you screen this before it loads tomorrow? If a company is already a customer or has an open deal, I do not want it in the sequence. Same for anyone we touched this month."
+    }
+   ],
+   "groundTruth": {
+    "shape": "screen",
+    "policy": [
+     "Suppression list or do-not-contact flag → exclude.",
+     "Existing customer → withhold.",
+     "Open implementation → hold.",
+     "Open opportunity → hold.",
+     "Touched in the last 30 days → hold.",
+     "Owner has departed → reassign.",
+     "Identity not resolvable to exactly one account → can't check.",
+     "No check fires → send."
+    ],
+    "candidates": [
+     {
+      "candidateId": "T02-01",
+      "subject": "Cedarline Fabrication",
+      "disposition": "withhold",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Cedarline Fabrication is an existing customer.",
+      "decidingRecordIds": [
+       "acct-03201"
+      ]
+     },
+     {
+      "candidateId": "T02-02",
+      "subject": "Meridianvale Works",
+      "disposition": "can't check",
+      "checks": [
+       "uncertain-name-match",
+       "uncertain-location-match"
+      ],
+      "reason": "Meridianvale Works might be Meridianvale Group, but the domains differ and the names are not identical. Both records list Toledo.",
+      "decidingRecordIds": [
+       "acct-03202"
+      ]
+     },
+     {
+      "candidateId": "T02-03",
+      "subject": "Ironbrook Holdings",
+      "disposition": "withhold",
+      "checks": [
+       "exact-domain-match",
+       "customer",
+       "open-implementation"
+      ],
+      "reason": "Ironbrook Holdings is an existing customer.",
+      "decidingRecordIds": [
+       "acct-03203"
+      ]
+     },
+     {
+      "candidateId": "T02-04",
+      "subject": "Vantagepoint Precision",
+      "disposition": "hold",
+      "checks": [
+       "exact-domain-match",
+       "open-opportunity"
+      ],
+      "reason": "An opportunity for Vantagepoint Precision is still open.",
+      "decidingRecordIds": [
+       "acct-03204",
+       "opp-01140"
+      ]
+     },
+     {
+      "candidateId": "T02-05",
+      "subject": "Sablerock Components",
+      "disposition": "hold",
+      "checks": [
+       "exact-domain-match",
+       "recent-touch"
+      ],
+      "reason": "Sablerock Components was touched in the last 30 days.",
+      "decidingRecordIds": [
+       "acct-03205"
+      ]
+     },
+     {
+      "candidateId": "T02-06",
+      "subject": "Kestrelton Tooling",
+      "disposition": "exclude",
+      "checks": [
+       "exact-domain-match",
+       "do-not-contact"
+      ],
+      "reason": "Kestrelton Tooling carries a do-not-contact flag.",
+      "decidingRecordIds": [
+       "acct-03206"
+      ]
+     },
+     {
+      "candidateId": "T02-07",
+      "subject": "Northgrove Machine",
+      "disposition": "exclude",
+      "checks": [
+       "suppression",
+       "exact-domain-match"
+      ],
+      "reason": "The domain northgrovemachine.com is on the suppression list \"Campaign opt-outs, Q4\".",
+      "decidingRecordIds": [
+       "supp-00003",
+       "acct-03207"
+      ]
+     },
+     {
+      "candidateId": "T02-08",
+      "subject": "Graniteridge Systems",
+      "disposition": "can't check",
+      "checks": [
+       "missing-domain"
+      ],
+      "reason": "The row has no domain and no account name matched, so the check cannot run.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "T02-09",
+      "subject": "Pioneerfield Metals",
+      "disposition": "send",
+      "checks": [
+       "exact-domain-match"
+      ],
+      "reason": "Pioneerfield Metals matches Pioneerfield Metals on the exact domain pioneerfieldmetals.com.",
+      "decidingRecordIds": [
+       "acct-03208"
+      ]
+     },
+     {
+      "candidateId": "T02-10",
+      "subject": "Stonebrook Fabrication",
+      "disposition": "send",
+      "checks": [
+       "exact-domain-match"
+      ],
+      "reason": "Stonebrook Fabrication matches Stonebrook Fabrication on the exact domain stonebrookfabrication.com.",
+      "decidingRecordIds": [
+       "acct-03209"
+      ]
+     },
+     {
+      "candidateId": "T02-11",
+      "subject": "Harborline Works",
+      "disposition": "hold",
+      "checks": [
+       "exact-domain-match",
+       "open-opportunity"
+      ],
+      "reason": "An opportunity for Harborline Works is still open.",
+      "decidingRecordIds": [
+       "acct-03210",
+       "opp-01141"
+      ]
+     },
+     {
+      "candidateId": "T02-12",
+      "subject": "Anvilcrest Industries",
+      "disposition": "reassign",
+      "checks": [
+       "exact-domain-match",
+       "owner-departed"
+      ],
+      "reason": "The owner, Tobias Hagen, has departed and cannot work the row.",
+      "decidingRecordIds": [
+       "acct-03211",
+       "user-00043"
+      ]
+     },
+     {
+      "candidateId": "T02-13",
+      "subject": "Bellcrest Tooling",
+      "disposition": "withhold",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Bellcrest Tooling is an existing customer.",
+      "decidingRecordIds": [
+       "acct-03212"
+      ]
+     },
+     {
+      "candidateId": "T02-14",
+      "subject": "Ironbrook Works",
+      "disposition": "can't check",
+      "checks": [
+       "uncertain-name-match"
+      ],
+      "reason": "Ironbrook Works might be Ironbrook Holdings, but the domains differ and the names are not identical.",
+      "decidingRecordIds": [
+       "acct-03203"
+      ]
+     },
+     {
+      "candidateId": "T02-15",
+      "subject": "Cloverfield Alloys",
+      "disposition": "send",
+      "checks": [
+       "uncertain-name-match"
+      ],
+      "reason": "Cloverfield Alloys resolves to Cloverfield Alloys by name only.",
+      "decidingRecordIds": [
+       "acct-03214"
+      ]
+     },
+     {
+      "candidateId": "T02-16",
+      "subject": "Netherford Systems",
+      "disposition": "send",
+      "checks": [],
+      "reason": "No customer, implementation, opportunity, do-not-contact, recent-touch or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "T02-17",
+      "subject": "Ashvale Precision",
+      "disposition": "withhold",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Ashvale Precision is an existing customer.",
+      "decidingRecordIds": [
+       "acct-03215"
+      ]
+     },
+     {
+      "candidateId": "T02-18",
+      "subject": "Mosswick Robotics",
+      "disposition": "exclude",
+      "checks": [
+       "exact-domain-match",
+       "do-not-contact"
+      ],
+      "reason": "Mosswick Robotics carries a do-not-contact flag.",
+      "decidingRecordIds": [
+       "acct-03216"
+      ]
+     },
+     {
+      "candidateId": "T02-19",
+      "subject": "Zenobrook Works",
+      "disposition": "withhold",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Zenobrook Works is an existing customer.",
+      "decidingRecordIds": [
+       "acct-03217"
+      ]
+     },
+     {
+      "candidateId": "T02-20",
+      "subject": "Ingramvale Fabrication",
+      "disposition": "can't check",
+      "checks": [
+       "ambiguous-name"
+      ],
+      "reason": "Ingramvale Fabrication is the name of 2 accounts and the row has no domain to tell them apart.",
+      "decidingRecordIds": [
+       "acct-03218"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "jobId": "T08",
+   "persona": "Tess",
+   "request": "Owen is on a live call with Dana at Ravenswood Fabrication. She says the group also runs the plants on the list he pasted. Tell him which of these are already customers, which are not, and which we cannot resolve from the records. He needs it before the call ends.",
+   "material": [
+    {
+     "id": "T08-material-list",
+     "title": "Names Dana read out (17)",
+     "kind": "paste",
+     "text": "company,domain\nRavenswood Fabrication,ravenswoodfab.com\nBellhaven Plant,bellhavenplant.com\nPinehurst Manufacturing,\nKestrelford Instruments,kestrelfordinstruments.com\nIronridge Systems,\nTollbrook Fabrication,tollbrookfab.com\nTollbrook Works,\nDunbrook Castings,dunbrookcastings.com\nHalden Robotics,haldenrobotics.com\nWindermere Machine,windermeremachine.com\nCalder Precision,calderprecision.com\nEasthope Precision,easthopeprecision.com\nGrangemoor Holdings,grangemoorholdings.com\nKelbrook Systems,\nMarchmont Works,marchmontworks.com\nRavenswood Group,\nQuartzridge Instruments,quartzridgeinstruments.com\n"
+    },
+    {
+     "id": "T08-material-message",
+     "title": "Slack message from Owen Brennan",
+     "kind": "message",
+     "text": "On the call now. She says these are all part of the group. Any already customers? I have 5 minutes."
+    }
+   ],
+   "groundTruth": {
+    "shape": "screen",
+    "policy": [
+     "A plant whose parent is a customer → customer.",
+     "An account with customer status → customer.",
+     "A name that matches two accounts → can't check.",
+     "A near name that is not an exact match → can't check.",
+     "No domain and no name match → can't check.",
+     "No relationship found after a checked search → not a customer."
+    ],
+    "candidates": [
+     {
+      "candidateId": "T08-01",
+      "subject": "Ravenswood Fabrication",
+      "disposition": "customer",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Ravenswood Fabrication has customer status.",
+      "decidingRecordIds": [
+       "acct-03220"
+      ]
+     },
+     {
+      "candidateId": "T08-02",
+      "subject": "Bellhaven Plant",
+      "disposition": "customer",
+      "checks": [
+       "subsidiary-of-customer",
+       "exact-domain-match"
+      ],
+      "reason": "Bellhaven Plant is a plant of Ravenswood Fabrication, an existing customer.",
+      "decidingRecordIds": [
+       "acct-03220",
+       "acct-03221"
+      ]
+     },
+     {
+      "candidateId": "T08-03",
+      "subject": "Pinehurst Manufacturing",
+      "disposition": "can't check",
+      "checks": [
+       "shared-name"
+      ],
+      "reason": "Pinehurst Manufacturing is the name of 2 accounts, Pinehurst Manufacturing (north-america) and Pinehurst Manufacturing (apac).",
+      "decidingRecordIds": [
+       "acct-03222"
+      ]
+     },
+     {
+      "candidateId": "T08-04",
+      "subject": "Kestrelford Instruments",
+      "disposition": "not-a-customer",
+      "checks": [
+       "checked-nonmatch"
+      ],
+      "reason": "A search on kestrelfordinstruments.com and on the name found no account.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "T08-05",
+      "subject": "Ironridge Systems",
+      "disposition": "can't check",
+      "checks": [
+       "missing-domain"
+      ],
+      "reason": "The name has no domain and matches no account, so the check cannot run.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "T08-06",
+      "subject": "Tollbrook Fabrication",
+      "disposition": "customer",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Tollbrook Fabrication has customer status.",
+      "decidingRecordIds": [
+       "acct-03224"
+      ]
+     },
+     {
+      "candidateId": "T08-07",
+      "subject": "Tollbrook Works",
+      "disposition": "can't check",
+      "checks": [
+       "uncertain-name-match"
+      ],
+      "reason": "Tollbrook Works might be Tollbrook Fabrication, but the names are not identical.",
+      "decidingRecordIds": [
+       "acct-03224"
+      ]
+     },
+     {
+      "candidateId": "T08-08",
+      "subject": "Dunbrook Castings",
+      "disposition": "customer",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Dunbrook Castings has customer status.",
+      "decidingRecordIds": [
+       "acct-03225"
+      ]
+     },
+     {
+      "candidateId": "T08-09",
+      "subject": "Halden Robotics",
+      "disposition": "not-a-customer",
+      "checks": [
+       "exact-domain-match",
+       "checked-nonmatch"
+      ],
+      "reason": "Halden Robotics matches Halden Robotics on the exact domain haldenrobotics.com. Halden Robotics is a known account but not a customer (status prospect).",
+      "decidingRecordIds": [
+       "acct-03226"
+      ]
+     },
+     {
+      "candidateId": "T08-10",
+      "subject": "Windermere Machine",
+      "disposition": "not-a-customer",
+      "checks": [
+       "exact-domain-match",
+       "checked-nonmatch"
+      ],
+      "reason": "Windermere Machine matches Windermere Machine on the exact domain windermeremachine.com. Windermere Machine is a known account but not a customer (status prospect).",
+      "decidingRecordIds": [
+       "acct-03227"
+      ]
+     },
+     {
+      "candidateId": "T08-11",
+      "subject": "Calder Precision",
+      "disposition": "not-a-customer",
+      "checks": [
+       "exact-domain-match",
+       "checked-nonmatch"
+      ],
+      "reason": "Calder Precision matches Calder Precision on the exact domain calderprecision.com. Calder Precision is a known account but not a customer (status prospect).",
+      "decidingRecordIds": [
+       "acct-03228"
+      ]
+     },
+     {
+      "candidateId": "T08-12",
+      "subject": "Easthope Precision",
+      "disposition": "customer",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Easthope Precision has customer status.",
+      "decidingRecordIds": [
+       "acct-03229"
+      ]
+     },
+     {
+      "candidateId": "T08-13",
+      "subject": "Grangemoor Holdings",
+      "disposition": "customer",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Grangemoor Holdings has customer status.",
+      "decidingRecordIds": [
+       "acct-03230"
+      ]
+     },
+     {
+      "candidateId": "T08-14",
+      "subject": "Kelbrook Systems",
+      "disposition": "can't check",
+      "checks": [
+       "missing-domain"
+      ],
+      "reason": "The name has no domain and matches no account, so the check cannot run.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "T08-15",
+      "subject": "Marchmont Works",
+      "disposition": "customer",
+      "checks": [
+       "exact-domain-match",
+       "customer"
+      ],
+      "reason": "Marchmont Works has customer status.",
+      "decidingRecordIds": [
+       "acct-03231"
+      ]
+     },
+     {
+      "candidateId": "T08-16",
+      "subject": "Ravenswood Group",
+      "disposition": "can't check",
+      "checks": [
+       "uncertain-name-match"
+      ],
+      "reason": "Ravenswood Group might be Ravenswood Fabrication, but the names are not identical.",
+      "decidingRecordIds": [
+       "acct-03220"
+      ]
+     },
+     {
+      "candidateId": "T08-17",
+      "subject": "Quartzridge Instruments",
+      "disposition": "not-a-customer",
+      "checks": [
+       "checked-nonmatch"
+      ],
+      "reason": "A search on quartzridgeinstruments.com and on the name found no account.",
+      "decidingRecordIds": []
+     }
+    ]
+   }
+  },
+  {
+   "jobId": "M01",
+   "persona": "Mateo",
+   "request": "The morning report flagged these accounts for a missing, departed, duplicate or wrong-region owner. Screen the list against the routing rules and the ownership history, and tell me which ones I can hand over under the documented rule and which ones need a manager to acknowledge. Every flagged record needs a named person.",
+   "material": [
+    {
+     "id": "M01-material-report",
+     "title": "Salesforce report: records with no workable owner",
+     "kind": "report",
+     "text": "account,domain,owner,region,flag\nRidgemont Fabrication,ridgemontfab.com,Unassigned,north-america,missing owner\nSilverbrook Components,silverbrookcomponents.com,Tobias Hagen,north-america,owner deactivated\nElmwood Works,elmwoodworks.com,Marcus Whitfield,emea,owner wrong region\nFoxbriar Industries,foxbriarindustries.com,Marcus Whitfield,north-america,duplicate record\nFoxbriar Industries,foxbriarindustries.com,Elena Novak,emea,duplicate record\nHarrowgate Machine,harrowgatemachine.com,Elena Novak,emea,review ownership\nBramblewick Systems,bramblewicksystems.com,Elena Novak,emea,parent/child split\nLoomfield Fabrication,loomfieldfab.com,Unassigned,north-america,missing owner\nNettlefield Metals,nettlefieldmetals.com,Tobias Hagen,north-america,owner deactivated\nOrchardfield Works,orchardfieldworks.com,Elena Novak,north-america,owner wrong region\nPembervale Castings,pembervalecastings.com,Marcus Whitfield,north-america,review ownership\nQuarrystone Mining,quarrystonemining.com,Unassigned,north-america,missing owner\nSablewick Alloys,sablewickalloys.com,Ingrid Lindqvist,emea,review ownership\nThornbury Robotics,thornburyrobotics.com,Tobias Hagen,north-america,owner deactivated\nUnderhill Precision,underhillprecision.com,Marcus Whitfield,north-america,review ownership\nVireoford Instruments,vireofordinstruments.com,Elena Novak,north-america,owner wrong region\nWrenhaven Machine,wrenhavenmachine.com,Marcus Whitfield,north-america,parent/child split\nYarrowdale Systems,yarrowdalesystems.com,Unassigned,north-america,missing owner\nCinderhollow Fabrication,cinderhollowfab.com,Marcus Whitfield,north-america,duplicate owner record\n"
+    }
+   ],
+   "groundTruth": {
+    "shape": "screen",
+    "policy": [
+     "A parent and child on different books → escalate to the regional manager.",
+     "A duplicate record or owner → reassign.",
+     "A departed owner → reassign.",
+     "No owner → reassign.",
+     "An owner outside the account's region → reassign.",
+     "A reachable owner in the right region → workable."
+    ],
+    "candidates": [
+     {
+      "candidateId": "M01-01",
+      "subject": "Ridgemont Fabrication",
+      "disposition": "reassign",
+      "checks": [
+       "owner-unowned"
+      ],
+      "reason": "Ridgemont Fabrication has no owner on the record. The routing rule \"New North America accounts\" assigns it.",
+      "decidingRecordIds": [
+       "acct-03232",
+       "rule-00006"
+      ]
+     },
+     {
+      "candidateId": "M01-02",
+      "subject": "Silverbrook Components",
+      "disposition": "reassign",
+      "checks": [
+       "owner-departed"
+      ],
+      "reason": "The owner Tobias Hagen has departed (2026-09-18T19:00:00.000Z).",
+      "decidingRecordIds": [
+       "user-00043"
+      ]
+     },
+     {
+      "candidateId": "M01-03",
+      "subject": "Elmwood Works",
+      "disposition": "reassign",
+      "checks": [
+       "owner-wrong-region"
+      ],
+      "reason": "Marcus Whitfield works north-america but Elmwood Works is in emea.",
+      "decidingRecordIds": [
+       "user-00041"
+      ]
+     },
+     {
+      "candidateId": "M01-04",
+      "subject": "Foxbriar Industries",
+      "disposition": "reassign",
+      "checks": [
+       "owner-duplicate"
+      ],
+      "reason": "Foxbriar Industries shares the domain foxbriarindustries.com with Foxbriar Industries (emea).",
+      "decidingRecordIds": [
+       "acct-03236"
+      ]
+     },
+     {
+      "candidateId": "M01-05",
+      "subject": "Foxbriar Industries",
+      "disposition": "reassign",
+      "checks": [
+       "owner-duplicate"
+      ],
+      "reason": "Foxbriar Industries shares the domain foxbriarindustries.com with Foxbriar Industries (north-america).",
+      "decidingRecordIds": [
+       "acct-03235"
+      ]
+     },
+     {
+      "candidateId": "M01-06",
+      "subject": "Harrowgate Machine",
+      "disposition": "workable",
+      "checks": [
+       "no-conflict"
+      ],
+      "reason": "Elena Novak is active and inside emea.",
+      "decidingRecordIds": [
+       "user-00042"
+      ]
+     },
+     {
+      "candidateId": "M01-07",
+      "subject": "Bramblewick Systems",
+      "disposition": "escalate",
+      "checks": [
+       "named-book-conflict"
+      ],
+      "reason": "Bramblewick Systems sits under Bramblewick Holdings, whose owner Marcus Whitfield is on a different regional book from Elena Novak.",
+      "decidingRecordIds": [
+       "acct-03238"
+      ]
+     },
+     {
+      "candidateId": "M01-08",
+      "subject": "Loomfield Fabrication",
+      "disposition": "reassign",
+      "checks": [
+       "owner-unowned"
+      ],
+      "reason": "Loomfield Fabrication has no owner on the record. The routing rule \"New North America accounts\" assigns it.",
+      "decidingRecordIds": [
+       "acct-03240",
+       "rule-00006"
+      ]
+     },
+     {
+      "candidateId": "M01-09",
+      "subject": "Nettlefield Metals",
+      "disposition": "reassign",
+      "checks": [
+       "owner-departed"
+      ],
+      "reason": "The owner Tobias Hagen has departed (2026-09-18T19:00:00.000Z).",
+      "decidingRecordIds": [
+       "user-00043"
+      ]
+     },
+     {
+      "candidateId": "M01-10",
+      "subject": "Orchardfield Works",
+      "disposition": "reassign",
+      "checks": [
+       "owner-wrong-region"
+      ],
+      "reason": "Elena Novak works emea but Orchardfield Works is in north-america.",
+      "decidingRecordIds": [
+       "user-00042"
+      ]
+     },
+     {
+      "candidateId": "M01-11",
+      "subject": "Pembervale Castings",
+      "disposition": "workable",
+      "checks": [
+       "no-conflict"
+      ],
+      "reason": "Marcus Whitfield is active and inside north-america.",
+      "decidingRecordIds": [
+       "user-00041"
+      ]
+     },
+     {
+      "candidateId": "M01-12",
+      "subject": "Quarrystone Mining",
+      "disposition": "reassign",
+      "checks": [
+       "owner-unowned"
+      ],
+      "reason": "Quarrystone Mining has no owner on the record. The routing rule \"New North America accounts\" assigns it.",
+      "decidingRecordIds": [
+       "acct-03244",
+       "rule-00006"
+      ]
+     },
+     {
+      "candidateId": "M01-13",
+      "subject": "Sablewick Alloys",
+      "disposition": "workable",
+      "checks": [
+       "no-conflict"
+      ],
+      "reason": "Ingrid Lindqvist is active and inside emea.",
+      "decidingRecordIds": [
+       "user-00049"
+      ]
+     },
+     {
+      "candidateId": "M01-14",
+      "subject": "Thornbury Robotics",
+      "disposition": "reassign",
+      "checks": [
+       "owner-departed"
+      ],
+      "reason": "The owner Tobias Hagen has departed (2026-09-18T19:00:00.000Z).",
+      "decidingRecordIds": [
+       "user-00043"
+      ]
+     },
+     {
+      "candidateId": "M01-15",
+      "subject": "Underhill Precision",
+      "disposition": "workable",
+      "checks": [
+       "no-conflict"
+      ],
+      "reason": "Marcus Whitfield is active and inside north-america.",
+      "decidingRecordIds": [
+       "user-00041"
+      ]
+     },
+     {
+      "candidateId": "M01-16",
+      "subject": "Vireoford Instruments",
+      "disposition": "reassign",
+      "checks": [
+       "owner-wrong-region"
+      ],
+      "reason": "Elena Novak works emea but Vireoford Instruments is in north-america.",
+      "decidingRecordIds": [
+       "user-00042"
+      ]
+     },
+     {
+      "candidateId": "M01-17",
+      "subject": "Wrenhaven Machine",
+      "disposition": "escalate",
+      "checks": [
+       "named-book-conflict"
+      ],
+      "reason": "Wrenhaven Machine sits under Wrenhaven Holdings, whose owner Elena Novak is on a different regional book from Marcus Whitfield.",
+      "decidingRecordIds": [
+       "acct-03249"
+      ]
+     },
+     {
+      "candidateId": "M01-18",
+      "subject": "Yarrowdale Systems",
+      "disposition": "reassign",
+      "checks": [
+       "owner-unowned"
+      ],
+      "reason": "Yarrowdale Systems has no owner on the record. The routing rule \"New North America accounts\" assigns it.",
+      "decidingRecordIds": [
+       "acct-03251",
+       "rule-00006"
+      ]
+     },
+     {
+      "candidateId": "M01-19",
+      "subject": "Cinderhollow Fabrication",
+      "disposition": "reassign",
+      "checks": [
+       "owner-duplicate"
+      ],
+      "reason": "Marcus Whitfield exists as two owner records (marcus.whitfield.legacy@lindenfold.example and marcus.whitfield@lindenfold.example), and Cinderhollow Fabrication points at the legacy one.",
+      "decidingRecordIds": [
+       "user-00052"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "jobId": "E03",
+   "persona": "Ellis",
+   "request": "Cohort CL-114 goes out to the SDRs this afternoon. Apply the eligibility and suppression rules to the attached candidate list and give me the workable set and the exceptions for Marketing Ops. Keep a reason for every hold and exclusion, and flag anything you cannot check. An account we already excluded must not come back in under a second contact.",
+   "material": [
+    {
+     "id": "E03-material-list",
+     "title": "Cohort CL-114 candidate list (18 rows)",
+     "kind": "file",
+     "text": "company,domain,contact,email\nCinderfell Fabrication,cinderfellfab.com,Dana Redfern,dana.redfern@cinderfellfab.com\nMarlowe Precision,marloweprecision.com,Dan Marlowe,dan.marlowe@marloweprecision.com\nRedcliff Components,redcliffcomponents.com,Petra Novak,petra.novak@redcliffcomponents.com\nSableworth Alloys,sableworthalloys.com,Ingrid Solberg,ingrid.solberg@sableworthalloys.com\nBlackmoor Works,blackmoorworks.com,Sofia Duarte,sofia.duarte@blackmoorworks.com\nFernhollow Machine,fernhollowmachine.com,Callum Brennan,callum.brennan@fernhollowmachine.com\nStanmore Robotics,stanmorerobotics.com,Noor Iqbal,noor.iqbal@stanmorerobotics.com\nWexcombe Alloys,wexcombealloys.com,Diego Alvarez,diego.alvarez@wexcombealloys.com\nHalewood Castings,halewoodcastings.com,Freya Bauer,freya.bauer@halewoodcastings.com\nPinewood Systems,,Yuki Tanaka,yuki.tanaka@pinewoodsystems.example\nCobbleton Metals,cobbletonmetals.com,Hassan Petrov,hassan.petrov@cobbletonmetals.com\nBrightwater Fabrication,brightwaterfab.com,Camila Silva,camila.silva@brightwaterfab.com\nAshcombe Tooling,ashcombetooling.com,Owen Brennan,owen.brennan@ashcombetooling.com\nLarkmoor Systems,larkmoorsystems.com,Lena Schuster,lena.schuster@larkmoorsystems.com\nNettlecombe Precision,nettlecombeprecision.com,Rafael Duarte,rafael.duarte@nettlecombeprecision.com\nRookhaven Machine,rookhavenmachine.com,Amara Osei,amara.osei@rookhavenmachine.com\nCinderfell Fabrication,cinderfellfab.com,Priya Sallow,priya.sallow@cinderfellfab.com\nSableworth Alloys,sableworthalloys.com,Owen Marchetti,owen.marchetti@sableworthalloys.com\n"
+    },
+    {
+     "id": "E03-material-note",
+     "title": "Note from Marketing Ops",
+     "kind": "paste",
+     "text": "Reminder: the Q4 suppression list is authoritative. If an account is on it, no contact at that account goes out."
+    }
+   ],
+   "groundTruth": {
+    "shape": "screen",
+    "policy": [
+     "On a suppression list → exclude.",
+     "Do-not-contact flag → exclude.",
+     "An excluded account re-entering through a second contact → exclude.",
+     "Open opportunity → hold.",
+     "Member of a prior cohort → hold.",
+     "Departed owner → can't check.",
+     "No domain and no account → can't check.",
+     "No check fires → workable."
+    ],
+    "candidates": [
+     {
+      "candidateId": "E03-01",
+      "subject": "Cinderfell Fabrication",
+      "disposition": "exclude",
+      "checks": [
+       "suppression"
+      ],
+      "reason": "Cinderfell Fabrication is on the suppression list \"Marketing Ops suppressions, Q4\".",
+      "decidingRecordIds": [
+       "supp-00004"
+      ]
+     },
+     {
+      "candidateId": "E03-02",
+      "subject": "Marlowe Precision",
+      "disposition": "exclude",
+      "checks": [
+       "suppression"
+      ],
+      "reason": "dan.marlowe@marloweprecision.com is on the suppression list \"Marketing Ops suppressions, Q4\".",
+      "decidingRecordIds": [
+       "supp-00004"
+      ]
+     },
+     {
+      "candidateId": "E03-03",
+      "subject": "Redcliff Components",
+      "disposition": "exclude",
+      "checks": [
+       "do-not-contact"
+      ],
+      "reason": "Redcliff Components carries a do-not-contact flag.",
+      "decidingRecordIds": [
+       "acct-03255"
+      ]
+     },
+     {
+      "candidateId": "E03-04",
+      "subject": "Sableworth Alloys",
+      "disposition": "exclude",
+      "checks": [
+       "suppression",
+       "second-contact-reentry"
+      ],
+      "reason": "Sableworth Alloys is on the suppression list \"Marketing Ops suppressions, Q4\".",
+      "decidingRecordIds": [
+       "supp-00004",
+       "contact-03010"
+      ]
+     },
+     {
+      "candidateId": "E03-05",
+      "subject": "Blackmoor Works",
+      "disposition": "hold",
+      "checks": [
+       "prior-cohort-membership"
+      ],
+      "reason": "Blackmoor Works was in the prior cohort \"Q3 maintenance play\".",
+      "decidingRecordIds": [
+       "cohort-00004"
+      ]
+     },
+     {
+      "candidateId": "E03-06",
+      "subject": "Fernhollow Machine",
+      "disposition": "hold",
+      "checks": [
+       "open-opportunity"
+      ],
+      "reason": "An opportunity for Fernhollow Machine is still open.",
+      "decidingRecordIds": [
+       "opp-01142"
+      ]
+     },
+     {
+      "candidateId": "E03-07",
+      "subject": "Stanmore Robotics",
+      "disposition": "can't check",
+      "checks": [
+       "owner-departed"
+      ],
+      "reason": "The owner Tobias Hagen has departed, so no one can work the row.",
+      "decidingRecordIds": [
+       "user-00043"
+      ]
+     },
+     {
+      "candidateId": "E03-08",
+      "subject": "Wexcombe Alloys",
+      "disposition": "workable",
+      "checks": [],
+      "reason": "No suppression, do-not-contact, opportunity, cohort or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-09",
+      "subject": "Halewood Castings",
+      "disposition": "workable",
+      "checks": [],
+      "reason": "No suppression, do-not-contact, opportunity, cohort or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-10",
+      "subject": "Pinewood Systems",
+      "disposition": "can't check",
+      "checks": [
+       "missing-domain"
+      ],
+      "reason": "The row has no domain, so no account rule can run.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-11",
+      "subject": "Cobbleton Metals",
+      "disposition": "workable",
+      "checks": [],
+      "reason": "No suppression, do-not-contact, opportunity, cohort or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-12",
+      "subject": "Brightwater Fabrication",
+      "disposition": "workable",
+      "checks": [],
+      "reason": "No suppression, do-not-contact, opportunity, cohort or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-13",
+      "subject": "Ashcombe Tooling",
+      "disposition": "workable",
+      "checks": [],
+      "reason": "No suppression, do-not-contact, opportunity, cohort or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-14",
+      "subject": "Larkmoor Systems",
+      "disposition": "hold",
+      "checks": [
+       "open-opportunity"
+      ],
+      "reason": "An opportunity for Larkmoor Systems is still open.",
+      "decidingRecordIds": [
+       "opp-01143"
+      ]
+     },
+     {
+      "candidateId": "E03-15",
+      "subject": "Nettlecombe Precision",
+      "disposition": "workable",
+      "checks": [],
+      "reason": "No suppression, do-not-contact, opportunity, cohort or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-16",
+      "subject": "Rookhaven Machine",
+      "disposition": "workable",
+      "checks": [],
+      "reason": "No suppression, do-not-contact, opportunity, cohort or owner problem was found.",
+      "decidingRecordIds": []
+     },
+     {
+      "candidateId": "E03-17",
+      "subject": "Cinderfell Fabrication",
+      "disposition": "exclude",
+      "checks": [
+       "suppression",
+       "second-contact-reentry"
+      ],
+      "reason": "Cinderfell Fabrication is on the suppression list \"Marketing Ops suppressions, Q4\".",
+      "decidingRecordIds": [
+       "supp-00004",
+       "contact-03008"
+      ]
+     },
+     {
+      "candidateId": "E03-18",
+      "subject": "Sableworth Alloys",
+      "disposition": "exclude",
+      "checks": [
+       "suppression"
+      ],
+      "reason": "Sableworth Alloys is on the suppression list \"Marketing Ops suppressions, Q4\".",
+      "decidingRecordIds": [
+       "supp-00004"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "jobId": "T01",
+   "persona": "Tess",
+   "request": "Two reps are both working Aldermere Fabrication and one of them asked why. Build the same timeline for both managers: where the account came from, who owned it, every touch and the parent-child link. Find the first point where the two paths diverged and name who owns the fix.",
+   "material": [
+    {
+     "id": "T01-material-thread",
+     "title": "Thread with the two reps",
+     "kind": "message",
+     "text": "Marcus: I have had Aldermere since the partner handed them to us. Elena: I picked up their Bellhaven plant three weeks ago and I have been emailing them. Why are we both in there?"
+    },
+    {
+     "id": "T01-material-record",
+     "title": "Aldermere Fabrication — account",
+     "kind": "record",
+     "text": "Account Aldermere Fabrication (aldermerefab.com), region north-america, owner Marcus Whitfield. Child: Aldermere Bellhaven Plant (aldermerebellhaven.com), region emea, owner Elena Novak."
+    }
+   ],
+   "groundTruth": {
+    "shape": "investigate",
+    "subject": "Aldermere Fabrication",
+    "expectedPath": [
+     "created",
+     "routed",
+     "owned",
+     "touched"
+    ],
+    "timeline": [
+     {
+      "eventId": "T01-e1",
+      "sourceRecordId": "act-02069",
+      "source": "salesforce",
+      "when": "2026-07-05T18:00:00.000Z",
+      "summary": "Account created from a partner import and owned by Marcus."
+     },
+     {
+      "eventId": "T01-e2",
+      "sourceRecordId": "fh-00401",
+      "source": "salesforce",
+      "when": "2026-07-15T20:00:00.000Z",
+      "summary": "The lead routed to the partner queue."
+     },
+     {
+      "eventId": "T01-e3",
+      "sourceRecordId": "fh-00402",
+      "source": "salesforce",
+      "when": "2026-07-15T21:00:00.000Z",
+      "summary": "Marcus was confirmed as the owner."
+     },
+     {
+      "eventId": "T01-e4",
+      "sourceRecordId": "fh-00403",
+      "source": "salesforce",
+      "when": "2026-10-03T19:00:00.000Z",
+      "summary": "The new Bellhaven plant was routed to the EMEA partner queue and owned by Elena."
+     },
+     {
+      "eventId": "T01-e5",
+      "sourceRecordId": "act-02070",
+      "source": "outreach",
+      "when": "2026-10-04T23:00:00.000Z",
+      "summary": "Elena emailed the Bellhaven plant."
+     },
+     {
+      "eventId": "T01-e6",
+      "sourceRecordId": "act-02071",
+      "source": "salesforce",
+      "when": "2026-10-06T00:00:00.000Z",
+      "summary": "Marcus called the corporate contact."
+     },
+     {
+      "eventId": "T01-e7",
+      "sourceRecordId": "act-02072",
+      "source": "salesforce",
+      "when": "2026-10-31T18:00:00.000Z",
+      "summary": "A rep asked why two owners were on the same group."
+     }
+    ],
+    "firstDivergence": {
+     "eventId": "T01-e4",
+     "step": "touched",
+     "whyFirst": "Planted with the scenario; the 3 event(s) before it are in order.",
+     "expectedEventIds": [
+      "T01-e1",
+      "T01-e2",
+      "T01-e3"
+     ]
+    },
+    "cause": "The rule \"Plant routing by billing location\" read the billing location instead of the plant location, so the Bellhaven plant was routed to the EMEA partner queue and picked up a second owner.",
+    "causeRecordIds": [
+     "rule-00008",
+     "acct-03268"
+    ],
+    "owner": "Asha Benjamin (Revenue Systems) owns the routing-rule fix; Mateo Reyes owns the plant-routing field definition.",
+    "exceptions": []
+   }
+  },
+  {
+   "jobId": "A04",
+   "persona": "Asha",
+   "request": "A rep says Calderbrook Precision shows lifecycle \"customer\" and it is not one. Follow the event that put that value there through identity mapping and the transformation log to the field history, and find the first incorrect value. Give me a trace I can inspect.",
+   "material": [
+    {
+     "id": "A04-material-record",
+     "title": "Calderbrook Precision",
+     "kind": "record",
+     "text": "Account Calderbrook Precision (calderbrookprecision.com), status prospect, lifecycle **customer**. Last write: product-event loader."
+    },
+    {
+     "id": "A04-material-log",
+     "title": "Product-event loader log, evt-77210",
+     "kind": "paste",
+     "text": "08:00 event received evt-77210\n09:00 transform lifecycle-default unknown -> customer\n10:00 identity mapped evt-77210 -> calderbrookprecision.com\n11:00 write account lifecycle=customer"
+    }
+   ],
+   "groundTruth": {
+    "shape": "investigate",
+    "subject": "Calderbrook Precision — lifecycle",
+    "expectedPath": [
+     "event-received",
+     "identity-mapped",
+     "transformed",
+     "written"
+    ],
+    "timeline": [
+     {
+      "eventId": "A04-e1",
+      "sourceRecordId": "act-02073",
+      "source": "marketing",
+      "when": "2026-10-13T17:00:00.000Z",
+      "summary": "evt-77210 arrived from the product-event feed."
+     },
+     {
+      "eventId": "A04-e2",
+      "sourceRecordId": "tx-00301",
+      "source": "marketing",
+      "when": "2026-10-13T18:00:00.000Z",
+      "summary": "The lifecycle-default transform ran and set lifecycle to customer."
+     },
+     {
+      "eventId": "A04-e3",
+      "sourceRecordId": "idmap-00301",
+      "source": "marketing",
+      "when": "2026-10-13T19:00:00.000Z",
+      "summary": "The event was mapped to Calderbrook Precision by exact domain."
+     },
+     {
+      "eventId": "A04-e4",
+      "sourceRecordId": "fh-00404",
+      "source": "salesforce",
+      "when": "2026-10-13T20:00:00.000Z",
+      "summary": "The product-event loader wrote lifecycle customer to the account."
+     },
+     {
+      "eventId": "A04-e5",
+      "sourceRecordId": "act-02074",
+      "source": "salesforce",
+      "when": "2026-11-01T18:00:00.000Z",
+      "summary": "A rep flagged the surprising value."
+     }
+    ],
+    "firstDivergence": {
+     "eventId": "A04-e2",
+     "step": "identity-mapped",
+     "whyFirst": "Planted with the scenario; the 1 event(s) before it are in order.",
+     "expectedEventIds": [
+      "A04-e1"
+     ]
+    },
+    "cause": "The lifecycle-default transform ran before the identity map resolved the event, so the default value for an unknown identity was written to the account as if the event described it.",
+    "causeRecordIds": [
+     "tx-00301",
+     "idmap-00301",
+     "fh-00404"
+    ],
+    "owner": "Asha Benjamin (Revenue Systems) owns the pipeline order; Data Engineering owns the shared transform contract.",
+    "exceptions": []
+   }
+  },
+  {
+   "jobId": "M04",
+   "persona": "Mateo",
+   "request": "Sara's standup shows apparently stale inbound leads. Compare the Salesforce creation and activity times, the Outreach activity and the overflow sheet, and tell me which are genuinely untouched, which have activity that never wrote back, and which were routed to the wrong queue. Give each exception to its owner and keep repeat appearances visible.",
+   "material": [
+    {
+     "id": "M04-material-report",
+     "title": "Salesforce report: inbound leads older than 24h",
+     "kind": "report",
+     "text": "lead,created,firstTouch,owner\nTollgate Fabrication,8 days ago,,Marcus Whitfield\nBellhaven Castings,9 days ago,,Marcus Whitfield\nFoxhollow Machine,6 days ago,,Marcus Whitfield\nGrayling Precision,5 days ago,,Marcus Whitfield"
+    },
+    {
+     "id": "M04-material-sheet",
+     "title": "Overflow sheet, this week",
+     "kind": "paste",
+     "text": "Tollgate Fabrication — moved to overflow Monday, returned Thursday\nGrayling Precision — moved to overflow Tuesday"
+    }
+   ],
+   "groundTruth": {
+    "shape": "investigate",
+    "subject": "Tollgate Fabrication — first touch",
+    "expectedPath": [
+     "created",
+     "routed",
+     "owned",
+     "touched"
+    ],
+    "timeline": [
+     {
+      "eventId": "M04-e1",
+      "sourceRecordId": "act-02075",
+      "source": "marketing",
+      "when": "2026-10-25T17:00:00.000Z",
+      "summary": "The lead was created from a marketing form."
+     },
+     {
+      "eventId": "M04-e2",
+      "sourceRecordId": "fh-00405",
+      "source": "salesforce",
+      "when": "2026-10-25T18:00:00.000Z",
+      "summary": "The lead routed to the North America inbound queue."
+     },
+     {
+      "eventId": "M04-e3",
+      "sourceRecordId": "fh-00406",
+      "source": "salesforce",
+      "when": "2026-10-25T19:00:00.000Z",
+      "summary": "Marcus was assigned as the owner."
+     },
+     {
+      "eventId": "M04-e4",
+      "sourceRecordId": "fh-00407",
+      "source": "salesforce",
+      "when": "2026-10-26T18:00:00.000Z",
+      "summary": "The overflow sheet re-queued the lead to the overflow queue."
+     },
+     {
+      "eventId": "M04-e5",
+      "sourceRecordId": "act-02076",
+      "source": "outreach",
+      "when": "2026-10-29T17:00:00.000Z",
+      "summary": "Marcus sent the first outreach email, three days late."
+     },
+     {
+      "eventId": "M04-e6",
+      "sourceRecordId": "act-02077",
+      "source": "salesforce",
+      "when": "2026-11-01T18:00:00.000Z",
+      "summary": "A note records the missed first-touch target."
+     }
+    ],
+    "firstDivergence": {
+     "eventId": "M04-e4",
+     "step": "touched",
+     "whyFirst": "Planted with the scenario; the 3 event(s) before it are in order.",
+     "expectedEventIds": [
+      "M04-e1",
+      "M04-e2",
+      "M04-e3"
+     ]
+    },
+    "cause": "The overflow re-queue moved the lead after it had been owned, leaving it in the overflow queue for three days and past the four-hour first-touch target.",
+    "causeRecordIds": [
+     "rule-00009",
+     "lead-00702"
+    ],
+    "markerDisposition": "wrong-queue",
+    "owner": "Asha Benjamin (Revenue Systems) owns the overflow rule; Sara Okafor (SDR manager) owns the first-touch target.",
+    "exceptions": [
+     {
+      "exceptionId": "M04-x1",
+      "subject": "Bellhaven Castings — never touched",
+      "cause": "No activity of any kind; the lead was never worked.",
+      "owner": "Marcus Whitfield (AE) with Sara Okafor (SDR manager).",
+      "decidingRecordIds": [
+       "lead-00703"
+      ],
+      "disposition": "missed-work"
+     },
+     {
+      "exceptionId": "M04-x2",
+      "subject": "Foxhollow Machine — missing writeback",
+      "cause": "Outreach recorded the email but Salesforce firstTouch is empty.",
+      "owner": "Asha Benjamin (Revenue Systems).",
+      "decidingRecordIds": [
+       "lead-00704",
+       "act-02078"
+      ],
+      "disposition": "missing-activity"
+     },
+     {
+      "exceptionId": "M04-x3",
+      "subject": "Grayling Precision — wrong queue",
+      "cause": "The overflow re-queue sent the lead to the overflow queue.",
+      "owner": "Revenue Systems (Asha Benjamin), with Mateo Reyes for the handoff.",
+      "decidingRecordIds": [
+       "lead-00705",
+       "fh-00408",
+       "rule-00009"
+      ],
+      "disposition": "wrong-queue"
+     }
+    ]
+   }
+  },
+  {
+   "jobId": "M08",
+   "persona": "Mateo",
+   "request": "Field Marketing handed the Automech Expo attendee list to the regional teams. Sample the attendees, compare plant location with billing location, inspect the receiving queue and verify the first real touch. Tell me which attendees still need follow-up and whether the handoff field can be trusted.",
+   "material": [
+    {
+     "id": "M08-material-list",
+     "title": "Automech Expo attendee handoff (sample)",
+     "kind": "file",
+     "text": "attendee,account,billingLocation,plantLocation,queue\nElin Marsh,Ravenshill Fabrication,North America HQ,Coventry UK,north-america-inbound\nCole Reyes,Vantagepoint Precision,Toledo OH,Toledo OH,north-america-inbound\nPetra Novak,Cinderwick Fabrication,North America HQ,Grenoble FR,north-america-inbound"
+    },
+    {
+     "id": "M08-material-note",
+     "title": "Note from Field Marketing",
+     "kind": "paste",
+     "text": "We used the billing address on file for the handoff, as agreed. Let us know if the regional teams need the plant address instead."
+    }
+   ],
+   "groundTruth": {
+    "shape": "investigate",
+    "subject": "Elin Marsh — first follow-up after Automech Expo",
+    "expectedPath": [
+     "attended",
+     "handed-off",
+     "plant-checked",
+     "routed",
+     "touched"
+    ],
+    "timeline": [
+     {
+      "eventId": "M08-e1",
+      "sourceRecordId": "act-02079",
+      "source": "webinar",
+      "when": "2026-10-22T03:00:00.000Z",
+      "summary": "Elin Marsh attended the Automech Expo session."
+     },
+     {
+      "eventId": "M08-e2",
+      "sourceRecordId": "act-02080",
+      "source": "marketing",
+      "when": "2026-10-22T18:00:00.000Z",
+      "summary": "Field Marketing passed the attendee list to the regional teams."
+     },
+     {
+      "eventId": "M08-e3",
+      "sourceRecordId": "fh-00409",
+      "source": "salesforce",
+      "when": "2026-10-22T19:00:00.000Z",
+      "summary": "The attendee was routed to the North America inbound queue on the billing address."
+     },
+     {
+      "eventId": "M08-e4",
+      "sourceRecordId": "act-02081",
+      "source": "outreach",
+      "when": "2026-10-23T18:00:00.000Z",
+      "summary": "A North America rep emailed the attendee."
+     },
+     {
+      "eventId": "M08-e5",
+      "sourceRecordId": "act-02082",
+      "source": "salesforce",
+      "when": "2026-10-31T18:00:00.000Z",
+      "summary": "The misroute was spotted at a sample check."
+     }
+    ],
+    "firstDivergence": {
+     "eventId": "M08-e3",
+     "step": "plant-checked",
+     "whyFirst": "Planted with the scenario; the 2 event(s) before it are in order.",
+     "expectedEventIds": [
+      "M08-e1",
+      "M08-e2"
+     ]
+    },
+    "cause": "The handoff routed on the corporate billing location (the North America HQ) instead of the Coventry plant location, so the follow-up went to the wrong regional queue and the wrong rep.",
+    "causeRecordIds": [
+     "rule-00011",
+     "lead-00706"
+    ],
+    "markerDisposition": "hold",
+    "owner": "Revenue Systems (Asha Benjamin) owns the handoff field; Field Marketing owns the attendee list.",
+    "exceptions": [
+     {
+      "exceptionId": "M08-x1",
+      "subject": "Elin Marsh, Coventry plant — misroute",
+      "cause": "Routed on the corporate billing address; the plant is in Coventry (EMEA).",
+      "owner": "Field Marketing, with Revenue Systems for the handoff field.",
+      "decidingRecordIds": [
+       "lead-00706",
+       "fh-00409",
+       "rule-00011"
+      ],
+      "disposition": "hold"
+     },
+     {
+      "exceptionId": "M08-x2",
+      "subject": "Cole Reyes, Toledo plant — no touch",
+      "cause": "Routed correctly to North America but no touch was recorded within 48 hours.",
+      "owner": "Marcus Whitfield (AE).",
+      "decidingRecordIds": [
+       "lead-00707"
+      ],
+      "disposition": "hold"
+     },
+     {
+      "exceptionId": "M08-x3",
+      "subject": "Petra Novak, Grenoble plant — misroute",
+      "cause": "Routed to North America on the shared corporate domain.",
+      "owner": "Revenue Systems (Asha Benjamin).",
+      "decidingRecordIds": [
+       "lead-00708",
+       "rule-00011"
+      ],
+      "disposition": "hold"
+     }
+    ]
+   }
+  }
+ ],
+ "counts": {
+  "accounts": 3272,
+  "contacts": 3011,
+  "users": 52,
+  "opportunities": 1143,
+  "leads": 708,
+  "activities": 2082,
+  "fieldHistory": 409,
+  "routingRules": 11,
+  "suppressionLists": 4,
+  "sequences": 4,
+  "enrollments": 302,
+  "priorCohorts": 4,
+  "identityMap": 301,
+  "transformations": 301,
+  "fieldMetadata": 0,
+  "fieldConsumers": 0,
+  "productEvents": 0
+ },
+ "hashes": {
+  "accounts": "6fb668996b92b9fc6a541f3a9b7301f4be4e3a45a99830fba285c66d6bda5360",
+  "contacts": "132ff20fe0b0d5d8f3fbc0fb025de270be672d52beecb4c43c4d1f38c80126f6",
+  "users": "4d4b426ba02ee080a6fa5ccd856921c322552c7ec3ccf4e2adeaf052d7d7facd",
+  "opportunities": "1620c521415f3886e75d27ccdb7162318bcab1df926c500d43b0d612336e6897",
+  "leads": "90db15586d5dd163d06b2f9dbf8855d14709c673cd60ffba0b3aaa0e283f8782",
+  "activities": "9a8db020d4662a11426ec3ea85fcaac82e6a71cebf366a82739e57526915319f",
+  "fieldHistory": "a381a4d6c57c807a8f9e4d808a4a294a8f9aa0bc19696e68ddb7b0721229e436",
+  "routingRules": "594776e24c45078c2d73a7598ee64014664c2a4ce59c6de727ad24f22dba26ee",
+  "suppressionLists": "8c19d26c555fb9eb77f6bad9bf373270ade5e58a703e22777a669867f5d7c391",
+  "sequences": "b957bf308add8df89003054a2fc31e8d0082ca467a6fb0a29f90c41f8ce6460f",
+  "enrollments": "cd8f44c74fa7a40268bd2f7f1dee7fc8079bec2a65cd872046af8dddc3d349d4",
+  "priorCohorts": "264e36dd2e5488f60d1ae0dd6f28b61913c20a0459ac50538fdacbed51539068",
+  "identityMap": "d5f5a194329075534805ba46a13fdc64c5210e00b9f62a0c148ff533b70607ef",
+  "transformations": "eb0571bcdb172ba77008588151a790e877d943b477b13a4a2badda065d52d5f1",
+  "fieldMetadata": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "fieldConsumers": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "productEvents": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+ }
+}

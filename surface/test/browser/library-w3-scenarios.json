@@ -1,0 +1,103 @@
+[
+  {
+    "jobId": "E04",
+    "request": "The list looks ready to ship, so audit the highest-confidence matches first. Open the original sources for a sample, including the matches the system scored strongest, and check identity, the plant, the source age and whether the contact actually buys. Then project the same error onto the rest of the list, so we know which other rows it could affect before we correct the build.",
+    "material": [
+      {
+        "id": "matched-list",
+        "title": "High-confidence matches ready to ship",
+        "text": "Company,Domain,Owner\nAshcombe Mills,ashcombemills.com,Elena Novak\nAshcombe Milling,ashcombemilling.com,Elena Novak\nAshcombe Provisions,ashcombeprovisions.com,\nDelmar Grain,delmargrain.com,Marcus Whitfield\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {
+        "E04.c1": {
+          "the errors seen": "The matching rule \"Match by source and region\" put Ashcombe Mills and Ashcombe Milling under one owner on the source and region both share."
+        }
+      }
+    }
+  },
+  {
+    "jobId": "E15",
+    "request": "An AE wants other sites under Corliss Foods before the renewal conversation. Inspect the site-level usage, the known parent links, the open opportunities and the contracting entity. Give me a short list of the plants that can support the conversation, why, and which relationships still need verification. Sales decides how each account is treated.",
+    "material": [
+      {
+        "id": "site-map",
+        "title": "Sites to check under Corliss Foods",
+        "text": "Company,Domain\nCorliss Foods — Findlay,corlissfoods-findlay.com\nCorliss Foods — Marion,corlissfoods-marion.com\nCorliss Foods — Sidney,corlissfoods-sidney.com\nCorliss Provisions,corlissprovisions.com\nDelmar Feed,delmarfeed.com\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "E15.c1"
+      ],
+      "fields": {}
+    }
+  },
+  {
+    "jobId": "N01",
+    "request": "The CRO and sales VP are about to review pipeline. Start with the largest move, Meridian Freight, and compare the snapshot from the last review with current opportunity history, the stage definitions and the call evidence, so the pre-read explains the movements that could affect a decision. Then check the rollup against the reps who should appear in it.",
+    "material": [
+      {
+        "id": "review-snapshot",
+        "title": "Pipeline snapshot from the last review",
+        "text": "Deal,Stage,Amount,As of\nMeridian Freight — fleet,qualification,240000,2026-09-25\nQuarry Line — depot,proposal,180000,2026-09-25\n"
+      },
+      {
+        "id": "expected-reps",
+        "title": "Reps expected in the pipeline rollup",
+        "text": "Name,Region\nRhea Anand,north-america\nKian Duarte,north-america\nOtto Beckett,north-america\nNora Petrova,north-america\nAlexi Fontaine,emea\n"
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    }
+  },
+  {
+    "jobId": "M02",
+    "request": "A rep asks who should handle Kestrel Ridge Supply before the next conversation with the buyer. Look up the rules of engagement for account ownership and the account context, and tell the rep the next person, or the exception owner when the rule leaves the case open.",
+    "material": [
+      {
+        "id": "ownership-question",
+        "title": "Accounts the ownership question covers",
+        "text": "Company,Domain\nKestrel Ridge Supply,kestrelridgesupply.com\nKestrel Ridge Supply — Toledo,kestrelridgesupply-toledo.com\nKestrel Ridge Logistics,kestrelridgelogistics.com\n"
+      }
+    ],
+    "operator": {
+      "attest": [
+        "M02.c2"
+      ],
+      "fields": {}
+    }
+  },
+  {
+    "jobId": "N06",
+    "request": "A rep disputes the credit on the Corvus Foods Q4 renewal. Compare the dated territory agreement, the opportunity history, the applicable definition — the credit-transfer rule for disputed deals — and the evidence from the input owner, and calculate the consequence for the rep and the books. Then write the decision and who authorized it, and tell the manager the ruling and the rep the next step. Sales decides credit exceptions; Finance authorizes payment.",
+    "material": [
+      {
+        "id": "territory-agreement",
+        "title": "Dated territory agreement",
+        "text": "The territory agreement between Sales and Finance, dated 2026-10-01, books the disputed Corvus Foods Q4 renewal commission on 2026-12-01, not on the 2026-11-15 the CRM holds."
+      },
+      {
+        "id": "dispute-evidence",
+        "title": "Evidence from the input owner",
+        "text": "The input owner recorded that the commission was booked and not yet paid, and that the CRM commission date disagrees with the agreement."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "N06.c2",
+        "N06.c5"
+      ],
+      "fields": {
+        "N06.c3": {
+          "the decision": "Shared credit: the commission on the disputed deal was booked and not yet paid.",
+          "who authorized it": "Sales authorized the credit exception; Finance authorizes payment."
+        }
+      }
+    }
+  }
+]

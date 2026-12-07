@@ -1,0 +1,6 @@
+line,deal,amount,period
+1,Harbor Freight renewal,45000,Nov
+2,Alder Foods new logo,30000,Nov
+3,Cobalt expansion,20000,Dec
+4,Dunmore add-on,10000,Nov
+5,Renewal no deal named,5000,Nov

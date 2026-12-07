@@ -1,0 +1,94 @@
+[
+  {
+    "jobId": "N07",
+    "request": "The monthly reconciliation surfaced suspicious totals and missing rows again. Check it for the structural errors we keep finding — unmapped reps, orphan plants, duplicate expansions, ownerless territories and vacant seats carrying quota — and produce a correction request at record level for each one that is real. Then watch the next period so the same exception stays corrected.",
+    "material": [
+      {
+        "id": "N07-material-reconciliation",
+        "title": "commercial-model-reconciliation-2026-09.csv",
+        "text": "Exception,Domain,Row\nKelsall Fabrication,kelsall.example,n07-row-orphan-plant\nAshgrove Foods,ashgrove.example,n07-row-unmapped-rep\nVantage Foods,vantage.example,n07-row-duplicate-expansion\nRedhaven Marine,redhaven.example,n07-row-ownerless-territory\nSelkirk Freight,selkirk.example,n07-row-vacant-seat\nCorbridge Tools,corbridge.example,n07-row-seat-cleared\nBrightmoor Freight,brightmoor.example,n07-row-record-gone\n"
+      },
+      {
+        "id": "N07-material-note",
+        "title": "What the reconciliation is for",
+        "text": "The monthly commercial model reconciliation (the commercial model reconciliation) lists the structural exceptions it found on the model, one row per record. Data owners receive correction requests at record level; engineers receive a build specification where needed. The rows above are the September run; the October run is closed and is what the recurrence check reads."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "none"
+  },
+  {
+    "jobId": "A07",
+    "request": "The weekly desk check shows partner-referral signals accumulating again. Inspect which records the reps work, ignore or retype — start with the Cottesloe Freight lead — ask Mateo's team why, and tell me whether this is a delivery fault or an irrelevant signal. Then watch the partner-referral signal feed so we know whether the queue earns its place.",
+    "material": [
+      {
+        "id": "A07-material-queue",
+        "title": "partner-queue-desk-check.md",
+        "text": "The weekly desk check of the partner queue, and the feed behind it: the partner-referral signal feed. Mateo's team works the queue and says why. The records reps work, ignore or retype are the leads the signals point at, starting with Cottesloe Freight."
+      },
+      {
+        "id": "A07-material-note",
+        "title": "What Asha can change",
+        "text": "Asha changes the feed within her remit. Frontline managers own what reps are expected to do. The review records either a specific feed improvement or an explicit decision to retire the signal."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {}
+    },
+    "gate": "none"
+  },
+  {
+    "jobId": "E05",
+    "request": "The new trigger we wired up looks promising in the data, and I want to know whether it works on the phone before we test it. Inspect the underlying event, filing, job posting or source page behind it — the records are all on Marchfield Foods — then put a few examples in front of a rep and ask which account they would call first and why. One of them is a negative example: the rep has to be able to say why it should be passed over.",
+    "material": [
+      {
+        "id": "E05-material-sources",
+        "title": "buying-signal-sources.md",
+        "text": "The source records behind the new trigger (the new buying signal), all recorded on Marchfield Foods. Worked examples, each with its own source record: acct-03451 (the filing), acct-03452 (the job posting), acct-03453 (the source page, which is the negative example). Nadia Whitfield holds the next case in her own queue."
+      },
+      {
+        "id": "E05-material-note",
+        "title": "What the SDR needs to judge",
+        "text": "The SDR judges whether the evidence is usable in an opening conversation. Ellis decides whether the signal merits a test. Nothing is sent: the evidence is prepared and the examples go to a rep."
+      }
+    ],
+    "operator": {
+      "attest": [
+        "E05.c1"
+      ],
+      "fields": {},
+      "classify": {
+        "E05.c2": "pass-over"
+      }
+    },
+    "gate": "none"
+  },
+  {
+    "jobId": "M06",
+    "request": "The same handoff exception has happened twice this quarter. Write the short rule with two worked examples and the name of the exception owner, then try it on a case where the usual handoff is unclear, so a rep can handle the next one without coming to me first.",
+    "material": [
+      {
+        "id": "M06-material-rule",
+        "title": "the-renewal-handoff-rule.md",
+        "text": "The renewal handoff rule (the renewal handoff rule), as signed. Worked examples: acct-03456 and acct-03457. Ivo Sandberg has the next renewal in his own queue, where the usual handoff is unclear."
+      },
+      {
+        "id": "M06-material-note",
+        "title": "What the reps asked for",
+        "text": "Give the rule to SDRs, field reps or the partner team. Seek the policy owner's ruling when meaning changes. The rule names who owns the exceptions, so a rep does not have to ask Mateo first."
+      }
+    ],
+    "operator": {
+      "attest": [],
+      "fields": {},
+      "classify": {
+        "M06.c1": "exception"
+      }
+    },
+    "gate": "none"
+  }
+]

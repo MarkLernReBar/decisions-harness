@@ -1,0 +1,245 @@
+/* Decision lens styles. Every rule is scoped to a class this feature renders. */
+.dl-cohort,
+.dl-challenge {
+  display: grid;
+  gap: 10px;
+  color: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.dl-cohort h3,
+.dl-challenge h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+
+.dl-cohort h4,
+.dl-challenge h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+}
+
+.dl-muted {
+  margin: 0;
+  color: #596b5c;
+  font-size: 13px;
+}
+
+.dl-summary {
+  margin: 0;
+  font-weight: 600;
+}
+
+.dl-status {
+  margin: 0;
+  min-height: 1.2em;
+  color: #425c49;
+  font-size: 13px;
+}
+
+.dl-status:empty {
+  display: none;
+}
+
+.dl-conditions {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #d6dccc;
+  border-radius: 8px;
+  background: #fbfcf6;
+}
+
+.dl-conditions legend {
+  padding: 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #516449;
+}
+
+.dl-condition-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.dl-field {
+  display: grid;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #536653;
+}
+
+.dl-field select,
+.dl-field input,
+.dl-challenge select {
+  min-width: 96px;
+  padding: 5px 7px;
+  border: 1px solid #bcc8b7;
+  border-radius: 5px;
+  background: #fffef9;
+  color: #233d30;
+  font: inherit;
+  font-size: 13px;
+}
+
+.dl-field input[type='range'] {
+  min-width: 140px;
+  padding: 0;
+}
+
+.dl-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.dl-edges h4 {
+  margin-top: 10px;
+}
+
+.dl-list,
+.dl-premises {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dl-row {
+  padding: 6px 0;
+  border-top: 1px solid #e2e6dc;
+}
+
+.dl-row-near strong {
+  color: #7a4a12;
+}
+
+.dl-row-unknown strong {
+  color: #3b5a6b;
+}
+
+.dl-empty {
+  padding: 6px 0;
+  color: #596b5c;
+  font-size: 13px;
+}
+
+.dl-premise {
+  display: grid;
+  gap: 4px;
+  padding: 9px 0;
+  border-top: 1px solid #e2e6dc;
+}
+
+.dl-premise-muted {
+  opacity: 0.72;
+}
+
+.dl-premise p {
+  margin: 0;
+}
+
+.dl-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dl-switch input {
+  width: 34px;
+  height: 18px;
+  accent-color: #234c3e;
+}
+
+.dl-switch input:focus-visible {
+  outline: 3px solid #da8c35;
+  outline-offset: 3px;
+}
+
+.dl-premise-open summary {
+  cursor: pointer;
+  color: #365a46;
+  font-size: 13px;
+}
+
+.dl-premise-open blockquote {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid #83a67c;
+  background: #f2f5ec;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dl-results {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.dl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.dl-table th,
+.dl-table td {
+  padding: 6px 8px;
+  border-top: 1px solid #d8dfd3;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dl-effect-changes td:nth-child(4) {
+  color: #7a4a12;
+  font-weight: 600;
+}
+
+.dl-effect-unknown td:nth-child(4) {
+  color: #8a2b2b;
+  font-weight: 600;
+}
+
+.dl-clauses {
+  display: grid;
+  gap: 6px;
+}
+
+.dl-clauses select {
+  max-width: 100%;
+}
+
+.dl-challenge button:focus-visible,
+.dl-cohort button:focus-visible,
+.dl-cohort select:focus-visible,
+.dl-cohort input:focus-visible,
+.dl-challenge select:focus-visible,
+.dl-challenge input:focus-visible,
+.dl-challenge summary:focus-visible {
+  outline: 3px solid #da8c35;
+  outline-offset: 3px;
+}
+
+.dl-cohort [hidden],
+.dl-challenge [hidden] {
+  display: none !important;
+}
+
+.dl-cohort .sronly,
+.dl-challenge .sronly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
+}

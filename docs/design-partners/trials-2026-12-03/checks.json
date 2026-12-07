@@ -1,0 +1,129 @@
+{
+  "checks": [
+    "ℹ tests 94",
+    "ℹ pass 94",
+    "ℹ fail 0",
+    "ℹ skipped 0"
+  ],
+  "panel": "CHROME DOWNLOAD prospecting-handoff.csv 925\nno-preference {\"duration\": \"0.4s, 0.4s, 0.4s\", \"events\": [\"transform\", \"filter\", \"opacity\"], \"inert\": false}\nreduce {\"duration\": \"0s\", \"events\": [], \"inert\": false}",
+  "staffing": {
+    "title": "Rep J-14 (West) Staffing Capacity Scenario",
+    "fields": [
+      "month",
+      "signed_plan_capacity",
+      "delayed_start_capacity",
+      "monthly_gap",
+      "start_date_owner",
+      "decision_pending"
+    ],
+    "originalTotals": [
+      60000,
+      20000,
+      40000
+    ],
+    "editedFebruaryGap": 0,
+    "editedTotalAfterReload": 20000,
+    "requests": 1,
+    "newlinesSubmit": false
+  },
+  "purchasing": {
+    "title": "Purchasing Cost Comparison by Line",
+    "kind": "cost_comparison",
+    "fields": [
+      "line_item",
+      "planned_cost_usd",
+      "actual_cost_usd",
+      "variance_usd"
+    ],
+    "rows": [
+      [
+        "line_item",
+        "planned_cost_usd",
+        "actual_cost_usd",
+        "variance_usd",
+        "Sources"
+      ],
+      [
+        "Freight",
+        "$1200",
+        "$700",
+        "$500",
+        "Your request"
+      ],
+      [
+        "Packaging",
+        "$300",
+        "$450",
+        "-$150",
+        "Your request"
+      ],
+      [
+        "Total",
+        "$1500",
+        "$1150",
+        "$350",
+        "Your request"
+      ]
+    ],
+    "motion": {
+      "motion": "0.4s, 0.4s, 0.4s",
+      "events": [
+        "transform",
+        "filter",
+        "opacity"
+      ],
+      "inert": false
+    },
+    "reducedMotion": "0s",
+    "sdkEvidence": "Evidence · row 1: Freight\nClose\nYour request\n\nInline message · 212 characters\n\nMake an editable purchasing comparison, by line, with plan minus actual and a total. Freight was planned at $900 and came in at $700. Packaging was planned at $300 and came in at $450. These are estimates in USD.\nShow in material",
+    "visibleDecision": "Every row is listed with its source. The total row recalculates planned_cost_usd, actual_cost_usd and variance_usd. Amounts are in USD.",
+    "sourceIDs": [
+      "message"
+    ],
+    "modelAndInteractionSeconds": 9.21,
+    "inputEdit": [
+      "$900",
+      "1200"
+    ],
+    "calculatedEdit": [
+      "$200",
+      "$500"
+    ],
+    "download": "purchasing-cost-comparison-by-line.csv",
+    "persistedAfterReload": true,
+    "pageErrors": []
+  },
+  "trials": {
+    "baseline": [
+      "mateo thr_4mfyye8qrr",
+      "asha thr_t2x7haywp4",
+      "ellis thr_nmexs6eyv6",
+      "nadia thr_w69vrb3kh2"
+    ],
+    "candidate-one": [
+      "asha thr_hta8ugb4kh",
+      "mateo thr_dccch7qdem"
+    ],
+    "retest": [
+      "mateo thr_7wd4erfnrn",
+      "nadia thr_8vnk95mpqj",
+      "asha thr_mkeh972hi3",
+      "ellis thr_vyt9hnzf55"
+    ],
+    "confirmation": [
+      "ellis thr_v2jvhqga7y",
+      "mateo thr_s8bhkkryv8",
+      "asha thr_i4jy8c73mh",
+      "nadia thr_xnc768xex4"
+    ],
+    "composer-retest": [
+      "nadia thr_znatb4z4sq",
+      "ellis thr_skvdpmrsai"
+    ]
+  },
+  "browserRegression": {
+    "command": "python3 prototype/workspace_browser_test.py",
+    "passed": 2,
+    "failed": 0
+  }
+}

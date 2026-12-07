@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test/browser/shots/
+test/browser/phase1-streams/
+test/browser/phase1-scenarios.json
+test/browser/phase1-summary.json
+test/browser/phase4-streams/
+test/browser/phase4-summary.json
+test/browser/all-jobs-streams/
+test/browser/all-jobs-summary.json

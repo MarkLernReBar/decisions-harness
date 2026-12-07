@@ -1,0 +1,271 @@
+{
+  "model": {
+    "draft": "Qwen3-4B-Instruct-2507",
+    "decision": "Qwen3-Reranker-0.6B"
+  },
+  "measuredAt": "2026-12-06T05:13:37.632Z",
+  "claimsBars": {
+    "lower": 0.1,
+    "upper": 0.9
+  },
+  "reports": [
+    {
+      "job": "E06",
+      "draftId": "version-a",
+      "versions": 1,
+      "rewrites": 0,
+      "sentences": 2,
+      "failedNumbers": 0,
+      "failedClaims": 0,
+      "finalSupported": true
+    },
+    {
+      "job": "E06",
+      "draftId": "version-b",
+      "versions": 1,
+      "rewrites": 0,
+      "sentences": 2,
+      "failedNumbers": 0,
+      "failedClaims": 0,
+      "finalSupported": true
+    },
+    {
+      "job": "T17",
+      "draftId": "investigation-brief",
+      "versions": 1,
+      "rewrites": 0,
+      "sentences": 3,
+      "failedNumbers": 0,
+      "failedClaims": 0,
+      "finalSupported": true
+    },
+    {
+      "job": "T17",
+      "draftId": "current-draft",
+      "versions": 1,
+      "rewrites": 0,
+      "sentences": 4,
+      "failedNumbers": 0,
+      "failedClaims": 0,
+      "finalSupported": true
+    },
+    {
+      "job": "T17",
+      "draftId": "return-note",
+      "versions": 1,
+      "rewrites": 0,
+      "sentences": 2,
+      "failedNumbers": 0,
+      "failedClaims": 0,
+      "finalSupported": true
+    },
+    {
+      "job": "N09",
+      "draftId": "rep-post",
+      "versions": 1,
+      "rewrites": 0,
+      "sentences": 1,
+      "failedNumbers": 0,
+      "failedClaims": 0,
+      "finalSupported": true
+    }
+  ],
+  "rows": [
+    {
+      "job": "E06",
+      "draftId": "version-a",
+      "version": 0,
+      "sentence": 0,
+      "text": "Harborline Fabrication's usage dropped 30% in October, which is a significant reduction we should explore further.",
+      "cites": [
+        "reason"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.999945878982544,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "E06",
+      "draftId": "version-a",
+      "version": 0,
+      "sentence": 1,
+      "text": "Sounds great — let's find time soon.",
+      "cites": [
+        "reply"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999933242797852,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "E06",
+      "draftId": "version-b",
+      "version": 0,
+      "sentence": 0,
+      "text": "Their ops lead said on the October call that renewals stall unless finance is in the room.",
+      "cites": [
+        "call"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999620914459229,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "E06",
+      "draftId": "version-b",
+      "version": 0,
+      "sentence": 1,
+      "text": "Sounds great — let's find time soon.",
+      "cites": [
+        "reply"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999933242797852,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "investigation-brief",
+      "version": 0,
+      "sentence": 0,
+      "text": "The lead feed stopped for three hours on 2026-11-30.",
+      "cites": [
+        "claim"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999873638153076,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "investigation-brief",
+      "version": 0,
+      "sentence": 1,
+      "text": "Was the outage the vendor's or our scheduler's?",
+      "cites": [
+        "question"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999576807022095,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "investigation-brief",
+      "version": 0,
+      "sentence": 2,
+      "text": "Re-run the sandbox replay before the adjusted check is published.",
+      "cites": [
+        "action"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999477863311768,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "current-draft",
+      "version": 0,
+      "sentence": 0,
+      "text": "The lead feed stopped for three hours on 2026-11-30.",
+      "cites": [
+        "claim"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999873638153076,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "current-draft",
+      "version": 0,
+      "sentence": 1,
+      "text": "The connector log shows the feed restarted at 12:05 on 2026-11-30.",
+      "cites": [
+        "record"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999862909317017,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "current-draft",
+      "version": 0,
+      "sentence": 2,
+      "text": "The adjusted check fired at 3,847 rows compared, and every one matched.",
+      "cites": [
+        "sandbox-test"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999324083328247,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "current-draft",
+      "version": 0,
+      "sentence": 3,
+      "text": "The live check missed the outage that started at 09:00.",
+      "cites": [
+        "live-test"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999922513961792,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "return-note",
+      "version": 0,
+      "sentence": 0,
+      "text": "The claim was widened to the vendor after the connector log was read.",
+      "cites": [
+        "changed"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.9999732971191406,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "T17",
+      "draftId": "return-note",
+      "version": 0,
+      "sentence": 1,
+      "text": "Tess decides whether the adjusted check is published to the on-call channel.",
+      "cites": [
+        "decision"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.999975323677063,
+      "supported": true,
+      "rewrite": false
+    },
+    {
+      "job": "N09",
+      "draftId": "rep-post",
+      "version": 0,
+      "sentence": 0,
+      "text": "The new commission split applies to deals closed on or after 2026-11-01.",
+      "cites": [
+        "ruling"
+      ],
+      "failedNumbers": [],
+      "supportScore": 0.999883770942688,
+      "supported": true,
+      "rewrite": false
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "truths": {
+    "E06": "1a1b0e8ed31746113c326ee198c8afd79cfe2a9a02152da66ce1543b0440705f",
+    "T17": "9fca35fdeae362adf6be9fd9c71225bdf5efc9a7ea29001e7979ede20005ee0f",
+    "N09": "a896a5021792ad7663c971276ee56bf5e7319f05ab2d0a65d9370557238bb533"
+  },
+  "tails": {
+    "users": {
+      "from": 70,
+      "count": 5,
+      "hash": "195a9fc671d274bb6c1cad4449801b1003789c220d0eeeb84d0b05fecb6e4d03"
+    },
+    "accounts": {
+      "from": 3310,
+      "count": 1,
+      "hash": "8d160889538120eab0665bc4bae91745501bcd105ef86a35dad2e5f3890dcdfb"
+    },
+    "activities": {
+      "from": 2090,
+      "count": 1,
+      "hash": "6d51890318ed555f3de6d623c99a7f6d0133fcdc28991dd0110a8e394d0581ff"
+    },
+    "cohortMemberships": {
+      "from": 0,
+      "count": 1,
+      "hash": "9fd5daa936390a50278fcecff95fbe8c3daa53465bd3a1768243598b7d458e9e"
+    },
+    "callRecordings": {
+      "from": 0,
+      "count": 1,
+      "hash": "c9d9d85f94d3659e6c7d6a3d7d43cdc2504916fc19a84cbbd6bdbb028432a0a6"
+    },
+    "investigationWorking": {
+      "from": 0,
+      "count": 7,
+      "hash": "0e6eb7519ba01adea4192b08d40f1107e0bb963581c8da7c79f35758af9b0a43"
+    },
+    "testResults": {
+      "from": 0,
+      "count": 2,
+      "hash": "5c19e6260d26d300dbd391d3feb4a9ea238f7ac6607356e08d93424fea69d0ad"
+    },
+    "opportunities": {
+      "from": 1156,
+      "count": 6,
+      "hash": "087748a721dfdfe7e054fcf829bd04139013cd24cf74ac2fed929d049f95ad9c"
+    },
+    "rulings": {
+      "from": 1,
+      "count": 1,
+      "hash": "d8ba4250275008d4311d2775f4f7246cb798fd6516dc8347ee9a8e38f694f0a6"
+    },
+    "channelMessages": {
+      "from": 0,
+      "count": 6,
+      "hash": "6a0d4fc0c4c16b51f524c43221f78ad3a5334d735685a047579192442ad04906"
+    }
+  }
+}
